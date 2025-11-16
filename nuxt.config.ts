@@ -8,6 +8,7 @@ export default defineNuxtConfig({
     "@nuxt/content",
     "@vueuse/nuxt",
     "@nuxtjs/color-mode",
+    "@nuxt/fonts",
   ],
   site: {
     url: "https://pedroruviaro.com.br/",
@@ -18,6 +19,15 @@ export default defineNuxtConfig({
   },
   app: {
     pageTransition: { name: "page", mode: "out-in" },
+  },
+  fonts: {
+    families: [
+      {
+        name: "Lato",
+        provider: "google",
+        weights: [400, 500, 600, 700],
+      },
+    ],
   },
   colorMode: {
     preference: "light",
