@@ -3,14 +3,18 @@ const currentYear = computed(() => new Date().getFullYear())
 </script>
 
 <template>
-  <BaseContainer as="footer" class="mt-6 py-6">
-    <div variant="dark">
-      <div class="flex gap-2 flex-wrap items-center justify-between">
-        <NuxtLink to="/" class="font-bold">pedroruviaro.com.br</NuxtLink>
-        <p class="text-sm">
-          &copy; Copyright {{ currentYear }} - Todos os direitos reservados.
-        </p>
-      </div>
+  <BaseContainer as="footer" class="mt-10 py-8 border-t border-neutral-800/60">
+    <div class="flex flex-wrap items-center justify-between gap-3 text-sm">
+      <NuxtLink
+        to="/"
+        class="font-medium text-neutral-300 hover:text-white transition-colors"
+      >
+        pedroruviaro.com.br
+      </NuxtLink>
+
+      <p class="text-neutral-500">
+        &copy; {{ currentYear }} — Todos os direitos reservados.
+      </p>
     </div>
   </BaseContainer>
 </template>

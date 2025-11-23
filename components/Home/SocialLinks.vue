@@ -49,7 +49,7 @@ const links = [
               aria-hidden="true"
               width="30"
               height="30"
-              class="dark:invert"
+              class="invert"
             />
           </NuxtLink>
         </BaseTooltip>

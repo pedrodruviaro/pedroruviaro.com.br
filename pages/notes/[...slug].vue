@@ -6,7 +6,7 @@ import { formatDate } from "~/utils/post/formatDate"
   <BaseContainer as="section">
     <BaseProgressBar />
 
-    <div class="prose dark:prose-invert max-w-[100%]">
+    <div class="prose prose-invert max-w-[100%] prose-pre:bg-neutral-900">
       <ContentDoc>
         <template v-slot="{ doc }">
           <div>

@@ -96,13 +96,14 @@ watch(
 
     <div class="flex items-center justify-end gap-2 mt-10">
       <button
-        class="p-2 w-10 border border-zinc-800 rounded-md text-sm grid place-items-center aspect-square hover:opacity-80 transition-all"
         v-for="index in numOfPages"
         :key="index"
-        :class="{
-          'bg-neutral-950/10 dark:bg-neutral-200/10': currentPage === index,
-        }"
         @click="() => router.push({ query: { page: index } })"
+        class="h-9 w-9 grid place-items-center rounded-md border border-neutral-800 text-sm hover:bg-neutral-800/40 hover:border-neutral-700 transition-colors duration-200"
+        :class="{
+          'bg-white/10 border-neutral-600 text-white': currentPage === index,
+          'text-neutral-300': currentPage !== index,
+        }"
       >
         {{ index }}
       </button>
