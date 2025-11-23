@@ -18,27 +18,19 @@ const links = [
 <template>
   <BaseContainer
     as="header"
-    class="py-6 fixed top-0 mx-auto max-w-max left-[50%] translate-x-[-50%] z-10"
+    class="py-6 fixed top-0 left-1/2 -translate-x-1/2 z-10 max-w-max"
   >
     <div
-      class="flex gap-3 items-center border rounded-full shadow-sm border-neutral-700 mx-auto py-1.5 px-4 max-w-max bg-neutral-200 dark:bg-neutral-900"
+      class="flex gap-4 items-center px-6 py-2 rounded-full border border-neutral-700/40 bg-neutral-900/40 backdrop-blur-md transition-all"
     >
       <NuxtLink
         v-for="link in links"
+        :key="link.to"
         :to="link.to"
-        class="hover:opacity-75 focus:opacity-75"
+        class="text-sm text-neutral-300 hover:text-white transition-colors"
       >
         {{ link.label }}
       </NuxtLink>
-
-      <ClientOnly>
-        <template #fallback>
-          <div
-            class="h-6 w-12 relative rounded-full bg-neutral-800 dark:bg-neutral-300 flex items-center px-1 transition-colors"
-          ></div>
-        </template>
-        <DarkModeToggler class="ml-3" />
-      </ClientOnly>
     </div>
   </BaseContainer>
 </template>

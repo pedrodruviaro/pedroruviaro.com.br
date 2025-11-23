@@ -21,8 +21,9 @@ const { data: notes } = await useAsyncData("home-notes", () =>
 
     <NuxtLink
       to="/notes"
-      class="font-bold border-b border-dashed hover:opacity-75 text-lg mt-10 lg:mt-16 inline-block"
-      >Ver mais</NuxtLink
+      class="font-medium text-lg mt-10 lg:mt-16 inline-block border-b border-neutral-700 hover:border-neutral-500 transition-colors"
     >
+      Ver mais
+    </NuxtLink>
   </section>
 </template>

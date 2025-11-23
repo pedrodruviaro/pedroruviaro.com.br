@@ -12,7 +12,7 @@ useHead({
 <template>
   <div>
     <NuxtLayout>
-      <NuxtLoadingIndicator :height="3" color="#17171785" />
+      <NuxtLoadingIndicator :height="3" color="#ffffff80" />
       <NuxtPage />
     </NuxtLayout>
   </div>
@@ -21,11 +21,11 @@ useHead({
 <style>
 html,
 body {
-  @apply font-['Lato'] bg-neutral-200 text-neutral-900 scroll-smooth overflow-x-hidden dark:bg-neutral-900 dark:text-neutral-200 transition-colors duration-200;
+  @apply font-['Lato'] scroll-smooth overflow-x-hidden bg-black text-white transition-colors duration-200;
 }
 
 a {
-  @apply border-neutral-900 dark:border-neutral-200;
+  @apply border-white;
 }
 
 .page-enter-active,

@@ -7,7 +7,6 @@ export default defineNuxtConfig({
     "@nuxtjs/sitemap",
     "@nuxt/content",
     "@vueuse/nuxt",
-    "@nuxtjs/color-mode",
     "@nuxt/fonts",
   ],
   site: {
@@ -28,11 +27,6 @@ export default defineNuxtConfig({
         weights: [400, 500, 600, 700],
       },
     ],
-  },
-  colorMode: {
-    preference: "light",
-    fallback: "light",
-    storageKey: "pedroruviaro-color-mode",
   },
   content: {
     highlight: {
