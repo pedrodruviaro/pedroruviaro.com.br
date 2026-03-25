@@ -74,7 +74,7 @@ watch(
 
 <template>
   <BaseContainer as="section">
-    <div class="mb-10 lg:mb-16">
+    <div class="mb-10 lg:mb-14 max-w-2xl">
       <BaseTitle as="h1" size="lg" class="mb-4">
         Posts sobre: <strong>{{ slug }}</strong>
       </BaseTitle>
@@ -91,14 +91,14 @@ watch(
       />
     </PostsList>
 
-    <p v-else>Sem posts por aqui</p>
+    <p v-else class="text-zinc-500">Sem posts por aqui.</p>
 
     <div class="flex items-center justify-end gap-2 mt-10">
       <button
-        class="p-2 w-10 border border-zinc-800 rounded-md text-sm grid place-items-center aspect-square hover:opacity-80 transition-all"
+        class="h-9 min-w-9 px-2 grid place-items-center rounded-lg border border-zinc-800 bg-zinc-950 text-sm text-zinc-400 hover:border-zinc-700 hover:text-zinc-100 transition-colors duration-200"
         v-for="index in numOfPages"
         :key="index"
-        :class="{ 'bg-brand-black/10': currentPage === index }"
+        :class="{ 'bg-zinc-100 border-zinc-100 text-black': currentPage === index }"
         @click="() => router.push({ query: { page: index } })"
       >
         {{ index }}

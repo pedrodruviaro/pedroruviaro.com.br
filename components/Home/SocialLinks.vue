@@ -41,15 +41,15 @@ const links = [
             :href="link.href"
             :target="link.target"
             :rel="link.rel"
-            class="opacity-75 hover:opacity-50"
+            class="h-10 w-10 rounded-full border border-zinc-800 bg-zinc-950 grid place-items-center opacity-80 hover:opacity-100 hover:border-zinc-600 transition-colors"
           >
             <img
               :src="`/images/${link.iconPath}`"
               alt=""
               aria-hidden="true"
-              width="30"
-              height="30"
-              class="invert"
+              width="20"
+              height="20"
+              class="invert opacity-90"
             />
           </NuxtLink>
         </BaseTooltip>

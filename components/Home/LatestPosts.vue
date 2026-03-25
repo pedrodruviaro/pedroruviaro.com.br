@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { data: notes } = await useAsyncData("home-notes", () =>
-  queryContent("/notes").sort({ date: -1 }).limit(7).find()
+  queryContent("/notes").sort({ date: -1 }).limit(7).find(),
 )
 </script>
 
@@ -21,9 +21,9 @@ const { data: notes } = await useAsyncData("home-notes", () =>
 
     <NuxtLink
       to="/notes"
-      class="font-medium text-lg mt-10 lg:mt-16 inline-block border-b border-neutral-700 hover:border-neutral-500 transition-colors"
+      class="font-medium text-base mt-8 lg:mt-12 block max-w-max ml-auto items-center gap-2 text-zinc-300 hover:text-white transition-colors"
     >
-      Ver mais
+      Ver todas as notas
     </NuxtLink>
   </section>
 </template>

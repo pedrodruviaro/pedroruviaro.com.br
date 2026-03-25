@@ -18,16 +18,16 @@ const links = [
 <template>
   <BaseContainer
     as="header"
-    class="py-6 fixed top-0 left-1/2 -translate-x-1/2 z-10 max-w-max"
+    class="py-5 fixed top-0 left-1/2 -translate-x-1/2 z-20 max-w-max"
   >
     <div
-      class="flex gap-4 items-center px-6 py-2 rounded-full border border-neutral-700/40 bg-neutral-900/40 backdrop-blur-md transition-all"
+      class="flex gap-1 items-center px-1 py-1 rounded-full border border-zinc-800 bg-black/90 backdrop-blur-md transition-all shadow-[0_0_0_1px_rgba(255,255,255,0.02)]"
     >
       <NuxtLink
         v-for="link in links"
         :key="link.to"
         :to="link.to"
-        class="text-sm text-neutral-300 hover:text-white transition-colors"
+        class="text-sm px-4 py-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
       >
         {{ link.label }}
       </NuxtLink>
@@ -37,7 +37,7 @@ const links = [
 
 <style scoped>
 .router-link-active {
-  @apply font-bold;
+  @apply font-semibold text-white bg-zinc-900;
 }
 
 .v-enter-active,

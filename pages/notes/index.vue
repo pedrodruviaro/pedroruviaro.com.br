@@ -67,15 +67,15 @@ watch(
 
 <template>
   <BaseContainer as="section">
-    <div class="mb-10 lg:mb-16">
+    <div class="mb-10 lg:mb-14 max-w-2xl">
       <BaseTitle
         as="h1"
         size="lg"
         label="Compartilhando de tudo um pouco"
-        class="mb-4"
+        class="mb-3"
       />
 
-      <p>
+      <p class="text-zinc-400 leading-relaxed">
         Por aqui eu gosto de compartilhar dicas, trechos de código algumas
         reflexões sobre carreira e tecnologia.
       </p>
@@ -92,17 +92,16 @@ watch(
       />
     </PostsList>
 
-    <p v-else>Sem posts por aqui</p>
+    <p v-else class="text-zinc-500">Sem posts por aqui.</p>
 
     <div class="flex items-center justify-end gap-2 mt-10">
       <button
         v-for="index in numOfPages"
         :key="index"
         @click="() => router.push({ query: { page: index } })"
-        class="h-9 w-9 grid place-items-center rounded-md border border-neutral-800 text-sm hover:bg-neutral-800/40 hover:border-neutral-700 transition-colors duration-200"
+        class="h-9 min-w-9 px-2 grid place-items-center rounded-lg border border-zinc-800 bg-zinc-950 text-sm text-zinc-400 hover:border-zinc-700 hover:text-zinc-100 transition-colors duration-200"
         :class="{
-          'bg-white/10 border-neutral-600 text-white': currentPage === index,
-          'text-neutral-300': currentPage !== index,
+          'bg-zinc-100 border-zinc-100 text-black': currentPage === index,
         }"
       >
         {{ index }}
