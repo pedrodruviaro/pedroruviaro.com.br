@@ -6,12 +6,12 @@
       class="w-20 h-20 rounded-full overflow-hidden ring-1 ring-neutral-800/60"
     >
       <img
-        src="/images/avatar-80.webp"
+        src="https://avatars.githubusercontent.com/u/82953655"
         srcset="/images/avatar-160.webp 2x, /images/avatar-240.webp 3x"
         alt="Pedro, visto de frente"
         width="80"
         height="80"
-        class="object-cover"
+        class="object-cover grayscale"
       />
     </div>
 

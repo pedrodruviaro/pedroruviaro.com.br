@@ -10,7 +10,7 @@ const props = withDefaults(
 <template>
   <Component
     :is="props.as"
-    class="text-xs block max-w-max text-center px-2.5 pb-1 pt-px leading-none text-neutral-200/80 bg-neutral-200/10 rounded-full"
+    class="text-[11px] block max-w-max text-center px-2.5 py-1 leading-none tracking-wide uppercase text-zinc-300 border border-zinc-700/80 bg-zinc-900/60 rounded-full"
   >
     <slot />
   </Component>

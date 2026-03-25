@@ -6,7 +6,9 @@ import { formatDate } from "~/utils/post/formatDate"
   <BaseContainer as="section">
     <BaseProgressBar />
 
-    <div class="prose prose-invert max-w-[100%] prose-pre:bg-neutral-900">
+    <div
+      class="prose prose-invert max-w-[100%] prose-headings:text-zinc-100 prose-p:text-zinc-300 prose-strong:text-zinc-100 prose-code:text-zinc-100 prose-pre:border prose-pre:border-zinc-800 prose-pre:bg-zinc-950 prose-a:text-zinc-200 prose-a:underline-offset-4 hover:prose-a:text-white"
+    >
       <ContentDoc>
         <template v-slot="{ doc }">
           <div>
@@ -17,7 +19,7 @@ import { formatDate } from "~/utils/post/formatDate"
               >
                 <BaseTag>{{ doc.tag }}</BaseTag>
               </NuxtLink>
-              <p class="text-sm mb-0 mt-0 text-brand-black/80">
+              <p class="text-sm mb-0 mt-0 text-zinc-500">
                 {{ formatDate(doc.date) }}
               </p>
             </div>

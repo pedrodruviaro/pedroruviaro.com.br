@@ -1,6 +1,6 @@
 <template>
   <code
-    class="inline-block bg-brand-black/10 font-extralight px-2 leading-snug rounded-lg after:hidden before:hidden"
+    class="inline-block bg-zinc-900 border border-zinc-800 text-zinc-100 font-normal px-2 leading-snug rounded-md after:hidden before:hidden"
   >
     <slot />
   </code>

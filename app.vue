@@ -21,11 +21,15 @@ useHead({
 <style>
 html,
 body {
-  @apply font-['Lato'] scroll-smooth overflow-x-hidden bg-black text-white transition-colors duration-200;
+  @apply font-['Lato'] scroll-smooth overflow-x-hidden bg-black text-zinc-100 antialiased transition-colors duration-200;
 }
 
 a {
-  @apply border-white;
+  @apply border-zinc-200;
+}
+
+::selection {
+  @apply bg-zinc-200 text-black;
 }
 
 .page-enter-active,
