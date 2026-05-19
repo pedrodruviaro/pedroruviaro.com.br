@@ -11,7 +11,7 @@
         alt="Pedro, visto de frente"
         width="80"
         height="80"
-        class="object-cover grayscale"
+        class="object-cover"
       />
     </div>
 
