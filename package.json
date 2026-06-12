@@ -14,8 +14,8 @@
     "@nuxt/fonts": "0.12.1",
     "@nuxtjs/robots": "^5.7.1",
     "@nuxtjs/sitemap": "^7.6.0",
-    "nuxt": "^3.21.6",
-    "vue": "^3.5.34",
+    "nuxt": "^3.21.8",
+    "vue": "^3.5.38",
     "vue-router": "^4.6.4"
   },
   "devDependencies": {
@@ -23,7 +23,7 @@
     "@oxc-minify/binding-win32-x64-msvc": "0.112.0",
     "@oxc-parser/binding-win32-x64-msvc": "0.112.0",
     "@oxc-transform/binding-win32-x64-msvc": "0.112.0",
-    "@tailwindcss/typography": "^0.5.19",
+    "@tailwindcss/typography": "^0.5.20",
     "@vueuse/core": "^12.8.2",
     "@vueuse/nuxt": "^12.8.2"
   },
