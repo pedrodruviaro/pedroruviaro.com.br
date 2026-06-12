@@ -1,8 +1,9 @@
 <script setup lang="ts"></script>
 
 <template>
+  <LayoutBackground />
   <LayoutHeader />
-  <main class="my-10 lg:my-16 pt-20 main-content">
+  <main class="my-10 lg:my-16 pt-24 lg:pt-28 main-content">
     <slot />
   </main>
   <LayoutFooter />

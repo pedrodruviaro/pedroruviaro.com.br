@@ -1,5 +1,5 @@
 <template>
-  <NuxtLink :href="props.href" target="_blank">
+  <NuxtLink :href="props.href" target="_blank" rel="noopener noreferrer">
     <slot />
   </NuxtLink>
 </template>

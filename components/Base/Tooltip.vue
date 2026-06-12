@@ -5,10 +5,10 @@ const props = defineProps<{
 </script>
 
 <template>
-  <div tabindex="0" class="tooltip relative inline-block">
+  <div tabindex="0" class="tooltip relative inline-flex">
     <slot />
     <span
-      class="tooltiptext bg-zinc-900 border border-zinc-700 invisible text-zinc-100 text-center text-xs p-1 px-2 rounded-md absolute z-[1]"
+      class="tooltiptext pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-border/60 dark:border-border/15 bg-surface text-text text-center text-xs px-2 py-1 opacity-0 shadow-soft transition-opacity duration-200"
       >{{ props.text }}</span
     >
   </div>
@@ -16,7 +16,8 @@ const props = defineProps<{
 
 <style scoped>
 .tooltip:hover .tooltiptext,
-.tooltip:focus .tooltiptext {
-  visibility: visible;
+.tooltip:focus .tooltiptext,
+.tooltip:focus-within .tooltiptext {
+  opacity: 1;
 }
 </style>

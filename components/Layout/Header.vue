@@ -20,24 +20,28 @@ const links = [
     as="header"
     class="py-5 fixed top-0 left-1/2 -translate-x-1/2 z-20 max-w-max"
   >
-    <div
-      class="flex gap-1 items-center px-1 py-1 rounded-full border border-zinc-800 bg-black/90 backdrop-blur-md transition-all shadow-[0_0_0_1px_rgba(255,255,255,0.02)]"
+    <nav
+      class="flex gap-1 items-center p-1 rounded-full border border-border/60 dark:border-border/10 bg-surface/70 backdrop-blur-xl shadow-soft"
     >
       <NuxtLink
         v-for="link in links"
         :key="link.to"
         :to="link.to"
-        class="text-sm px-4 py-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
+        class="nav-link text-sm font-medium px-4 py-2 rounded-full text-text-muted hover:text-text hover:bg-surface-2/80 transition-colors duration-200"
       >
         {{ link.label }}
       </NuxtLink>
-    </div>
+
+      <span class="mx-0.5 h-5 w-px bg-border/60 dark:bg-border/15" />
+
+      <LayoutThemeToggle />
+    </nav>
   </BaseContainer>
 </template>
 
 <style scoped>
-.router-link-active {
-  @apply font-semibold text-white bg-zinc-900;
+.nav-link.router-link-active {
+  @apply font-semibold text-text bg-surface-2;
 }
 
 .v-enter-active,

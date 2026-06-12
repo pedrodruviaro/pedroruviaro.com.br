@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ----------------------------------------------------------------
+     Design tokens — light (default) e dark.
+     Triplets RGB para suportar alpha via Tailwind (rgb(var(--x) / a)).
+     ---------------------------------------------------------------- */
+  :root {
+    --bg: 249 250 254;
+    --surface: 255 255 255;
+    --surface-2: 244 245 251;
+    --border: 224 226 240;
+    --text: 23 23 42;
+    --text-muted: 92 96 126;
+    --brand: 99 102 241;
+    --brand-2: 139 122 246;
+
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg: 9 11 20;
+    --surface: 21 24 39;
+    --surface-2: 28 32 52;
+    --border: 255 255 255;
+    --text: 228 230 244;
+    --text-muted: 150 156 184;
+    --brand: 129 140 248;
+    --brand-2: 167 139 250;
+
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    @apply font-sans scroll-smooth overflow-x-hidden bg-bg text-text antialiased;
+  }
+
+  body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::selection {
+    @apply bg-brand/25 text-text;
+  }
+
+  /* Foco visível e acessível em toda a UI interativa */
+  :where(a, button, [tabindex]):focus-visible {
+    @apply outline-none ring-2 ring-brand/60 ring-offset-2 ring-offset-bg rounded-md;
+  }
+}
+
+@layer components {
+  /* Texto com gradiente azul → roxo (destaque de palavras-chave) */
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand to-brand-2 bg-clip-text text-transparent;
+  }
+
+  /* Borda fina com gradiente (cards/elementos premium) */
+  .hairline {
+    @apply border border-border/60 dark:border-border/10;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Código (Shiki dual-theme): { default: github-light, dark: dracula-soft }
+   ------------------------------------------------------------------ */
+.shiki,
+.shiki span {
+  color: var(--shiki-default);
+  background-color: var(--shiki-default-bg);
+}
+
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+/* remove o sublinhado dos títulos h2 com âncora dentro do prose */
+.prose h2 a {
+  text-decoration: none !important;
+}
+
+/* Transição de página (blur sutil) */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+  filter: blur(6px);
+}

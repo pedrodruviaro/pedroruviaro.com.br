@@ -2,16 +2,24 @@
   <div class="w-full h-full calc-h grid place-items-center">
     <div>
       <h1
-        class="font-bold text-2xl lg:text-3xl text-balance mx-auto text-center"
+        class="font-display text-3xl lg:text-4xl text-balance mx-auto text-center text-text"
       >
         Parece que essa nota não existe
       </h1>
-      <span class="w-full max-w-20 block bg-brand-300 h-px mx-auto my-5"></span>
+      <span
+        class="w-full max-w-20 block bg-gradient-to-r from-brand to-brand-2 h-px mx-auto my-6"
+      ></span>
       <NuxtLink
         to="/notes"
-        class="mx-auto text-lg block max-w-max font-medium lg:text-lg hover:underline hover:decoration-2 hover:underline-offset-4 hover:decoration-brand-500 focus:underline focus:decoration-2 focus:underline-offset-4 focus:decoration-brand-500 focus:outline-none focus:border-none"
-        >Voltar</NuxtLink
+        class="group mx-auto flex max-w-max items-center gap-1.5 rounded-full border border-border/60 dark:border-border/10 bg-surface/60 px-5 py-2.5 text-sm font-medium text-text transition-all duration-200 hover:border-brand/40 hover:shadow-glow"
       >
+        <span
+          class="transition-transform duration-200 group-hover:-translate-x-1"
+          aria-hidden="true"
+          >←</span
+        >
+        Voltar para as notas
+      </NuxtLink>
     </div>
   </div>
 </template>
