@@ -14,7 +14,7 @@
       class="hover:opacity-70 flex items-center justify-between gap-2"
     >
       <span
-        class="font-semibold text-sm md:text-base text-brand-white group-hover:underline"
+        class="font-semibold text-sm md:text-base text-white group-hover:underline"
       >
         <span class="md:hidden">Impulsione sua marca com a gente.</span>
         <span class="hidden md:block">

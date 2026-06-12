@@ -16,21 +16,42 @@ export default defineNuxtConfig({
   sitemap: {
     strictNuxtContentPaths: true,
   },
+  tailwindcss: {
+    cssPath: "~/assets/css/main.css",
+  },
   app: {
     pageTransition: { name: "page", mode: "out-in" },
+    head: {
+      script: [
+        {
+          // No-flash: aplica o tema antes do paint (localStorage > preferência do SO, padrão dark)
+          innerHTML: `(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.classList.toggle('dark',t!=='light');}catch(e){document.documentElement.classList.add('dark');}})();`,
+          tagPosition: "head",
+        },
+      ],
+    },
   },
   fonts: {
     families: [
       {
-        name: "Lato",
+        name: "Inter",
         provider: "google",
         weights: [400, 500, 600, 700],
+      },
+      {
+        name: "Lora",
+        provider: "google",
+        weights: [400, 500, 600, 700],
+        styles: ["normal", "italic"],
       },
     ],
   },
   content: {
     highlight: {
-      theme: "dracula-soft",
+      theme: {
+        default: "github-light",
+        dark: "dracula-soft",
+      },
       langs: [
         "vue",
         "html",

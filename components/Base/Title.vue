@@ -21,7 +21,15 @@ const props = withDefaults(
   }
 )
 
-const isBold = computed(() => {
+// Tamanhos grandes usam a serif de display (Lora).
+// Tamanhos menores usam Inter, com peso controlado pela prop `bold`.
+const isDisplay = computed(() => props.size === "lg" || props.size === "xl")
+
+const fontClasses = computed(() => {
+  if (isDisplay.value) {
+    const weight = props.bold ? "font-semibold" : "font-medium"
+    return `font-display ${weight} tracking-tight leading-[1.12]`
+  }
   return props.bold ? "font-bold" : "font-semibold"
 })
 
@@ -29,19 +37,19 @@ const sizeClasses: SizeClasses = {
   xs: "text-base md:text-lg",
   sm: "text-lg md:text-xl",
   md: "text-xl md:text-2xl",
-  lg: "text-2xl md:text-3xl",
-  xl: "text-3xl md:text-4xl",
+  lg: "text-3xl md:text-4xl lg:text-5xl",
+  xl: "text-4xl md:text-5xl lg:text-6xl",
 }
 </script>
 
 <template>
   <Component
-    class="font-bold text-balance text-neutral-200"
+    class="text-balance text-text"
     :is="props.as"
     :class="[
       { 'mx-auto text-center': props.center },
       sizeClasses[props.size],
-      isBold,
+      fontClasses,
     ]"
   >
     <template v-if="props.label">

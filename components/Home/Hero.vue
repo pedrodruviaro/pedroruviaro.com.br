@@ -1,9 +1,9 @@
 <script setup lang="ts"></script>
 
 <template>
-  <section class="max-w-2xl space-y-6">
+  <section class="max-w-2xl">
     <div
-      class="w-20 h-20 rounded-full overflow-hidden ring-1 ring-neutral-800/60"
+      class="relative w-20 h-20 rounded-full overflow-hidden ring-1 ring-border/60 dark:ring-border/15 shadow-glow"
     >
       <img
         src="https://avatars.githubusercontent.com/u/82953655"
@@ -11,28 +11,24 @@
         alt="Pedro, visto de frente"
         width="80"
         height="80"
-        class="object-cover"
+        class="h-full w-full object-cover"
       />
     </div>
 
-    <BaseTitle
-      as="h1"
-      size="xl"
-      class="font-medium leading-tight text-neutral-100"
-    >
+    <BaseTitle as="h1" size="lg" class="mt-7">
       Olá, eu sou o Pedro. <br />
-      <strong class="font-extrabold text-white">Desenvolvedor Front End</strong>
+      <span class="text-gradient">Desenvolvedor Front End</span>
     </BaseTitle>
 
-    <p class="text-neutral-300 leading-relaxed lg:text-lg">
+    <p class="mt-6 text-text-muted leading-relaxed lg:text-lg">
       Desenvolvedor web com mais de três anos de experiência focado em
       front-end, especialmente na stack
-      <strong class="font-semibold text-white">Vue</strong>,
-      <strong class="font-semibold text-white">Nuxt</strong> e
-      <strong class="font-semibold text-white">TypeScript</strong>. Atualmente,
+      <strong class="font-semibold text-text">Vue</strong>,
+      <strong class="font-semibold text-text">Nuxt</strong> e
+      <strong class="font-semibold text-text">TypeScript</strong>. Atualmente,
       também navego no universo
-      <strong class="font-semibold text-white">PHP/Laravel</strong> e
-      <strong class="font-semibold text-white">Node.js</strong>, expandindo
+      <strong class="font-semibold text-text">PHP/Laravel</strong> e
+      <strong class="font-semibold text-text">Node.js</strong>, expandindo
       minhas habilidades para o back-end e projetos fullstack.
     </p>
   </section>

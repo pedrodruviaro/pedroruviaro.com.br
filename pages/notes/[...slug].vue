@@ -6,24 +6,40 @@ import { formatDate } from "~/utils/post/formatDate"
   <BaseContainer as="section">
     <BaseProgressBar />
 
-    <div
-      class="prose prose-invert max-w-[100%] prose-headings:text-zinc-100 prose-p:text-zinc-300 prose-strong:text-zinc-100 prose-code:text-zinc-100 prose-pre:border prose-pre:border-zinc-800 prose-pre:bg-zinc-950 prose-a:text-zinc-200 prose-a:underline-offset-4 hover:prose-a:text-white"
-    >
+    <article class="mx-auto max-w-[46rem]">
       <ContentDoc>
         <template v-slot="{ doc }">
           <div>
-            <div class="mb-6 lg:mb-8 flex gap-3 items-center flex-wrap">
+            <NuxtLink
+              to="/notes"
+              class="group mb-8 inline-flex items-center gap-1.5 text-sm font-medium text-text-muted transition-colors hover:text-text"
+            >
+              <span
+                class="transition-transform duration-200 group-hover:-translate-x-1"
+                aria-hidden="true"
+                >←</span
+              >
+              Todas as notas
+            </NuxtLink>
+
+            <div class="mb-8 flex flex-wrap items-center gap-3 lg:mb-10">
               <NuxtLink
                 :to="`/notes/tag/${doc.tag}`"
                 class="text-inherit no-underline font-normal"
               >
                 <BaseTag>{{ doc.tag }}</BaseTag>
               </NuxtLink>
-              <p class="text-sm mb-0 mt-0 text-zinc-500">
+              <span class="h-1 w-1 rounded-full bg-text-muted/50" />
+              <p class="m-0 text-sm text-text-muted">
                 {{ formatDate(doc.date) }}
               </p>
             </div>
-            <ContentRenderer :value="doc" />
+
+            <div
+              class="prose prose-lg max-w-none prose-headings:font-display prose-headings:font-normal prose-headings:tracking-tight prose-h1:text-4xl prose-h1:lg:text-5xl prose-h1:mb-8 prose-a:font-medium prose-a:no-underline hover:prose-a:underline prose-a:underline-offset-4 prose-pre:rounded-xl prose-pre:border prose-pre:border-border/60 dark:prose-pre:border-border/10 prose-img:rounded-xl prose-img:border prose-img:border-border/60 dark:prose-img:border-border/10"
+            >
+              <ContentRenderer :value="doc" />
+            </div>
           </div>
         </template>
 
@@ -31,6 +47,6 @@ import { formatDate } from "~/utils/post/formatDate"
           <PostsNotFound />
         </template>
       </ContentDoc>
-    </div>
+    </article>
   </BaseContainer>
 </template>
