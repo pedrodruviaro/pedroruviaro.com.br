@@ -20,7 +20,8 @@ export default defineNuxtConfig({
     cssPath: "~/assets/css/main.css",
   },
   app: {
-    pageTransition: { name: "page", mode: "out-in" },
+    // A page transition (nome "page" + reset de scroll) é definida em app.vue,
+    // via prop :transition do <NuxtPage>, para sincronizar o reset com o Lenis.
     head: {
       script: [
         {
