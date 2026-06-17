@@ -16,6 +16,13 @@ const links = [
 
 const { scrolled, headerHeight } = useHeaderScroll()
 
+const route = useRoute()
+const isHome = computed(() => route.path === "/")
+
+// Na home o avatar entra/sai com a rolagem (animação). Nas demais páginas
+// ele fica sempre visível.
+const showAvatar = computed(() => !isHome.value || scrolled.value)
+
 const header = ref<{ $el: HTMLElement } | null>(null)
 
 onMounted(() => {
@@ -41,14 +48,13 @@ onMounted(() => {
     >
       <Transition name="header-avatar">
         <NuxtLink
-          v-if="scrolled"
+          v-if="showAvatar"
           to="/"
           aria-label="Início"
           class="header-avatar relative shrink-0 h-9 w-9 rounded-full overflow-hidden ring-1 ring-border/60 dark:ring-border/15"
         >
           <img
-            src="https://avatars.githubusercontent.com/u/82953655"
-            srcset="/images/avatar-160.webp 2x, /images/avatar-240.webp 3x"
+            src="/images/profile.png"
             alt="Pedro, visto de frente"
             width="36"
             height="36"

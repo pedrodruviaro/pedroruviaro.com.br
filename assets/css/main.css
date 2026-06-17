@@ -35,7 +35,7 @@
 
   html,
   body {
-    @apply font-sans scroll-smooth overflow-x-hidden bg-bg text-text antialiased;
+    @apply font-sans overflow-x-hidden bg-bg text-text antialiased;
   }
 
   body {
