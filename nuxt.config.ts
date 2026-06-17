@@ -16,6 +16,15 @@ export default defineNuxtConfig({
   sitemap: {
     strictNuxtContentPaths: true,
   },
+  // Redirects 301 permanentes: a seção foi renomeada de /notes para /insights,
+  // então as URLs antigas (já publicadas no Google, LinkedIn, etc.) continuam
+  // funcionando. O `**` preserva o restante do caminho:
+  //   /notes/meu-post      -> /insights/meu-post
+  //   /notes/tag/vue       -> /insights/tag/vue
+  routeRules: {
+    "/notes": { redirect: { to: "/insights", statusCode: 301 } },
+    "/notes/**": { redirect: { to: "/insights/**", statusCode: 301 } },
+  },
   tailwindcss: {
     cssPath: "~/assets/css/main.css",
   },

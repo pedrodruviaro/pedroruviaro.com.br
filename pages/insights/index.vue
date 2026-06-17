@@ -1,36 +1,30 @@
 <script setup lang="ts">
 import type { ParsedContent } from "@nuxt/content"
 
-const route = useRoute()
-const slug = computed(() => route.params.slug as string)
-
 useSeoMeta({
-  title: `Posts sobre: ${slug.value}`,
-  description: `Confira o que eu ando escrevendo sobre ${slug.value}`,
+  title: "Insights",
+  description: "O que eu ando escrevendo",
 })
 
 const notes = ref<ParsedContent[]>([])
 
-const LIMIT = 10
+const LIMIT = 14
 const skip = ref(0)
 const numOfPages = ref(0)
 const currentPage = ref(1)
+
+const route = useRoute()
 
 const initialPage = computed(() => parseInt(route.query.page as string) || 1)
 currentPage.value = initialPage.value
 skip.value = (currentPage.value - 1) * LIMIT
 
-const { data: totalCount } = await useAsyncData("slug-notes-count", () =>
-  queryContent("/notes").where({ tag: slug.value }).count()
+const { data: totalCount } = await useAsyncData("notes-count", () =>
+  queryContent("/insights").count()
 )
 
-const { data } = await useAsyncData("notes-tag-slug", () =>
-  queryContent("/notes")
-    .sort({ date: -1 })
-    .limit(LIMIT)
-    .skip(skip.value)
-    .where({ tag: slug.value })
-    .find()
+const { data } = await useAsyncData("notes", () =>
+  queryContent("/insights").sort({ date: -1 }).limit(LIMIT).skip(skip.value).find()
 )
 
 if (data.value && totalCount.value) {
@@ -48,11 +42,10 @@ async function fetchNotes(page: number) {
   skip.value = (currentPage.value - 1) * LIMIT
 
   try {
-    const data = await queryContent("/notes")
+    const data = await queryContent("/insights")
       .sort({ date: -1 })
       .limit(LIMIT)
       .skip(skip.value)
-      .where({ tag: slug.value })
       .find()
 
     notes.value = data
@@ -75,20 +68,20 @@ watch(
 <template>
   <BaseContainer as="section">
     <div class="mb-10 lg:mb-14 max-w-2xl">
-      <NuxtLink
-        to="/notes"
-        class="group mb-5 inline-flex items-center gap-1.5 text-sm font-medium text-text-muted transition-colors hover:text-text"
-      >
-        <span
-          class="transition-transform duration-200 group-hover:-translate-x-1"
-          aria-hidden="true"
-          >←</span
-        >
-        Todas as notas
-      </NuxtLink>
-      <BaseTitle as="h1" size="lg">
-        Posts sobre <span class="text-gradient">{{ slug }}</span>
-      </BaseTitle>
+      <p class="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-brand">
+        Insights
+      </p>
+      <BaseTitle
+        as="h1"
+        size="lg"
+        label="Compartilhando de tudo um pouco"
+        class="mb-4"
+      />
+
+      <p class="text-text-muted leading-relaxed lg:text-lg">
+        Por aqui eu gosto de compartilhar dicas, trechos de código algumas
+        reflexões sobre carreira e tecnologia.
+      </p>
     </div>
 
     <PostsList v-if="notes && notes.length > 0">
@@ -108,13 +101,13 @@ watch(
       <button
         v-for="index in numOfPages"
         :key="index"
+        @click="() => router.push({ query: { page: index } })"
         class="h-9 min-w-9 px-2 grid place-items-center rounded-lg border text-sm transition-all duration-200"
         :class="
           currentPage === index
             ? 'border-transparent bg-gradient-to-br from-brand to-brand-2 text-white shadow-glow'
             : 'border-border/60 dark:border-border/10 bg-surface/50 text-text-muted hover:border-brand/40 hover:text-text'
         "
-        @click="() => router.push({ query: { page: index } })"
       >
         {{ index }}
       </button>
