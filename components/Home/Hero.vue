@@ -1,13 +1,16 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+const { scrolled } = useHeaderScroll()
+</script>
 
 <template>
-  <section class="max-w-2xl">
+  <section class="max-w-3xl">
     <div
-      class="relative w-20 h-20 rounded-full overflow-hidden ring-1 ring-border/60 dark:ring-border/15 shadow-glow"
+      class="relative w-20 h-20 lg:w-32 lg:h-32 rounded-full overflow-hidden transition-opacity duration-500"
+      :class="scrolled ? 'opacity-0' : 'opacity-100'"
+      :aria-hidden="scrolled"
     >
       <img
-        src="https://avatars.githubusercontent.com/u/82953655"
-        srcset="/images/avatar-160.webp 2x, /images/avatar-240.webp 3x"
+        src="/images/profile.png"
         alt="Pedro, visto de frente"
         width="80"
         height="80"
@@ -15,12 +18,12 @@
       />
     </div>
 
-    <BaseTitle as="h1" size="lg" class="mt-7">
+    <BaseTitle as="h1" size="xl" class="mt-7">
       Olá, eu sou o Pedro. <br />
       <span class="text-gradient">Desenvolvedor Front End</span>
     </BaseTitle>
 
-    <p class="mt-6 text-text-muted leading-relaxed lg:text-lg">
+    <p class="mt-6 max-w-[40rem] text-text-muted leading-relaxed lg:text-lg">
       Desenvolvedor web com mais de três anos de experiência focado em
       front-end, especialmente na stack
       <strong class="font-semibold text-text">Vue</strong>,
