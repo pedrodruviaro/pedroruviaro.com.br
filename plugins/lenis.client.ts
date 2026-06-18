@@ -18,18 +18,10 @@ export default defineNuxtPlugin((nuxtApp) => {
     rafId = requestAnimationFrame(raf)
   })
 
-  // Reposiciona o scroll a cada navegação (o Lenis controla a posição,
-  // então o reset nativo do Nuxt não basta).
-  const router = useRouter()
-  router.afterEach((to) => {
-    nextTick(() => {
-      if (to.hash) {
-        lenis.scrollTo(to.hash, { offset: -100 })
-      } else {
-        lenis.scrollTo(0, { immediate: true })
-      }
-    })
-  })
+  // O reset de scroll a cada navegação é feito no `onBeforeEnter` da page
+  // transition (app.vue): com `mode: "out-in"` esse momento ocorre depois que
+  // a página antiga já saiu e enquanto a nova ainda está invisível, evitando
+  // o "salto" do conteúdo que estava saindo.
 
   nuxtApp.hook("app:unmounted", () => {
     cancelAnimationFrame(rafId)

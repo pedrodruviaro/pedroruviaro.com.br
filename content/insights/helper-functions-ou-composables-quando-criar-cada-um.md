@@ -44,4 +44,4 @@ export function useFormattedDate(date: Ref<Date>) {
 
 Eu gosto de utilizar o máximo possível de funções “puras” para garantir que o código seja reaproveitado em diferentes contextos. Essa prática aumenta a flexibilidade do projeto e reduz o esforço de reescrita em outros ambientes.
 
-Por outro lado, vejo nos _composables_ uma uma forma de organizar e separar as features e lógicas do projeto que dependem diretamente do Vue. [Como citei em outro post](/notes/thin-composable-pattern), gosto de seguir com a abordagem de “thin _composables_” para separar _features_.
+Por outro lado, vejo nos _composables_ uma uma forma de organizar e separar as features e lógicas do projeto que dependem diretamente do Vue. [Como citei em outro post](/insights/thin-composable-pattern), gosto de seguir com a abordagem de “thin _composables_” para separar _features_.

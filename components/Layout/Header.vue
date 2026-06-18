@@ -9,8 +9,8 @@ const links = [
     to: "/about",
   },
   {
-    label: "Notas",
-    to: "/notes",
+    label: "Insights",
+    to: "/insights",
   },
 ]
 

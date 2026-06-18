@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { data: notes } = await useAsyncData("home-notes", () =>
-  queryContent("/notes").sort({ date: -1 }).limit(7).find(),
+  queryContent("/insights").sort({ date: -1 }).limit(7).find(),
 )
 </script>
 
@@ -11,16 +11,16 @@ const { data: notes } = await useAsyncData("home-notes", () =>
         <p
           class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-brand"
         >
-          Notas
+          Insights
         </p>
         <BaseTitle size="lg" label="O que eu ando escrevendo" />
       </div>
 
       <NuxtLink
-        to="/notes"
+        to="/insights"
         class="group hidden shrink-0 items-center gap-1.5 text-sm font-medium text-text-muted transition-colors hover:text-text sm:inline-flex"
       >
-        Ver todas
+        Ver todos
         <span
           class="transition-transform duration-200 group-hover:translate-x-1"
           aria-hidden="true"
@@ -41,10 +41,10 @@ const { data: notes } = await useAsyncData("home-notes", () =>
     </PostsList>
 
     <NuxtLink
-      to="/notes"
+      to="/insights"
       class="group mt-8 inline-flex items-center gap-1.5 rounded-full border border-border/60 dark:border-border/10 bg-surface/60 px-5 py-2.5 text-sm font-medium text-text transition-all duration-200 hover:border-brand/40 hover:shadow-glow sm:hidden"
     >
-      Ver todas as notas
+      Ver todos os insights
       <span
         class="transition-transform duration-200 group-hover:translate-x-1"
         aria-hidden="true"

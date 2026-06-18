@@ -11,7 +11,7 @@ import { formatDate } from "~/utils/post/formatDate"
         <template v-slot="{ doc }">
           <div>
             <NuxtLink
-              to="/notes"
+              to="/insights"
               class="group mb-8 inline-flex items-center gap-1.5 text-sm font-medium text-text-muted transition-colors hover:text-text"
             >
               <span
@@ -19,12 +19,12 @@ import { formatDate } from "~/utils/post/formatDate"
                 aria-hidden="true"
                 >←</span
               >
-              Todas as notas
+              Todos os insights
             </NuxtLink>
 
             <div class="mb-8 flex flex-wrap items-center gap-3 lg:mb-10">
               <NuxtLink
-                :to="`/notes/tag/${doc.tag}`"
+                :to="`/insights/tag/${doc.tag}`"
                 class="text-inherit no-underline font-normal"
               >
                 <BaseTag>{{ doc.tag }}</BaseTag>
