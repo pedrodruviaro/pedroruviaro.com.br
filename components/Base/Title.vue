@@ -18,7 +18,7 @@ const props = withDefaults(
     size: "md",
     center: false,
     bold: true,
-  }
+  },
 )
 
 // Tamanhos grandes usam a serif de display (Lora).
@@ -44,7 +44,7 @@ const sizeClasses: SizeClasses = {
 
 <template>
   <Component
-    class="text-balance text-text"
+    class="text-balance text-text leading-relaxed"
     :is="props.as"
     :class="[
       { 'mx-auto text-center': props.center },

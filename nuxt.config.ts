@@ -30,7 +30,7 @@ export default defineNuxtConfig({
   },
   app: {
     // A page transition (nome "page" + reset de scroll) é definida em app.vue,
-    // via prop :transition do <NuxtPage>, para sincronizar o reset com o Lenis.
+    // via prop :transition do <NuxtPage>.
     head: {
       script: [
         {

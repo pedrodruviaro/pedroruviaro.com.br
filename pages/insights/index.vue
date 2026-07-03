@@ -20,11 +20,15 @@ currentPage.value = initialPage.value
 skip.value = (currentPage.value - 1) * LIMIT
 
 const { data: totalCount } = await useAsyncData("notes-count", () =>
-  queryContent("/insights").count()
+  queryContent("/insights").count(),
 )
 
 const { data } = await useAsyncData("notes", () =>
-  queryContent("/insights").sort({ date: -1 }).limit(LIMIT).skip(skip.value).find()
+  queryContent("/insights")
+    .sort({ date: -1 })
+    .limit(LIMIT)
+    .skip(skip.value)
+    .find(),
 )
 
 if (data.value && totalCount.value) {
@@ -61,16 +65,17 @@ watch(
   () => initialPage.value,
   (val) => {
     fetchNotes(val)
-  }
+  },
 )
 </script>
 
 <template>
   <BaseContainer as="section">
-    <div class="mb-10 lg:mb-14 max-w-2xl">
+    <div class="mb-10 lg:mb-14">
       <p class="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-brand">
         Insights
       </p>
+
       <BaseTitle
         as="h1"
         size="lg"
@@ -97,7 +102,10 @@ watch(
 
     <p v-else class="text-text-muted">Sem posts por aqui.</p>
 
-    <div v-if="numOfPages > 1" class="flex items-center justify-end gap-2 mt-12">
+    <div
+      v-if="numOfPages > 1"
+      class="flex items-center justify-end gap-2 mt-12"
+    >
       <button
         v-for="index in numOfPages"
         :key="index"

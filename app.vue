@@ -10,21 +10,19 @@ useHead({
   },
 })
 
-const { $lenis } = useNuxtApp()
 const route = useRoute()
 
-// Como o Lenis controla a posição do scroll, o reset precisa passar por ele.
-// Fazemos isso no `onBeforeEnter`: com `mode: "out-in"` ele dispara depois que
-// a página antiga saiu e enquanto a nova ainda está invisível, então o ajuste
-// de posição não causa nenhum salto visível.
+// Com `mode: "out-in"` esse momento ocorre depois que a página antiga já
+// saiu e enquanto a nova ainda está invisível, evitando o "salto" do
+// conteúdo que estava saindo.
 const pageTransition: TransitionProps = {
   name: "page",
   mode: "out-in",
   onBeforeEnter() {
     if (route.hash) {
-      $lenis?.scrollTo(route.hash, { offset: -100, immediate: true })
+      document.querySelector(route.hash)?.scrollIntoView()
     } else {
-      $lenis?.scrollTo(0, { immediate: true })
+      window.scrollTo(0, 0)
     }
   },
 }
