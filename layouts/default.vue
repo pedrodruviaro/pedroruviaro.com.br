@@ -3,7 +3,7 @@
 <template>
   <LayoutBackground />
   <LayoutHeader />
-  <main class="my-10 lg:my-16 pt-24 lg:pt-28 main-content">
+  <main class="my-10 lg:my-16 pt-24 main-content">
     <slot />
   </main>
   <LayoutFooter />

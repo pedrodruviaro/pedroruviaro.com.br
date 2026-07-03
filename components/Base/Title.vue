@@ -18,7 +18,7 @@ const props = withDefaults(
     size: "md",
     center: false,
     bold: true,
-  }
+  },
 )
 
 // Tamanhos grandes usam a serif de display (Lora).
