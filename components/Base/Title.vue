@@ -44,7 +44,7 @@ const sizeClasses: SizeClasses = {
 
 <template>
   <Component
-    class="text-balance text-text leading-relaxed"
+    class="text-balance text-text"
     :is="props.as"
     :class="[
       { 'mx-auto text-center': props.center },
