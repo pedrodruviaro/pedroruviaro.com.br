@@ -24,6 +24,8 @@ export default defineNuxtConfig({
   routeRules: {
     "/notes": { redirect: { to: "/insights", statusCode: 301 } },
     "/notes/**": { redirect: { to: "/insights/**", statusCode: 301 } },
+    // Redirect 301: a rota /about foi renomeada para /sobre
+    "/about": { redirect: { to: "/sobre", statusCode: 301 } },
   },
   tailwindcss: {
     cssPath: "~/assets/css/main.css",
@@ -32,6 +34,10 @@ export default defineNuxtConfig({
     // A page transition (nome "page" + reset de scroll) é definida em app.vue,
     // via prop :transition do <NuxtPage>.
     head: {
+      link: [
+        { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+        { rel: "alternate icon", href: "/favicon.ico" },
+      ],
       script: [
         {
           // No-flash: aplica o tema antes do paint (localStorage > preferência do SO, padrão dark)

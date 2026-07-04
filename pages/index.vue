@@ -23,7 +23,7 @@ useSeoMeta({
 
     <BaseContainer>
       <HomeHero />
-      <HomeSocialLinks class="mt-6" />
+      <HomeSocialLinks class="mt-10" />
       <HomeLatestPosts class="mt-10 lg:mt-20" />
     </BaseContainer>
   </div>

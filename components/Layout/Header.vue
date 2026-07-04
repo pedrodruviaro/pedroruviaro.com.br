@@ -6,7 +6,7 @@ const links = [
   },
   {
     label: "Sobre",
-    to: "/about",
+    to: "/sobre",
   },
   {
     label: "Insights",
