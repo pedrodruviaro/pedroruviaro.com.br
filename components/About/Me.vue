@@ -6,24 +6,32 @@
       <BaseTitle as="h1" size="lg" label="Sobre mim" />
     </template>
     <p>
-      Com mais de três anos de experiência na área de front-end, já trabalhei
-      com alguns frameworks <strong>JavaScript e TypeScript</strong>, como
-      <strong>Vue, Nuxt, React e Next</strong>. Atualmente, estudo e me
-      aprofundo também em <strong>PHP e Laravel</strong>, expandindo minhas
-      habilidades para o back-end e projetos fullstack.
+      Tenho mais de 5 anos de experiência no desenvolvimento de aplicações web,
+      atuando principalmente com React e, mais recentemente, C#. Além do
+      desenvolvimento front-end, também participo de projetos na área de
+      marketing, criando sites e landing pages com foco em desempenho, SEO e
+      conversão.
     </p>
+
     <p>
-      Iniciei minha jornada em 2021, migrando da área de Química, e desde então
-      tenho me aprofundado cada vez mais nesse mundo do desenvolvimento. Gosto
-      de estudar, ensinar e aprender coisas novas. Em 2024, comecei o projeto
-      <NuxtLink
-        class="border-b inline-block border-dashed hover:opacity-80"
+      Ao longo da minha carreira, estive envolvido em diferentes etapas dos
+      projetos, desde o contato com clientes e levantamento de requisitos até o
+      planejamento, gestão das entregas e implementação das soluções.
+    </p>
+
+    <p>
+      Minha jornada na tecnologia começou em 2021, após uma transição de
+      carreira da Química. Desde então, mantenho o hábito de estudar,
+      compartilhar conhecimento e experimentar novas ideias. Em 2024, co-fundei
+      a
+      <a
+        href="https://www.linkedin.com/company/wwwire"
         target="_blank"
         rel="nofollow"
-        href="https://www.wire.art.br/"
-        >wire</NuxtLink
-      >, onde oferecemos serviços de desenvolvimento, design, e consultoria de
-      marketing e SEO para pessoas físicas e empresas.
+        >wire</a
+      >, onde desenvolvemos projetos digitais para empresas, unindo
+      desenvolvimento, design e estratégias de marketing para transformar
+      objetivos de negócio em produtos digitais tangíveis e mensuráveis.
     </p>
   </AboutSection>
 </template>

@@ -1,9 +1,11 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: "Sobre",
-  description: "Conheça mais sobre mim.",
-  ogTitle: "Sobre",
-  ogDescription: "Conheça mais sobre mim.",
+  title: "Sobre mim",
+  description:
+    "Desenvolvedor front-end especializado em Vue e React. Saiba mais sobre minha experiência, habilidades e projetos.",
+  ogTitle: "Sobre mim",
+  ogDescription:
+    "Desenvolvedor front-end especializado em Vue e React. Saiba mais sobre minha experiência, habilidades e projetos.",
 })
 </script>
 

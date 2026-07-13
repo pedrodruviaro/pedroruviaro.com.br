@@ -6,7 +6,7 @@ export const jobExperiences = [
       "Concepção e manutenção de projetos de alta disponibilidade e alcance internacional, propondo e desenvolvendo boas práticas para a evolução sustentável das aplicações, utilizando microsserviços, testes automatizados e clean code.",
       "Desenvolvimento e manutenção do novo site da empresa, focado em performance, SEO e UX, trabalhando de perto com a equipe de marketing e design.",
     ],
-    stack: "TypeScript, React, NodeJS, Express",
+    stack: "React, NextJS, TypeScript, C#, NodeJS, Python",
   },
   {
     title: "Desenvolvedor Front-End @ wire art",
@@ -16,7 +16,7 @@ export const jobExperiences = [
       "Consultoria e melhorias/correções de SEO.",
       "Gestão e acompanhamento de projetos.",
     ],
-    stack: "TypeScript, Vue, Nuxt, Firebase, WordPress",
+    stack: "React, TypeScript, Vue, Nuxt, Firebase, WordPress",
   },
   {
     title: "Desenvolvedor Front-End @ Bowe | B2B Growth",
@@ -28,10 +28,10 @@ export const jobExperiences = [
       "Trabalho em conjunto com a equipe de marketing para entender os objetivos das campanhas e implementar recursos que ampliem seu impacto.",
       "Apoio na comunicação com designers e equipe de planejamento estratégico para garantir uma boa execução dos projetos.",
       "Criação de aplicações internas para a empresa, com o objetivo de auxiliar e garantir o bom funcionamento dos processos.",
-      "Oportunidade de trabalhar com grandes empresas, desenvolvendo soluções personalizadas para atender às suas necessidades específicas.",
+      "Oportunidade de trabalhar com grandes empresas, como Lenovo, Adobe e Semantix, desenvolvendo soluções personalizadas para atender às necessidades específicas de cada uma.",
     ],
     stack:
-      "TypeScript, Vue, Nuxt, React, Next, Gatsby, Firebase, Supabase, GraphQL, WordPress, NodeJS",
+      "TypeScript, Vue, Nuxt, React, NextJS, Gatsby, Firebase, Supabase, GraphQL, WordPress, NodeJS",
   },
 ]
 
