@@ -33,28 +33,18 @@ const stack = [
       <BaseTitle size="md" label="Stack de trabalho" />
     </template>
     <p>
-      Já trabalhei com alguns frameworks e bibliotecas JavaScript, no entanto,
-      se eu tivesse que escolher minha stack de tecnologia dos sonhos (a que
-      mais gosto de trabalhar), seria a seguinte:
+      Atualmente trabalho principalmente com React e C#, desenvolvendo
+      aplicações web e participando de projetos que vão desde a definição dos
+      requisitos até a entrega final. Também tenho experiência com TypeScript,
+      Next.js e ferramentas do ecossistema moderno de desenvolvimento front-end.
     </p>
 
-    <div class="flex items-center gap-6 pt-6 pb-5 lg:gap-8">
-      <BaseTooltip v-for="logo in stack" :key="logo.path" :text="logo.title">
-        <img
-          :src="logo.path"
-          :alt="logo.title"
-          :width="logo.width"
-          :height="logo.height"
-          class="grayscale-[100%] opacity-60 pb-1 hover:grayscale-0 hover:opacity-80 transition-all"
-        />
-      </BaseTooltip>
-    </div>
-
     <p>
-      Por trabalhar muito de perto com designers, tenho conhecimentos em Figma e
-      UI/UX. Da minha passagem por agência, trago uma forte bagagem de SEO e
-      otimização web, além de experiência em lidar com clientes, prazos e
-      mudanças de escopo.
+      Além do desenvolvimento, atuo próximo das equipes de marketing e design,
+      transformando layouts em interfaces responsivas e performáticas. Essa
+      experiência me trouxe uma boa base em SEO, performance, acessibilidade e
+      otimização web, além de vivência com clientes, planejamento de projetos,
+      definição de escopo e gestão de entregas.
     </p>
   </AboutSection>
 </template>
