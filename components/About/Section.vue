@@ -6,7 +6,7 @@
       <slot name="header" />
     </div>
     <div
-      class="space-y-2 leading-relaxed text-text-muted lg:space-y-3 [&_strong]:font-semibold [&_strong]:text-text [&_a]:text-brand [&_a]:transition-opacity hover:[&_a]:opacity-80"
+      class="space-y-2 leading-relaxed text-text-muted lg:space-y-3 [&_strong]:font-semibold [&_strong]:text-text [&_a]:text-brand [&_a]:underline-offset-4 hover:[&_a]:underline"
     >
       <slot />
     </div>

@@ -37,7 +37,7 @@ useSeoMeta({
           target="_blank"
           rel="nofollow"
           href="https://www.linkedin.com/in/pedroruviaro/"
-          class="border-b border-dashed hover:opacity-80"
+          class="border-b border-dashed hover:border-solid"
           >Entre em contato comigo e vamos conversar!
         </NuxtLink>
       </p>

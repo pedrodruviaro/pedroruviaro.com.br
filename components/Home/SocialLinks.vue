@@ -41,7 +41,7 @@ const links = [
             :href="link.href"
             :target="link.target"
             :rel="link.rel"
-            class="group h-11 w-11 rounded-full border border-border/60 dark:border-border/10 bg-surface/60 grid place-items-center backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:bg-surface hover:shadow-glow"
+            class="group h-11 w-11 rounded-full border border-border/60 dark:border-border/10 bg-surface/60 grid place-items-center backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:bg-surface"
           >
             <img
               :src="`/images/${link.iconPath}`"

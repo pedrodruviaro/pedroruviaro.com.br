@@ -20,7 +20,7 @@ const { scrolled } = useHeaderScroll()
 
     <BaseTitle as="h1" size="xl" class="mt-7">
       Olá, eu sou o Pedro. <br />
-      <span class="text-gradient">Desenvolvedor Front End</span>
+      Desenvolvedor Front End
     </BaseTitle>
 
     <p class="mt-6 max-w-[58ch] text-text-muted leading-relaxed lg:text-lg">

@@ -113,7 +113,7 @@ watch(
         class="h-9 min-w-9 px-2 grid place-items-center rounded-lg border text-sm transition-all duration-200"
         :class="
           currentPage === index
-            ? 'border-transparent bg-gradient-to-br from-brand to-brand-2 text-white shadow-glow'
+            ? 'border-transparent bg-brand text-brand-fg'
             : 'border-border/60 dark:border-border/10 bg-surface/50 text-text-muted hover:border-brand/40 hover:text-text'
         "
       >

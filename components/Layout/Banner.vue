@@ -10,9 +10,7 @@
     id="banner"
     class="block py-3 sm:py-2.5 group"
   >
-    <BaseContainer
-      class="hover:opacity-70 flex items-center justify-between gap-2"
-    >
+    <BaseContainer class="flex items-center justify-between gap-2">
       <span
         class="font-semibold text-sm md:text-base text-white group-hover:underline"
       >
@@ -37,6 +35,6 @@
 
 <style scoped>
 #banner {
-  background: linear-gradient(20deg, #ab00f49a 0, #0071e2 100%);
+  background: linear-gradient(20deg, #0a0a0a 0, #3f3f3f 100%);
 }
 </style>
