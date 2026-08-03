@@ -18,15 +18,15 @@ const { scrolled } = useHeaderScroll()
       />
     </div>
 
-    <BaseTitle as="h1" size="xl" class="mt-7">
-      Olá, eu sou o Pedro. <br />
-      <span class="text-gradient">Desenvolvedor Front End</span>
-    </BaseTitle>
+    <!-- Sem título de display: a apresentação é o próprio texto corrido -->
+    <h1 class="mt-7 max-w-[55ch] text-lg leading-relaxed text-text lg:text-xl">
+      Olá, eu sou o <strong class="font-semibold">Pedro</strong>, desenvolvedor
+      front-end. Construo algumas coisas por aí e escrevo sobre o processo.
+    </h1>
 
-    <p class="mt-6 max-w-[58ch] text-text-muted leading-relaxed lg:text-lg">
-      <strong>Construo coisas e escrevo sobre o processo.</strong>
-      Trabalho com produtos digitais e compartilho por aqui o que aprendo, erro
-      e descubro no caminho.
+    <p class="mt-4 max-w-[58ch] text-text-muted leading-relaxed lg:text-lg">
+      Por aqui compartilho o que aprendo, erro e descubro no caminho: código,
+      carreira e algumas reflexões sobre tecnologia.
     </p>
   </section>
 </template>

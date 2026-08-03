@@ -9,7 +9,7 @@ const { data: notes } = await useAsyncData("home-notes", () =>
     <div class="mb-8 flex items-end justify-between gap-4">
       <div>
         <p
-          class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-brand"
+          class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-accent"
         >
           Insights
         </p>
@@ -42,7 +42,7 @@ const { data: notes } = await useAsyncData("home-notes", () =>
 
     <NuxtLink
       to="/insights"
-      class="group mt-8 inline-flex items-center gap-1.5 rounded-full border border-border/60 dark:border-border/10 bg-surface/60 px-5 py-2.5 text-sm font-medium text-text transition-all duration-200 hover:border-brand/40 hover:shadow-glow sm:hidden"
+      class="group mt-8 inline-flex items-center gap-1.5 rounded-full border border-border/60 dark:border-border/10 bg-surface/60 px-5 py-2.5 text-sm font-medium text-text transition-all duration-200 hover:border-brand/40 sm:hidden"
     >
       Ver todos os insights
       <span

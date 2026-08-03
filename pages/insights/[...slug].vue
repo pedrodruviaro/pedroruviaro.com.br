@@ -36,7 +36,7 @@ import { formatDate } from "~/utils/post/formatDate"
             </div>
 
             <div
-              class="prose prose-lg max-w-none prose-headings:font-display prose-headings:font-normal prose-headings:tracking-tight prose-h1:text-4xl prose-h1:lg:text-5xl prose-h1:mb-8 prose-a:font-medium prose-a:no-underline hover:prose-a:underline prose-a:underline-offset-4 prose-pre:rounded-xl prose-pre:border prose-pre:border-border/60 dark:prose-pre:border-border/10 prose-img:rounded-xl prose-img:border prose-img:border-border/60 dark:prose-img:border-border/10"
+              class="prose prose-lg max-w-none prose-headings:font-display prose-headings:font-normal prose-headings:tracking-tight prose-h1:text-2xl prose-h1:md:text-3xl prose-h1:mb-8 prose-a:font-medium prose-a:no-underline hover:prose-a:underline prose-a:underline-offset-4 prose-pre:rounded-xl prose-pre:border prose-pre:border-border/60 dark:prose-pre:border-border/10 prose-img:rounded-xl prose-img:border prose-img:border-border/60 dark:prose-img:border-border/10"
             >
               <ContentRenderer :value="doc" />
             </div>

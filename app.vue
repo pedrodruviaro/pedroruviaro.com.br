@@ -31,7 +31,7 @@ const pageTransition: TransitionProps = {
 <template>
   <div>
     <NuxtLayout>
-      <NuxtLoadingIndicator :height="3" color="rgb(129 140 248)" />
+      <NuxtLoadingIndicator :height="3" color="rgb(var(--accent))" />
       <NuxtPage :transition="pageTransition" />
     </NuxtLayout>
   </div>

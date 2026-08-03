@@ -23,6 +23,9 @@ module.exports = {
         "text-muted": "rgb(var(--text-muted) / <alpha-value>)",
         brand: "rgb(var(--brand) / <alpha-value>)",
         "brand-2": "rgb(var(--brand-2) / <alpha-value>)",
+        "brand-fg": "rgb(var(--brand-fg) / <alpha-value>)",
+        accent: "rgb(var(--accent) / <alpha-value>)",
+        "accent-fg": "rgb(var(--accent-fg) / <alpha-value>)",
       },
       fontFamily: {
         sans: [
@@ -39,8 +42,6 @@ module.exports = {
         display: ["Lora", "ui-serif", "Georgia", "serif"],
       },
       boxShadow: {
-        glow: "0 0 40px -8px rgb(var(--brand) / 0.35)",
-        "glow-lg": "0 8px 60px -12px rgb(var(--brand) / 0.45)",
         soft: "0 1px 2px 0 rgb(var(--text) / 0.04), 0 8px 24px -12px rgb(var(--text) / 0.12)",
       },
       typography: ({ theme }) => ({
@@ -51,8 +52,8 @@ module.exports = {
             "--tw-prose-bold": "rgb(var(--text))",
             "--tw-prose-links": "rgb(var(--brand))",
             "--tw-prose-quotes": "rgb(var(--text))",
-            "--tw-prose-quote-borders": "rgb(var(--brand) / 0.4)",
-            "--tw-prose-bullets": "rgb(var(--brand) / 0.5)",
+            "--tw-prose-quote-borders": "rgb(var(--accent) / 0.6)",
+            "--tw-prose-bullets": "rgb(var(--accent) / 0.7)",
             "--tw-prose-counters": "rgb(var(--text-muted))",
             "--tw-prose-hr": "rgb(var(--border) / 0.7)",
             "--tw-prose-captions": "rgb(var(--text-muted))",
