@@ -8,12 +8,17 @@ const props = defineProps<{
 </script>
 
 <template>
-  <article
-    class="rounded-2xl border border-border/60 dark:border-border/10 bg-surface/50 p-5 backdrop-blur-sm transition-colors duration-200 hover:border-brand/30 lg:p-6"
+  <li
+    class="grid gap-x-10 gap-y-3 py-7 first:pt-0 last:pb-0 md:grid-cols-[9.5rem_1fr] lg:py-8"
   >
-    <div
-      class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
+    <!-- Período: coluna própria no desktop, linha acima do título no mobile -->
+    <p
+      class="text-xs font-medium uppercase tracking-[0.12em] text-text-muted md:pt-1.5"
     >
+      {{ props.subtitle }}
+    </p>
+
+    <div>
       <BaseTitle
         as="h3"
         size="sm"
@@ -21,28 +26,28 @@ const props = defineProps<{
         :bold="false"
         class="!text-text"
       />
-      <p class="shrink-0 text-sm font-medium text-text-muted">
-        {{ props.subtitle }}
+
+      <ul v-if="props.content.length" class="mt-3 space-y-2">
+        <li
+          v-for="exp in props.content"
+          :key="exp"
+          class="flex gap-2.5 text-sm text-text-muted"
+        >
+          <span
+            class="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"
+            aria-hidden="true"
+          />
+          <span>{{ exp }}</span>
+        </li>
+      </ul>
+
+      <p
+        v-if="!!props.infos"
+        class="mt-4 border-l-2 border-accent/50 pl-3 text-sm text-text-muted"
+      >
+        Stack de trabalho:
+        <span class="font-medium text-text">{{ props.infos }}</span>
       </p>
     </div>
-
-    <ul v-if="props.content.length" class="mt-4 space-y-2">
-      <li
-        v-for="exp in props.content"
-        :key="exp"
-        class="flex gap-2.5 text-sm text-text-muted"
-      >
-        <span
-          class="mt-2 h-1 w-1 shrink-0 rounded-full bg-gradient-to-br from-brand to-brand-2"
-          aria-hidden="true"
-        />
-        <span>{{ exp }}</span>
-      </li>
-    </ul>
-
-    <p v-if="!!props.infos" class="mt-4 text-sm text-text-muted">
-      Stack de trabalho:
-      <span class="font-medium text-text">{{ props.infos }}</span>
-    </p>
-  </article>
+  </li>
 </template>

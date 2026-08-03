@@ -1,0 +1,106 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+Personal site + blog of Pedro Ruviaro — https://pedroruviaro.com.br/. Nuxt 3 SSR, `@nuxt/content` v2 for the blog, Tailwind for styling.
+
+**All UI copy and code comments are in Brazilian Portuguese** (`htmlAttrs.lang: "pt-BR"`). Match that when adding either.
+
+## Commands
+
+Package manager is **pnpm** (`packageManager` is pinned in package.json). Node **20.19** (`.nvmrc`).
+
+```bash
+pnpm install
+pnpm dev        # dev server on :3000
+pnpm build      # nitro server build -> .output/
+pnpm generate   # static prerender
+pnpm preview
+```
+
+There is **no test suite and no linter/formatter configured** — no test script, no vitest/eslint/prettier dependency. Don't reference or invent one. `nuxt typecheck` is also not usable: `vue-tsc` isn't installed and the command fails on module resolution, not on project errors.
+
+To verify a change, run `pnpm build` (it type-checks templates and fails on real errors) and/or `pnpm dev`.
+
+## Color system — read before touching any style
+
+Every color in the app flows through **RGB-triplet CSS custom properties** defined once in [assets/css/main.css](assets/css/main.css) under `:root` (light) and `.dark`, then exposed to Tailwind in [tailwind.config.js](tailwind.config.js) as `rgb(var(--token) / <alpha-value>)`.
+
+Tokens: `--bg`, `--surface`, `--surface-2`, `--border`, `--text`, `--text-muted`, `--brand`, `--brand-2`, `--brand-fg`, `--accent`, `--accent-fg`.
+
+Rules that follow from this:
+
+- **Never hardcode a hex/rgb color or use a stock Tailwind palette color** (`text-indigo-500`, `bg-slate-900`, …) in a component. Use the semantic utilities: `bg-bg`, `bg-surface`, `text-text`, `text-text-muted`, `border-border`, `text-brand`.
+- Triplets are stored **without** `rgb()` precisely so alpha works: `border-border/60`, `bg-brand/15`.
+- The base palette is deliberately **monochrome** (pure neutrals, no hue) in both themes: `--brand` is the max-contrast end, `--brand-2` the mid grey. Light mode is a light grey (not white); dark mode a dark grey (not black).
+- `--accent` is the **single hued token**: a terracotta, and the only place color enters the design. It is reserved for **small details** — page loading indicator, the reading progress bar, the post card's left hover rule and arrow, text selection, focus rings, the dot in the logo, tag pills, list bullets and quote borders. Don't use it for large fills, body text, or headings, and don't add other hues. Text over `bg-accent` uses `text-accent-fg`.
+- `--brand` **inverts between themes** (near-black in light, near-white in dark). So anything drawn *on top of* `bg-brand` must use `text-brand-fg`, never `text-white` — that token inverts with it. This is the easiest bug to introduce here.
+- Design direction is flat: no glow/light effects, no hover shadows, no gradient-filled text, and **all text renders at full opacity** (use underline / color / border for hover feedback, not `opacity-*`). There is intentionally no `shadow-glow` utility.
+
+## Dark mode
+
+`darkMode: "class"`, toggled on `<html>`.
+
+The **source of truth for the initial theme is an inline no-flash script** in `app.head.script` in [nuxt.config.ts](nuxt.config.ts) — it runs before paint, reads `localStorage.theme`, falls back to the OS preference, and defaults to **dark**. [composables/useTheme.ts](composables/useTheme.ts) does *not* decide the initial value; its `init()` reads the class back off the DOM to sync reactive state at mount. If you change the default or the storage key, change it in **both** places.
+
+## Content pipeline
+
+Posts are markdown in `content/insights/`, served at `/insights/<filename>`.
+
+Frontmatter is minimal — only `date` (string `"YYYY-MM-DD"`) and `tag` (a **single** string, not an array):
+
+```markdown
+---
+date: "2025-04-24"
+tag: "css"
+---
+
+# Title lives in the h1, not in frontmatter
+```
+
+The post title is the `# h1` inside the body; listing components read `title` from the parsed doc. Tags are free-form strings that drive `/insights/tag/<tag>` — adding a post with a new tag creates that page implicitly, no registry to update.
+
+Markdown rendering:
+- Prose components are overridden in `components/content/` (`ProseA` forces `target="_blank"`, `ProseCodeInline` restyles inline code). Add files there to restyle other elements.
+- The `prose` typography classes live on the wrapper in [pages/insights/[...slug].vue](pages/insights/[...slug].vue), with prose CSS variables mapped to the design tokens in tailwind.config.js.
+- Syntax highlighting is Shiki **dual-theme** (`github-light` / `dracula-soft`) configured in nuxt.config; the `.shiki` / `.dark .shiki` rules at the bottom of main.css swap the CSS variables. New languages must be added to `content.highlight.langs`.
+- Some posts embed raw HTML with stock Tailwind classes in code samples — those are documentation of the snippet, not app styling, and are exempt from the color rules above.
+
+## Pagination
+
+[pages/insights/index.vue](pages/insights/index.vue) (`LIMIT` 14) and [pages/insights/tag/[slug].vue](pages/insights/tag/[slug].vue) (`LIMIT` 10) implement the **same pattern twice**, near-identically: `useAsyncData` + `queryContent().count()` for SSR of the first page, then a client-side `queryContent()` in `fetchNotes()` on page change, driven by the `?page=` query and a `watch`. If you fix a bug in one, fix the other.
+
+## Legacy URL redirects
+
+`routeRules` in nuxt.config keeps already-published URLs alive: `/notes/**` → `/insights/**` and `/about` → `/sobre`, both 301. These are indexed externally — don't remove them or rename those sections without adding new rules.
+
+## Cross-component state
+
+Shared state uses `useState` in composables rather than props:
+
+- [composables/useHeaderScroll.ts](composables/useHeaderScroll.ts) coordinates the header and the hero. `Header` measures its own height into `headerHeight` on mount; `scrolled` derives from window scroll. When scrolled, `Header` reveals the avatar and `Hero` hides its own — two components animating in opposite directions off one flag.
+
+## Conventions
+
+- Components are auto-imported with the directory as prefix: `components/Home/Hero.vue` → `<HomeHero />`, `components/Base/Title.vue` → `<BaseTitle />`.
+- `BaseTitle` and `BaseContainer` are the layout/typography primitives — prefer them over ad-hoc headings and width wrappers. In `BaseTitle`, sizes `lg`/`xl` switch to the Lora display serif; smaller sizes use Inter with weight from the `bold` prop.
+- Fonts come from `@nuxt/fonts` (Google provider), declared in nuxt.config: **Inter** as `font-sans`, **Lora** as `font-display`.
+- Per-page SEO is `useSeoMeta()` in each page; the title suffix is the `titleTemplate` in [app.vue](app.vue). Sitemap uses `strictNuxtContentPaths: true`, so content routes are derived automatically.
+- Page transitions are defined once in app.vue (`:transition` on `<NuxtPage>`) with the `.page-enter/leave` CSS in main.css, including scroll/hash restore in `onBeforeEnter`.
+
+## Dash-prefixed files (parked work)
+
+`pages/-projects.vue` and `components/-Portfolio/` are a parked portfolio section. The behaviour differs by directory and is easy to get wrong:
+
+- **Pages**: Nuxt's page scanner ignores a leading `-`, so `-projects.vue` produces **no route**.
+- **Components**: the prefix is only stripped from the name — `components/-Portfolio/Card.vue` **is** auto-imported, as `<PortfolioCard />`. It's simply never rendered.
+
+So the page is genuinely disabled, the component is live-but-unused. `types.ts` exports the `Project` type and `constants/projects.ts` the data for that section. Keep these in sync with site-wide refactors (styling passes, token renames) so the section isn't broken when it's turned back on.
+
+## Unused assets
+
+`public/images/logo.svg` and `public/images/projects-shape.svg` are not referenced anywhere (the rendered wordmark is text in [components/Logo.vue](components/Logo.vue)). Both still contain a green `#62E884` accent from an older palette — ignore them when auditing colors, or delete them.
+
+`public/images/wire.svg` is a **third-party brand mark** (the wire agency, linked from [components/Layout/Banner.vue](components/Layout/Banner.vue)) and keeps its own purple/blue. Don't recolor it to match the palette.

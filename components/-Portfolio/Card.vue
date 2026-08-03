@@ -51,7 +51,7 @@ const props = defineProps<{
         :href="props.githubUrl"
         target="_blank"
         rel="nofollow"
-        class="hover:opacity-70 flex items-center gap-1 py-2 text-sm"
+        class="flex items-center gap-1 py-2 text-sm underline-offset-4 hover:underline"
       >
         <div>
           <img
@@ -70,7 +70,7 @@ const props = defineProps<{
         :href="props.liveUrl"
         target="_blank"
         rel="nofollow"
-        class="hover:opacity-70 flex items-center gap-1 py-2 text-sm"
+        class="flex items-center gap-1 py-2 text-sm underline-offset-4 hover:underline"
       >
         <div>
           <img
