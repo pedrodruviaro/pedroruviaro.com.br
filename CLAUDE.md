@@ -28,13 +28,14 @@ To verify a change, run `pnpm build` (it type-checks templates and fails on real
 
 Every color in the app flows through **RGB-triplet CSS custom properties** defined once in [assets/css/main.css](assets/css/main.css) under `:root` (light) and `.dark`, then exposed to Tailwind in [tailwind.config.js](tailwind.config.js) as `rgb(var(--token) / <alpha-value>)`.
 
-Tokens: `--bg`, `--surface`, `--surface-2`, `--border`, `--text`, `--text-muted`, `--brand`, `--brand-2`, `--brand-fg`.
+Tokens: `--bg`, `--surface`, `--surface-2`, `--border`, `--text`, `--text-muted`, `--brand`, `--brand-2`, `--brand-fg`, `--accent`, `--accent-fg`.
 
 Rules that follow from this:
 
 - **Never hardcode a hex/rgb color or use a stock Tailwind palette color** (`text-indigo-500`, `bg-slate-900`, …) in a component. Use the semantic utilities: `bg-bg`, `bg-surface`, `text-text`, `text-text-muted`, `border-border`, `text-brand`.
 - Triplets are stored **without** `rgb()` precisely so alpha works: `border-border/60`, `bg-brand/15`.
-- The palette is deliberately **monochrome** (pure neutrals, no hue) in both themes. `--brand` is the max-contrast end, `--brand-2` the mid grey.
+- The base palette is deliberately **monochrome** (pure neutrals, no hue) in both themes: `--brand` is the max-contrast end, `--brand-2` the mid grey. Light mode is a light grey (not white); dark mode a dark grey (not black).
+- `--accent` is the **single hued token**: a terracotta, and the only place color enters the design. It is reserved for **small details** — page loading indicator, the reading progress bar, the post card's left hover rule and arrow, text selection, focus rings, the dot in the logo, tag pills, list bullets and quote borders. Don't use it for large fills, body text, or headings, and don't add other hues. Text over `bg-accent` uses `text-accent-fg`.
 - `--brand` **inverts between themes** (near-black in light, near-white in dark). So anything drawn *on top of* `bg-brand` must use `text-brand-fg`, never `text-white` — that token inverts with it. This is the easiest bug to introduce here.
 - Design direction is flat: no glow/light effects, no hover shadows, no gradient-filled text, and **all text renders at full opacity** (use underline / color / border for hover feedback, not `opacity-*`). There is intentionally no `shadow-glow` utility.
 

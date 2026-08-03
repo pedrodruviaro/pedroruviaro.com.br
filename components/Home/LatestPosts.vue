@@ -9,7 +9,7 @@ const { data: notes } = await useAsyncData("home-notes", () =>
     <div class="mb-8 flex items-end justify-between gap-4">
       <div>
         <p
-          class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-brand"
+          class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-accent"
         >
           Insights
         </p>

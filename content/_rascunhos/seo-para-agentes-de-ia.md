@@ -2,7 +2,7 @@
 title: "SEO para agentes de IA: o que eu mudei num site em produção"
 description: "Passei uma semana arrumando o SEO técnico de um site e descobri que quase tudo que serve para agente de IA é SEO bem feito, com três ou quatro peças novas."
 date: 2026-07-29
-tags: "seo"
+tag: "seo"
 ---
 
 Peguei a tarefa de "otimizar o site para busca com IA" esperando encontrar alguma configuração nova, exótica, que ninguém conhece. O que eu achei foi um site sem uma única tag canonical.

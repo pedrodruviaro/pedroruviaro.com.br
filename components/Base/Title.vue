@@ -34,11 +34,11 @@ const fontClasses = computed(() => {
 })
 
 const sizeClasses: SizeClasses = {
-  xs: "text-base md:text-lg",
-  sm: "text-lg md:text-xl",
-  md: "text-xl md:text-2xl",
-  lg: "text-3xl md:text-4xl lg:text-5xl",
-  xl: "text-4xl md:text-5xl lg:text-6xl",
+  xs: "text-sm md:text-base",
+  sm: "text-base md:text-lg",
+  md: "text-lg md:text-xl",
+  lg: "text-2xl md:text-3xl",
+  xl: "text-3xl md:text-4xl",
 }
 </script>
 

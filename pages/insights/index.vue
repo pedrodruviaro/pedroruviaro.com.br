@@ -72,10 +72,6 @@ watch(
 <template>
   <BaseContainer as="section">
     <div class="mb-10 lg:mb-14">
-      <p class="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-brand">
-        Insights
-      </p>
-
       <BaseTitle
         as="h1"
         size="lg"
