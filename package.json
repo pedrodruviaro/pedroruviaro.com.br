@@ -14,8 +14,8 @@
     "@nuxt/fonts": "0.12.1",
     "@nuxtjs/robots": "^5.7.1",
     "@nuxtjs/sitemap": "^7.6.0",
-    "nuxt": "^3.21.8",
-    "vue": "^3.5.39",
+    "nuxt": "^3.21.10",
+    "vue": "^3.5.41",
     "vue-router": "^4.6.4"
   },
   "devDependencies": {
