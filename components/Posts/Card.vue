@@ -26,7 +26,7 @@ const props = defineProps<{
         {{ props.tag }}
       </BaseTag>
 
-      <p class="text-sm text-text-muted">
+      <p class="text-xs text-text-muted">
         {{ formatDate(props.date) }}
       </p>
     </div>
@@ -34,7 +34,7 @@ const props = defineProps<{
     <div class="flex items-start justify-between gap-4">
       <BaseTitle
         as="h3"
-        size="sm"
+        size="xs"
         :bold="false"
         :label="props.title"
         class="transition-colors group-hover:text-brand"
@@ -48,10 +48,7 @@ const props = defineProps<{
       </span>
     </div>
 
-    <p
-      v-if="props.description"
-      class="mt-2 text-sm text-text-muted"
-    >
+    <p v-if="props.description" class="mt-2 text-sm text-text-muted">
       {{ props.description }}
     </p>
   </NuxtLink>
