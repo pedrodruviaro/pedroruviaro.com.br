@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#ededed" />
+  <rect x="110" y="130" width="980" height="640" rx="28" fill="#f6f6f6" stroke="#cfcfcf" stroke-width="2" />
+  <rect x="110" y="130" width="250" height="640" rx="28" fill="#e6e6e6" />
+  <rect x="360" y="130" width="28" height="640" fill="#e6e6e6" />
+  <rect x="152" y="182" width="140" height="20" rx="10" fill="#cfcfcf" />
+  <rect x="152" y="248" width="166" height="16" rx="8" fill="#d9d9d9" />
+  <rect x="152" y="292" width="120" height="16" rx="8" fill="#d9d9d9" />
+  <rect x="152" y="336" width="150" height="16" rx="8" fill="#d9d9d9" />
+  <rect x="140" y="376" width="4" height="16" rx="2" fill="#e35336" />
+  <rect x="152" y="376" width="134" height="16" rx="8" fill="#c4c4c4" />
+  <rect x="152" y="420" width="110" height="16" rx="8" fill="#d9d9d9" />
+  <rect x="440" y="186" width="230" height="26" rx="13" fill="#d2d2d2" />
+  <rect x="440" y="256" width="180" height="120" rx="16" fill="#ededed" stroke="#dcdcdc" stroke-width="2" />
+  <rect x="644" y="256" width="180" height="120" rx="16" fill="#ededed" stroke="#dcdcdc" stroke-width="2" />
+  <rect x="848" y="256" width="180" height="120" rx="16" fill="#ededed" stroke="#dcdcdc" stroke-width="2" />
+  <rect x="440" y="420" width="588" height="294" rx="18" fill="#ededed" stroke="#dcdcdc" stroke-width="2" />
+  <rect x="486" y="580" width="52" height="96" rx="10" fill="#d6d6d6" />
+  <rect x="562" y="524" width="52" height="152" rx="10" fill="#d6d6d6" />
+  <rect x="638" y="596" width="52" height="80" rx="10" fill="#d6d6d6" />
+  <rect x="714" y="482" width="52" height="194" rx="10" fill="#e35336" />
+  <rect x="790" y="552" width="52" height="124" rx="10" fill="#d6d6d6" />
+  <rect x="866" y="508" width="52" height="168" rx="10" fill="#d6d6d6" />
+  <rect x="942" y="608" width="52" height="68" rx="10" fill="#d6d6d6" />
+  <text x="600" y="838" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#8f8f8f">imagem de exemplo 02</text>
+</svg>

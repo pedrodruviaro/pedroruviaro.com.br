@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#e4e4e4" />
+  <rect x="196" y="140" width="300" height="620" rx="40" fill="#f6f6f6" stroke="#cfcfcf" stroke-width="2" />
+  <rect x="300" y="166" width="92" height="14" rx="7" fill="#dcdcdc" />
+  <rect x="232" y="222" width="228" height="150" rx="18" fill="#ededed" stroke="#dcdcdc" stroke-width="2" />
+  <rect x="232" y="400" width="150" height="18" rx="9" fill="#d2d2d2" />
+  <rect x="232" y="436" width="200" height="14" rx="7" fill="#e0e0e0" />
+  <rect x="232" y="464" width="170" height="14" rx="7" fill="#e0e0e0" />
+  <rect x="232" y="520" width="228" height="52" rx="26" fill="#e35336" />
+  <rect x="232" y="600" width="228" height="14" rx="7" fill="#e0e0e0" />
+  <rect x="232" y="632" width="180" height="14" rx="7" fill="#e0e0e0" />
+  <rect x="596" y="220" width="300" height="620" rx="40" fill="#f1f1f1" stroke="#cfcfcf" stroke-width="2" />
+  <rect x="700" y="246" width="92" height="14" rx="7" fill="#dcdcdc" />
+  <rect x="632" y="302" width="228" height="94" rx="18" fill="#e8e8e8" stroke="#dcdcdc" stroke-width="2" />
+  <rect x="632" y="416" width="228" height="94" rx="18" fill="#e8e8e8" stroke="#dcdcdc" stroke-width="2" />
+  <rect x="632" y="530" width="228" height="94" rx="18" fill="#e8e8e8" stroke="#dcdcdc" stroke-width="2" />
+  <circle cx="1004" cy="470" r="86" fill="none" stroke="#e35336" stroke-width="16" stroke-linecap="round" stroke-dasharray="360 180" transform="rotate(-90 1004 470)" />
+  <text x="600" y="878" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#8f8f8f">imagem de exemplo 03</text>
+</svg>

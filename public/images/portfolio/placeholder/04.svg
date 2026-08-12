@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#f1f1f1" />
+  <rect x="110" y="130" width="470" height="300" rx="24" fill="#e6e6e6" stroke="#d6d6d6" stroke-width="2" />
+  <rect x="620" y="130" width="470" height="300" rx="24" fill="#ededed" stroke="#d6d6d6" stroke-width="2" />
+  <rect x="110" y="470" width="470" height="300" rx="24" fill="#ededed" stroke="#d6d6d6" stroke-width="2" />
+  <rect x="620" y="470" width="470" height="300" rx="24" fill="#e6e6e6" stroke="#d6d6d6" stroke-width="2" />
+  <circle cx="345" cy="280" r="76" fill="#d4d4d4" />
+  <path d="M700 360h310l-92-140-72 96-46-58z" fill="#d4d4d4" />
+  <rect x="160" y="540" width="240" height="24" rx="12" fill="#d4d4d4" />
+  <rect x="160" y="588" width="370" height="16" rx="8" fill="#dfdfdf" />
+  <rect x="160" y="620" width="300" height="16" rx="8" fill="#dfdfdf" />
+  <rect x="160" y="676" width="150" height="44" rx="22" fill="#e35336" />
+  <rect x="690" y="560" width="330" height="6" rx="3" fill="#d9d9d9" />
+  <rect x="690" y="560" width="190" height="6" rx="3" fill="#e35336" />
+  <circle cx="712" cy="640" r="34" fill="#dcdcdc" />
+  <rect x="766" y="622" width="180" height="16" rx="8" fill="#dcdcdc" />
+  <rect x="766" y="652" width="120" height="14" rx="7" fill="#e2e2e2" />
+  <text x="600" y="852" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#8f8f8f">imagem de exemplo 04</text>
+</svg>
