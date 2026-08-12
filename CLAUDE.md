@@ -10,7 +10,9 @@ Personal site + blog of Pedro Ruviaro — https://pedroruviaro.com.br/. Nuxt 3 S
 
 ## Commands
 
-Package manager is **pnpm** (`packageManager` is pinned in package.json). Node **20.19** (`.nvmrc`).
+Package manager is **pnpm** (`packageManager` is pinned in package.json). Node **22** (`.nvmrc`).
+
+O Node precisa acompanhar o pnpm: o corepack que vem embutido no Node 20 é anterior à 0.31.0 e quebra ao carregar o pnpm 10+ (`ERR_VM_DYNAMIC_IMPORT_CALLBACK_MISSING`), derrubando o install na Netlify. Ao subir a versão do `packageManager`, confira se o Node do `.nvmrc` traz um corepack compatível.
 
 ```bash
 pnpm install
