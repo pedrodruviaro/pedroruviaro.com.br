@@ -43,7 +43,7 @@ const props = defineProps<{
 
       <p
         v-if="!!props.infos"
-        class="mt-4 border-l-2 border-accent/50 pl-3 text-sm text-text-muted"
+        class="mt-4 border-l-2 border-accent-3 pl-3 text-sm text-text-muted"
       >
         Stack de trabalho:
         <span class="font-medium text-text">{{ props.infos }}</span>

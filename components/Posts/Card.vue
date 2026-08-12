@@ -13,7 +13,7 @@ const props = defineProps<{
 <template>
   <NuxtLink
     :to="props.path"
-    class="group relative block overflow-hidden rounded-2xl border border-border/60 dark:border-border/10 bg-surface/50 px-5 py-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-surface"
+    class="group relative block overflow-hidden rounded-2xl border border-border/60 dark:border-border/10 bg-surface/50 px-5 py-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-3 hover:bg-surface"
   >
     <!-- linha de acento à esquerda no hover -->
     <span
@@ -26,7 +26,7 @@ const props = defineProps<{
         {{ props.tag }}
       </BaseTag>
 
-      <p class="text-sm text-text-muted">
+      <p class="text-xs text-text-muted">
         {{ formatDate(props.date) }}
       </p>
     </div>
@@ -34,7 +34,7 @@ const props = defineProps<{
     <div class="flex items-start justify-between gap-4">
       <BaseTitle
         as="h3"
-        size="sm"
+        size="xs"
         :bold="false"
         :label="props.title"
         class="transition-colors group-hover:text-brand"
@@ -48,10 +48,7 @@ const props = defineProps<{
       </span>
     </div>
 
-    <p
-      v-if="props.description"
-      class="mt-2 text-sm text-text-muted"
-    >
+    <p v-if="props.description" class="mt-2 text-sm text-text-muted">
       {{ props.description }}
     </p>
   </NuxtLink>

@@ -20,9 +20,16 @@
     --brand-2: 87 87 87;
     /* Cor de texto que fica *sobre* o acento (pílulas ativas, etc.) */
     --brand-fg: 246 246 246;
-    /* Único tom com cor da paleta: terracota, usado em detalhes */
-    --accent: 166 76 48;
-    --accent-fg: 250 247 245;
+    /* Paleta quente, o único lugar onde entra cor. Três tons fixos:
+       terracota #e35336, pumpkin #ff7518 e coral #ff8559.
+       `accent` é o tom principal (o mais legível sobre o fundo do tema),
+       `accent-2` é o pumpkin (progresso e carregamento, igual nos dois temas)
+       e `accent-3` é a versão suave, para detalhes decorativos. */
+    --accent: 227 83 54;
+    --accent-2: 255 117 24;
+    --accent-3: 255 133 89;
+    /* Os laranjas são claros: texto sobre eles é sempre escuro */
+    --accent-fg: 26 26 26;
 
     color-scheme: light;
   }
@@ -37,7 +44,11 @@
     --brand: 245 245 245;
     --brand-2: 168 168 168;
     --brand-fg: 26 26 26;
-    --accent: 214 122 90;
+    /* No escuro os papéis de terracota e coral se invertem: o coral tem
+       mais contraste sobre o cinza escuro. */
+    --accent: 255 133 89;
+    --accent-2: 255 117 24;
+    --accent-3: 227 83 54;
     --accent-fg: 26 26 26;
 
     color-scheme: dark;
@@ -45,7 +56,7 @@
 
   html,
   body {
-    @apply font-sans overflow-x-hidden text-text antialiased;
+    @apply font-sans overflow-x-clip text-text antialiased;
   }
 
   /* ----------------------------------------------------------------
@@ -74,12 +85,12 @@
   }
 
   ::selection {
-    @apply bg-accent/30 text-text;
+    @apply bg-accent text-accent-fg;
   }
 
   /* Foco visível e acessível em toda a UI interativa */
   :where(a, button, [tabindex]):focus-visible {
-    @apply outline-none ring-2 ring-accent/70 ring-offset-2 ring-offset-bg rounded-md;
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg rounded-md;
   }
 }
 
