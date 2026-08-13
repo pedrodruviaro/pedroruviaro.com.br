@@ -4,6 +4,15 @@ declare global {
   }
 }
 
+export type SocialLink = {
+  label: string
+  /** Nome do arquivo do ícone dentro de /public/images */
+  icon: string
+  href: string
+  target: "_blank" | "_self"
+  rel?: string
+}
+
 export type Project = {
   title: string
   description: string
