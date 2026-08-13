@@ -88,6 +88,21 @@ Markdown rendering:
 Shared state uses `useState` in composables rather than props:
 
 - [composables/useHeaderScroll.ts](composables/useHeaderScroll.ts) coordinates the header and the hero. `Header` measures its own height into `headerHeight` on mount; `scrolled` derives from window scroll. When scrolled, `Header` reveals the avatar and `Hero` hides its own — two components animating in opposite directions off one flag.
+- [composables/useLightbox.ts](composables/useLightbox.ts) and [composables/useContactDialog.ts](composables/useContactDialog.ts) hold the open state of the two overlays. Both are rendered once (`<BaseLightbox />` per page, `<ContactDialog />` inside the footer) and opened by calling `open()` from anywhere.
+
+## Contact form
+
+The footer is the single contact surface of the site: a CTA block that opens `<ContactDialog />`, plus the Github / Linkedin / email icons. There is no contact section on `/sobre` and none in the hero — both were removed once the footer took over.
+
+- [components/Layout/Footer.vue](components/Layout/Footer.vue) holds the CTA, the social row and the copyright line, and mounts the dialog.
+- [components/Contact/Dialog.vue](components/Contact/Dialog.vue) is the modal shell (Teleport, scroll lock, Esc and click-outside), mirroring `BaseLightbox`. [components/Contact/Form.vue](components/Contact/Form.vue) has the three fields (`nome`, `email`, `assunto`) and the submit state machine. The form lives inside the dialog's `v-if`, so it remounts on every open: that's where the autofocus and the state reset come from, and it's why there's no manual reset code.
+- Social links are data in [constants/social.ts](constants/social.ts) (`socialLinks`, `contactEmail`), typed as `SocialLink` in types.ts, rendered by `<LayoutSocialLinks />`.
+
+Sending goes through [server/api/contato.post.ts](server/api/contato.post.ts), which validates the payload and posts to the **EmailJS REST API** (no SDK dependency). The keys live in `runtimeConfig.emailjs` in nuxt.config, so they stay server-side; see [.env.example](.env.example) for the `NUXT_EMAILJS_*` variables. The private key is required because the request comes from the server, not the browser, and for the same reason "Allow EmailJS API for non-browser applications" has to be enabled in the dashboard.
+
+The dashboard side is documented in [docs/emailjs.md](docs/emailjs.md) (which template field gets which value), and the template body itself lives in the repo as [docs/emailjs-template.html](docs/emailjs-template.html) so it can be edited and re-pasted. Neither file is part of the build. The template gets `nome`, `email`, `assunto`, `reply_to` and `to_email`; `assunto` sits in a `white-space: pre-wrap` div to keep the textarea's line breaks, so the variable has to stay flush against the tags.
+
+Two consequences worth knowing: the route needs the Nitro server, so a pure `pnpm generate` deploy would ship a form that 404s on submit; and validation is duplicated on purpose (client for the inline field errors, server because the endpoint is public) — the length caps in `MAX_LENGTH` mirror the `maxlength` attributes on the fields.
 
 ## Conventions
 
@@ -107,6 +122,8 @@ Shared state uses `useState` in composables rather than props:
 So the page is genuinely disabled, the component is live-but-unused. `types.ts` exports the `Project` type and `constants/projects.ts` the data for that section. Keep these in sync with site-wide refactors (styling passes, token renames) so the section isn't broken when it's turned back on.
 
 ## Unused assets
+
+`public/images/codepen-logo.svg` lost its last reference when the social links moved to the footer (which lists only Github, Linkedin and email). Add the entry back to `constants/social.ts` to use it again, or delete the file.
 
 `public/images/logo.svg` and `public/images/projects-shape.svg` are not referenced anywhere (the rendered wordmark is text in [components/Logo.vue](components/Logo.vue)). Both still contain a green `#62E884` accent from an older palette — ignore them when auditing colors, or delete them.
 

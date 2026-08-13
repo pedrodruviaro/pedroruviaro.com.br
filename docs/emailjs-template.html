@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="x-apple-disable-message-reformatting" />
+    <meta name="color-scheme" content="light" />
+    <meta name="supported-color-schemes" content="light" />
+    <title>Novo contato pelo site</title>
+  </head>
+
+  <body
+    style="
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background-color: #ededed;
+      -webkit-text-size-adjust: 100%;
+    "
+  >
+    <!-- Prévia mostrada na lista de emails, antes de abrir a mensagem -->
+    <div
+      style="
+        display: none;
+        max-height: 0;
+        overflow: hidden;
+        mso-hide: all;
+        font-size: 1px;
+        line-height: 1px;
+        color: #ededed;
+      "
+    >
+      {{nome}} escreveu: {{assunto}}
+    </div>
+
+    <table
+      role="presentation"
+      width="100%"
+      cellpadding="0"
+      cellspacing="0"
+      border="0"
+      style="background-color: #ededed"
+    >
+      <tr>
+        <td align="center" style="padding: 32px 16px">
+          <table
+            role="presentation"
+            width="600"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+            style="width: 100%; max-width: 600px"
+          >
+            <!-- Cabeçalho -->
+            <tr>
+              <td style="padding: 0 4px 20px">
+                <p
+                  style="
+                    margin: 0;
+                    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                      Roboto, Helvetica, Arial, sans-serif;
+                    font-size: 11px;
+                    font-weight: 600;
+                    letter-spacing: 2px;
+                    text-transform: uppercase;
+                    color: #5e5e5e;
+                  "
+                >
+                  <span style="color: #e35336">&bull;</span>&nbsp; Nova mensagem
+                  pelo site
+                </p>
+              </td>
+            </tr>
+
+            <!-- Cartão -->
+            <tr>
+              <td
+                style="
+                  background-color: #f6f6f6;
+                  border: 1px solid #cfcfcf;
+                  border-radius: 12px;
+                  padding: 32px;
+                "
+              >
+                <h1
+                  style="
+                    margin: 0 0 26px;
+                    font-family: Georgia, 'Times New Roman', serif;
+                    font-size: 22px;
+                    font-weight: 600;
+                    line-height: 1.3;
+                    color: #212121;
+                  "
+                >
+                  {{nome}} entrou em contato
+                </h1>
+
+                <p
+                  style="
+                    margin: 0 0 4px;
+                    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                      Roboto, Helvetica, Arial, sans-serif;
+                    font-size: 11px;
+                    font-weight: 600;
+                    letter-spacing: 1px;
+                    text-transform: uppercase;
+                    color: #5e5e5e;
+                  "
+                >
+                  Email
+                </p>
+
+                <p
+                  style="
+                    margin: 0;
+                    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                      Roboto, Helvetica, Arial, sans-serif;
+                    font-size: 15px;
+                    line-height: 1.5;
+                    color: #212121;
+                  "
+                >
+                  <a
+                    href="mailto:{{email}}"
+                    style="color: #212121; text-decoration: underline"
+                    >{{email}}</a
+                  >
+                </p>
+
+                <!-- Divisória -->
+                <div
+                  style="
+                    height: 1px;
+                    line-height: 1px;
+                    font-size: 1px;
+                    background-color: #cfcfcf;
+                    margin: 24px 0;
+                  "
+                >
+                  &nbsp;
+                </div>
+
+                <p
+                  style="
+                    margin: 0 0 10px;
+                    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                      Roboto, Helvetica, Arial, sans-serif;
+                    font-size: 11px;
+                    font-weight: 600;
+                    letter-spacing: 1px;
+                    text-transform: uppercase;
+                    color: #5e5e5e;
+                  "
+                >
+                  Assunto
+                </p>
+
+                <!-- O `white-space: pre-wrap` preserva as quebras de linha que
+                     vieram do textarea do formulário. Por causa dele, o
+                     `{{assunto}}` precisa ficar colado nas tags: qualquer
+                     espaço ou quebra em volta apareceria dentro do email. -->
+                <div style="white-space: pre-wrap; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.65; color: #212121;">{{assunto}}</div>
+
+                <!-- Botão de resposta -->
+                <table
+                  role="presentation"
+                  cellpadding="0"
+                  cellspacing="0"
+                  border="0"
+                  style="margin-top: 30px"
+                >
+                  <tr>
+                    <td
+                      align="center"
+                      style="background-color: #1a1a1a; border-radius: 999px"
+                    >
+                      <a
+                        href="mailto:{{email}}"
+                        style="
+                          display: inline-block;
+                          padding: 13px 28px;
+                          font-family: -apple-system, BlinkMacSystemFont,
+                            'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+                          font-size: 14px;
+                          font-weight: 600;
+                          line-height: 1;
+                          color: #f6f6f6;
+                          text-decoration: none;
+                        "
+                        >Responder para {{nome}} &rarr;</a
+                      >
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Rodapé -->
+            <tr>
+              <td style="padding: 20px 4px 0">
+                <p
+                  style="
+                    margin: 0;
+                    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                      Roboto, Helvetica, Arial, sans-serif;
+                    font-size: 12px;
+                    line-height: 1.6;
+                    color: #5e5e5e;
+                  "
+                >
+                  Enviado pelo formulário de contato de
+                  <a
+                    href="https://pedroruviaro.com.br/"
+                    style="color: #212121; text-decoration: underline"
+                    >pedroruviaro.com.br</a
+                  >. Basta responder este email: a resposta vai direto para
+                  {{email}}.
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

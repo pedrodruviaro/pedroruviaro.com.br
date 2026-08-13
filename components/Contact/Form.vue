@@ -1,0 +1,221 @@
+<script setup lang="ts">
+/**
+ * Campos do formulário de contato. O envio passa por `/api/contato`, que é
+ * quem fala com o EmailJS (as chaves ficam no servidor).
+ *
+ * O componente vive dentro do `v-if` do `<ContactDialog />`, então ele monta
+ * de novo a cada abertura: por isso o estado nasce limpo e o autofoco pode
+ * morar no `onMounted`.
+ */
+import { contactEmail } from "~/constants/social"
+
+const { close } = useContactDialog()
+
+type Field = "nome" | "email" | "assunto"
+
+const form = reactive<Record<Field, string>>({
+  nome: "",
+  email: "",
+  assunto: "",
+})
+
+const errors = reactive<Record<Field, string>>({
+  nome: "",
+  email: "",
+  assunto: "",
+})
+
+const status = ref<"idle" | "sending" | "success" | "error">("idle")
+const errorMessage = ref("")
+
+const nameInput = ref<HTMLInputElement | null>(null)
+
+onMounted(() => {
+  nameInput.value?.focus()
+})
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
+function validate() {
+  errors.nome = form.nome.trim() ? "" : "Informe o seu nome."
+
+  if (!form.email.trim()) {
+    errors.email = "Informe o seu email."
+  } else if (!EMAIL_PATTERN.test(form.email.trim())) {
+    errors.email = "Esse email não parece válido."
+  } else {
+    errors.email = ""
+  }
+
+  errors.assunto = form.assunto.trim() ? "" : "Escreva a sua mensagem."
+
+  return !errors.nome && !errors.email && !errors.assunto
+}
+
+async function handleSubmit() {
+  if (status.value === "sending") return
+  if (!validate()) return
+
+  status.value = "sending"
+  errorMessage.value = ""
+
+  try {
+    await $fetch("/api/contato", {
+      method: "POST",
+      body: {
+        nome: form.nome.trim(),
+        email: form.email.trim(),
+        assunto: form.assunto.trim(),
+      },
+    })
+
+    status.value = "success"
+  } catch (error) {
+    status.value = "error"
+    errorMessage.value =
+      (error as { data?: { message?: string } })?.data?.message ??
+      "Não foi possível enviar a sua mensagem agora. Tente de novo em instantes."
+  }
+}
+
+const fieldClasses =
+  "w-full rounded-xl border bg-bg px-4 py-2.5 text-sm text-text placeholder:text-text-muted transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface"
+
+function borderClass(field: Field) {
+  return errors[field] ? "border-accent" : "border-border/60 dark:border-border/10"
+}
+</script>
+
+<template>
+  <!-- Confirmação: substitui o formulário para não dar margem a envio duplo -->
+  <div v-if="status === 'success'" class="text-center">
+    <p
+      class="mx-auto grid h-11 w-11 place-items-center rounded-full border border-accent text-accent"
+      aria-hidden="true"
+    >
+      ✓
+    </p>
+
+    <BaseTitle as="p" size="sm" class="mt-4" label="Mensagem enviada!" />
+
+    <p class="mx-auto mt-2 max-w-[38ch] text-sm leading-relaxed text-text-muted">
+      Obrigado pelo contato, {{ form.nome.trim() }}. Vou responder no
+      {{ form.email.trim() }} o quanto antes.
+    </p>
+
+    <button
+      type="button"
+      class="mt-6 rounded-full border border-border/60 bg-surface-2 px-6 py-2.5 text-sm font-medium text-text transition-colors duration-200 hover:border-brand/40 dark:border-border/10"
+      @click="close"
+    >
+      Fechar
+    </button>
+  </div>
+
+  <form v-else novalidate class="space-y-5" @submit.prevent="handleSubmit">
+    <div>
+      <label for="contato-nome" class="block text-sm font-medium text-text">
+        Nome
+      </label>
+
+      <input
+        id="contato-nome"
+        ref="nameInput"
+        v-model="form.nome"
+        type="text"
+        name="nome"
+        autocomplete="name"
+        maxlength="120"
+        placeholder="Como posso te chamar?"
+        :aria-invalid="Boolean(errors.nome)"
+        :aria-describedby="errors.nome ? 'contato-nome-erro' : undefined"
+        :class="[fieldClasses, borderClass('nome'), 'mt-2']"
+      />
+
+      <p v-if="errors.nome" id="contato-nome-erro" class="mt-1.5 text-xs text-accent">
+        {{ errors.nome }}
+      </p>
+    </div>
+
+    <div>
+      <label for="contato-email" class="block text-sm font-medium text-text">
+        Email
+      </label>
+
+      <input
+        id="contato-email"
+        v-model="form.email"
+        type="email"
+        name="email"
+        autocomplete="email"
+        maxlength="160"
+        placeholder="seu@email.com"
+        :aria-invalid="Boolean(errors.email)"
+        :aria-describedby="errors.email ? 'contato-email-erro' : undefined"
+        :class="[fieldClasses, borderClass('email'), 'mt-2']"
+      />
+
+      <p v-if="errors.email" id="contato-email-erro" class="mt-1.5 text-xs text-accent">
+        {{ errors.email }}
+      </p>
+    </div>
+
+    <div>
+      <label for="contato-assunto" class="block text-sm font-medium text-text">
+        Assunto
+      </label>
+
+      <textarea
+        id="contato-assunto"
+        v-model="form.assunto"
+        name="assunto"
+        rows="5"
+        maxlength="3000"
+        placeholder="Conte um pouco sobre o que você tem em mente."
+        :aria-invalid="Boolean(errors.assunto)"
+        :aria-describedby="errors.assunto ? 'contato-assunto-erro' : undefined"
+        :class="[fieldClasses, borderClass('assunto'), 'mt-2 resize-y']"
+      />
+
+      <p
+        v-if="errors.assunto"
+        id="contato-assunto-erro"
+        class="mt-1.5 text-xs text-accent"
+      >
+        {{ errors.assunto }}
+      </p>
+    </div>
+
+    <!-- Falha no envio: o email direto fica como saída alternativa -->
+    <p
+      v-if="status === 'error'"
+      role="alert"
+      class="rounded-xl border border-accent-3 bg-surface-2 px-4 py-3 text-xs leading-relaxed text-text"
+    >
+      {{ errorMessage }} Se preferir, me escreva direto em
+      <a
+        :href="`mailto:${contactEmail}`"
+        class="font-medium text-brand underline underline-offset-4"
+      >
+        {{ contactEmail }}
+      </a>
+      .
+    </p>
+
+    <button
+      type="submit"
+      :disabled="status === 'sending'"
+      class="group flex w-full items-center justify-center gap-2 rounded-full border border-transparent bg-brand px-6 py-3 text-sm font-medium text-brand-fg transition-colors duration-200 hover:bg-brand-2 disabled:cursor-not-allowed disabled:bg-brand-2"
+    >
+      {{ status === "sending" ? "Enviando..." : "Enviar mensagem" }}
+
+      <span
+        v-if="status !== 'sending'"
+        aria-hidden="true"
+        class="transition-transform duration-200 group-hover:translate-x-1"
+      >
+        →
+      </span>
+    </button>
+  </form>
+</template>

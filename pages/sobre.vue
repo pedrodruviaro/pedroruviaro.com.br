@@ -15,6 +15,5 @@ useSeoMeta({
     <AboutStack />
     <AboutExperiences />
     <AboutVolunteer />
-    <AboutContact />
   </BaseContainer>
 </template>

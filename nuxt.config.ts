@@ -13,6 +13,19 @@ export default defineNuxtConfig({
     url: "https://pedroruviaro.com.br/",
     name: "pedroruviaro - Desenvolvedor Front-End",
   },
+  // Chaves do EmailJS usadas pelo formulário de contato (server/api/contato.post.ts).
+  // Só existem no servidor: nada aqui vai para o bundle do navegador.
+  // Sobrescreva com NUXT_EMAILJS_SERVICE_ID, NUXT_EMAILJS_TEMPLATE_ID,
+  // NUXT_EMAILJS_PUBLIC_KEY, NUXT_EMAILJS_PRIVATE_KEY e NUXT_EMAILJS_TO_EMAIL.
+  runtimeConfig: {
+    emailjs: {
+      serviceId: "",
+      templateId: "",
+      publicKey: "",
+      privateKey: "",
+      toEmail: "pedrodruviaro@gmail.com",
+    },
+  },
   sitemap: {
     strictNuxtContentPaths: true,
   },
