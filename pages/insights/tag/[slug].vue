@@ -74,10 +74,10 @@ watch(
 
 <template>
   <BaseContainer as="section">
-    <div class="mb-10 lg:mb-14 max-w-2xl">
+    <div class="mb-12 lg:mb-20 max-w-2xl">
       <NuxtLink
         to="/insights"
-        class="group mb-5 inline-flex items-center gap-1.5 text-sm font-medium text-text-muted transition-colors hover:text-text"
+        class="microcopy group mb-6 inline-flex items-center gap-1.5 text-text-muted underline-offset-4 transition-all hover:text-text hover:underline"
       >
         <span
           class="transition-transform duration-200 group-hover:-translate-x-1"
@@ -86,8 +86,8 @@ watch(
         >
         Todos os insights
       </NuxtLink>
-      <BaseTitle as="h1" size="lg">
-        Posts sobre <span class="text-text">{{ slug }}</span>
+      <BaseTitle as="h1" size="xl">
+        Posts sobre <span class="italic">{{ slug }}</span>
       </BaseTitle>
     </div>
 
@@ -108,11 +108,11 @@ watch(
       <button
         v-for="index in numOfPages"
         :key="index"
-        class="h-9 min-w-9 px-2 grid place-items-center rounded-lg border text-sm transition-all duration-200"
+        class="microcopy h-10 min-w-10 px-2 grid place-items-center rounded border transition-colors duration-200"
         :class="
           currentPage === index
-            ? 'border-transparent bg-brand text-brand-fg'
-            : 'border-border/60 dark:border-border/10 bg-surface/50 text-text-muted hover:border-brand/40 hover:text-text'
+            ? 'border-brand bg-accent text-accent-fg'
+            : 'border-border/20 text-text-muted hover:border-brand hover:text-text'
         "
         @click="() => router.push({ query: { page: index } })"
       >

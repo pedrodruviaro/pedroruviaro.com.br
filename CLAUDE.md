@@ -26,31 +26,41 @@ There is **no test suite and no linter/formatter configured** — no test script
 
 To verify a change, run `pnpm build` (it type-checks templates and fails on real errors) and/or `pnpm dev`.
 
-## Color system — read before touching any style
+## Design system — read before touching any style
 
-Every color in the app flows through **RGB-triplet CSS custom properties** defined once in [assets/css/main.css](assets/css/main.css) under `:root` (light) and `.dark`, then exposed to Tailwind in [tailwind.config.js](tailwind.config.js) as `rgb(var(--token) / <alpha-value>)`.
+The site is **light only**. There is no dark theme, no `.dark` class, no `darkMode` in the Tailwind config, no theme composable or toggle, and no `prefers-color-scheme` media query. Don't reintroduce any of them, and don't write `dark:` variants.
 
-Tokens: `--bg`, `--surface`, `--surface-2`, `--border`, `--text`, `--text-muted`, `--brand`, `--brand-2`, `--brand-fg`, `--accent`, `--accent-2`, `--accent-3`, `--accent-fg`.
+Every color flows through **RGB-triplet CSS custom properties** defined once in [assets/css/main.css](assets/css/main.css) under `:root`, then exposed to Tailwind in [tailwind.config.js](tailwind.config.js) as `rgb(var(--token) / <alpha-value>)`.
+
+The whole palette is four colors:
+
+| token | hex | role |
+| --- | --- | --- |
+| `--bg` | `#FAF8F5` | papel: fundo global |
+| `--surface` | `#F9E7C9` | creme: seções diferenciadas, blocos amplos, fundo de formulário |
+| `--accent` | `#B6CBDD` | azul pastel: tags, navegação, hover sutil, réguas decorativas |
+| `--text` / `--brand` / `--border` / `--accent-fg` | `#4F434C` | grafite/berinjela: 100% dos textos, ícones, botões outline e divisores |
+
+Plus two derivatives: `--text-muted` (`rgb(117 107 113)`, a tinta lavada com o papel, para hierarquia de leitura) and `--brand-fg` (o papel, para os raros blocos invertidos como `bg-brand`).
 
 Rules that follow from this:
 
-- **Never hardcode a hex/rgb color or use a stock Tailwind palette color** (`text-indigo-500`, `bg-slate-900`, …) in a component. Use the semantic utilities: `bg-bg`, `bg-surface`, `text-text`, `text-text-muted`, `border-border`, `text-brand`.
-- Triplets are stored **without** `rgb()` precisely so alpha works: `border-border/60`, `bg-brand/15`.
-- The base palette is deliberately **monochrome** (pure neutrals, no hue) in both themes: `--brand` is the max-contrast end, `--brand-2` the mid grey. Light mode is a light grey (not white); dark mode a dark grey (not black).
-- The `--accent*` tokens are the **only hued ones**, a three-step warm palette: terracotta `#e35336`, pumpkin `#ff7518` and coral `#ff8559`. Roles, not fixed hexes:
-  - `--accent` is the main detail tone and picks whichever step reads best on the theme's background: terracotta in light, coral in dark.
-  - `--accent-2` is always the pumpkin, in both themes. It is the progress/loading tone (`NuxtLoadingIndicator`, `BaseProgressBar`).
-  - `--accent-3` is the soft step (the lower-contrast one of the pair that `--accent` doesn't take, so coral in light and terracotta in dark), used for decorative rules and markers: post card hover border, experience card quote border, prose bullets and quote borders.
-  - `--accent-fg` is dark in **both** themes, since all three oranges are light. Text over `bg-accent` uses `text-accent-fg`, never `text-white`.
-- Accent is reserved for **small details** — page loading indicator, the reading progress bar, the post card's left hover rule and arrow, text selection, focus rings, the dot in the logo, tag pills, list bullets and quote borders. Don't use it for large fills, body text, or headings, and don't add other hues. Accent is applied at full opacity: use `--accent-3` when a softer tone is needed instead of an alpha step like `bg-accent/10`.
-- `--brand` **inverts between themes** (near-black in light, near-white in dark). So anything drawn *on top of* `bg-brand` must use `text-brand-fg`, never `text-white` — that token inverts with it. This is the easiest bug to introduce here.
-- Design direction is flat: no glow/light effects, no hover shadows, no gradient-filled text, and **all text renders at full opacity** (use underline / color / border for hover feedback, not `opacity-*`). There is intentionally no `shadow-glow` utility.
+- **Never hardcode a hex/rgb color or use a stock Tailwind palette color** (`text-indigo-500`, `bg-slate-900`, …). Use the semantic utilities: `bg-bg`, `bg-surface`, `text-text`, `text-text-muted`, `border-border`, `bg-accent`.
+- **No pure black and no cold greys.** `#4F434C` is the darkest ink in the system.
+- Divisores are the ink at low alpha: `border-border/20` and `divide-border/20`. Triplets are stored **without** `rgb()` precisely so this works.
+- The blue is **always a background, never text**: it has nowhere near enough contrast on the paper. `bg-accent` carries `text-accent-fg`. Text over `bg-brand` uses `text-brand-fg`, never `text-white`.
+- **Arredondamento discreto.** The Tailwind `borderRadius` scale is overridden with three short steps: `rounded` (4px) for botões, campos, tags e pills; `rounded-lg` (8px) for superfícies maiores (imagens, diálogo, blocos de código, a pílula do header). `md`/`xl`/`2xl`/`3xl` all collapse onto those steps, so there is no way to get a chunky corner by accident. `rounded-full` is reserved for marcas genuinamente circulares (bolinhas de lista, ponto do logo, barras de progresso).
+- **No shadows.** The `boxShadow` scale is reduced to `none`. Separate content with generous vertical padding or a 1px rule, never with a card or a drop shadow.
+- Flat direction: no gradients, no glow, no gradient-filled text, and **all text renders at full opacity** (use underline / border for hover feedback, not `opacity-*`).
 
-## Dark mode
+## Typography
 
-`darkMode: "class"`, toggled on `<html>`.
+Lora (`font-display`) and Inter (`font-sans`), both from `@nuxt/fonts`.
 
-The **source of truth for the initial theme is an inline no-flash script** in `app.head.script` in [nuxt.config.ts](nuxt.config.ts) — it runs before paint, reads `localStorage.theme`, falls back to the OS preference, and defaults to **dark**. [composables/useTheme.ts](composables/useTheme.ts) does *not* decide the initial value; its `init()` reads the class back off the DOM to sync reactive state at mount. If you change the default or the storage key, change it in **both** places.
+- **Títulos** are always Lora, regular (`font-normal`) or medium, `leading-[1.15]`, `tracking-tight`. Scale, not weight, carries the hierarchy. [components/Base/Title.vue](components/Base/Title.vue) is the primitive: `size` xs→xl, `bold` for medium weight, `italic` for the Lora italic used in subtítulos and citações.
+- **Corpo** is Inter regular 16-18px with `line-height: 1.6`, set once on `body` in main.css. Don't sprinkle `leading-relaxed` on top of it.
+- **Microcopy** (navegação, tags, labels, datas, botões, eyebrows) uses the `.microcopy` component class from main.css: Inter medium, 12px, caixa alta, `tracking-[0.1em]`. Use it instead of re-typing `text-xs font-medium uppercase tracking-…`.
+- **Botões** are outline: `border border-brand` + `.microcopy` + `hover:bg-accent`. There are no filled CTAs.
 
 ## Content pipeline
 
@@ -72,7 +82,7 @@ The post title is the `# h1` inside the body; listing components read `title` fr
 Markdown rendering:
 - Prose components are overridden in `components/content/` (`ProseA` forces `target="_blank"`, `ProseCodeInline` restyles inline code). Add files there to restyle other elements.
 - The `prose` typography classes live on the wrapper in [pages/insights/[...slug].vue](pages/insights/[...slug].vue), with prose CSS variables mapped to the design tokens in tailwind.config.js.
-- Syntax highlighting is Shiki **dual-theme** (`github-light` / `dracula-soft`) configured in nuxt.config; the `.shiki` / `.dark .shiki` rules at the bottom of main.css swap the CSS variables. New languages must be added to `content.highlight.langs`.
+- Syntax highlighting is Shiki with a **single theme** (`github-light`) configured in nuxt.config. Shiki writes the background inline on the `<pre>`, so the `.shiki` rule at the bottom of main.css forces the creme token with `!important`. New languages must be added to `content.highlight.langs`.
 - Some posts embed raw HTML with stock Tailwind classes in code samples — those are documentation of the snippet, not app styling, and are exempt from the color rules above.
 
 ## Pagination
@@ -107,7 +117,7 @@ Two consequences worth knowing: the route needs the Nitro server, so a pure `pnp
 ## Conventions
 
 - Components are auto-imported with the directory as prefix: `components/Home/Hero.vue` → `<HomeHero />`, `components/Base/Title.vue` → `<BaseTitle />`.
-- `BaseTitle` and `BaseContainer` are the layout/typography primitives — prefer them over ad-hoc headings and width wrappers. In `BaseTitle`, sizes `lg`/`xl` switch to the Lora display serif; smaller sizes use Inter with weight from the `bold` prop.
+- `BaseTitle` and `BaseContainer` are the layout/typography primitives — prefer them over ad-hoc headings and width wrappers. See **Typography** above for how `BaseTitle` behaves.
 - Fonts come from `@nuxt/fonts` (Google provider), declared in nuxt.config: **Inter** as `font-sans`, **Lora** as `font-display`.
 - Per-page SEO is `useSeoMeta()` in each page; the title suffix is the `titleTemplate` in [app.vue](app.vue). Sitemap uses `strictNuxtContentPaths: true`, so content routes are derived automatically.
 - Page transitions are defined once in app.vue (`:transition` on `<NuxtPage>`) with the `.page-enter/leave` CSS in main.css, including scroll/hash restore in `onBeforeEnter`.
@@ -125,6 +135,8 @@ So the page is genuinely disabled, the component is live-but-unused. `types.ts` 
 
 `public/images/codepen-logo.svg` lost its last reference when the social links moved to the footer (which lists only Github, Linkedin and email). Add the entry back to `constants/social.ts` to use it again, or delete the file.
 
-`public/images/logo.svg` and `public/images/projects-shape.svg` are not referenced anywhere (the rendered wordmark is text in [components/Logo.vue](components/Logo.vue)). Both still contain a green `#62E884` accent from an older palette — ignore them when auditing colors, or delete them.
+`public/images/logo.svg` and `public/images/projects-shape.svg` are not referenced anywhere (the rendered wordmark is text in [components/Logo.vue](components/Logo.vue)). Both still carry colors from older palettes (a green `#62E884` in one, `fill="black"` in the other) — ignore them when auditing colors, or delete them. The icons that *are* used (`github-logo.svg`, `linkedin-logo.svg`, `email-logo.svg`, `codepen-logo.svg`, `live-demo-arrow.svg`) were recolored to `#4F434C` and are rendered as-is, without a CSS filter.
+
+`public/images/avatar-80.webp`, `avatar-160.webp` and `avatar-240.webp` are **0-byte files** — empty, not referenced anywhere, and they would render as broken images if used. The real portrait is `profile.png`, at **200x203**, which caps how large the hero can draw it (currently 192px). Regenerate the webp set from a higher-resolution original before trying to enlarge the hero portrait.
 
 `public/images/wire.svg` is a **third-party brand mark** (the wire agency, linked from [components/Layout/Banner.vue](components/Layout/Banner.vue)) and keeps its own purple/blue. Don't recolor it to match the palette.

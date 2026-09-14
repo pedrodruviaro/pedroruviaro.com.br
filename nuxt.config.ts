@@ -51,13 +51,6 @@ export default defineNuxtConfig({
         { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
         { rel: "alternate icon", href: "/favicon.ico" },
       ],
-      script: [
-        {
-          // No-flash: aplica o tema antes do paint (localStorage > preferência do SO, padrão dark)
-          innerHTML: `(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.classList.toggle('dark',t!=='light');}catch(e){document.documentElement.classList.add('dark');}})();`,
-          tagPosition: "head",
-        },
-      ],
     },
   },
   fonts: {
@@ -77,10 +70,8 @@ export default defineNuxtConfig({
   },
   content: {
     highlight: {
-      theme: {
-        default: "github-light",
-        dark: "dracula-soft",
-      },
+      // Tema único: o site não tem modo escuro.
+      theme: "github-light",
       langs: [
         "vue",
         "html",

@@ -46,16 +46,16 @@ onBeforeUnmount(() => {
         @click.self="close"
       >
         <div
-          class="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-border/60 bg-bg/90 px-4 py-3 backdrop-blur dark:border-border/15 lg:px-6"
+          class="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-border/20 bg-bg/90 px-4 py-3 backdrop-blur lg:px-6"
         >
-          <p class="min-w-0 truncate text-sm font-medium text-text">
+          <p class="microcopy min-w-0 truncate text-text">
             {{ image.title }}
           </p>
 
           <button
             ref="closeButton"
             type="button"
-            class="inline-flex shrink-0 items-center gap-2 rounded-full border border-border/60 bg-surface/60 px-4 py-2 text-sm font-medium text-text-muted transition-colors duration-200 hover:border-brand/40 hover:text-text dark:border-border/10"
+            class="microcopy inline-flex shrink-0 items-center gap-2 rounded border border-brand px-4 py-2 text-text transition-colors duration-200 hover:bg-accent"
             @click="close"
           >
             Fechar
@@ -68,7 +68,7 @@ onBeforeUnmount(() => {
           <img
             :src="image.src"
             :alt="image.alt"
-            class="mx-auto block w-full max-w-5xl rounded-xl border border-border/60 dark:border-border/15"
+            class="mx-auto block w-full max-w-5xl rounded-lg border border-border/20"
           />
         </div>
       </div>

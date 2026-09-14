@@ -12,33 +12,32 @@ const props = withDefaults(
     center?: boolean
     label?: string
     bold?: boolean
+    /** Lora itálico, para subtítulos e citações */
+    italic?: boolean
   }>(),
   {
     as: "h2",
     size: "md",
     center: false,
-    bold: true,
+    bold: false,
+    italic: false,
   },
 )
 
-// Tamanhos grandes usam a serif de display (Lora).
-// Tamanhos menores usam Inter, com peso controlado pela prop `bold`.
-const isDisplay = computed(() => props.size === "lg" || props.size === "xl")
-
+// Todos os títulos usam a serif de display (Lora), em peso regular ou
+// medium: o contraste vem da escala, não do peso.
 const fontClasses = computed(() => {
-  if (isDisplay.value) {
-    const weight = props.bold ? "font-semibold" : "font-medium"
-    return `font-display ${weight} tracking-tight leading-[1.12]`
-  }
-  return props.bold ? "font-bold" : "font-semibold"
+  const weight = props.bold ? "font-medium" : "font-normal"
+  const style = props.italic ? "italic" : ""
+  return `font-display ${weight} ${style} tracking-tight leading-[1.15]`
 })
 
 const sizeClasses: SizeClasses = {
-  xs: "text-sm md:text-base",
-  sm: "text-base md:text-lg",
-  md: "text-lg md:text-xl",
-  lg: "text-2xl md:text-3xl",
-  xl: "text-3xl md:text-4xl",
+  xs: "text-lg md:text-xl",
+  sm: "text-xl md:text-2xl",
+  md: "text-2xl md:text-3xl",
+  lg: "text-3xl md:text-4xl",
+  xl: "text-4xl md:text-6xl",
 }
 </script>
 

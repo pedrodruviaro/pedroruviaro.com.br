@@ -11,12 +11,10 @@ const props = defineProps<{
 
 <template>
   <article
-    class="border bg-neutral-800 border-neutral-950/20 rounded-lg grid grid-rows-[max-content_1fr_max-content] gap-6 overflow-hidden"
+    class="rounded-lg border border-border/20 grid grid-rows-[max-content_1fr_max-content] gap-6 overflow-hidden"
   >
     <!-- Image -->
-    <div
-      class="overflow-hidden bg-neutral-900 border-b border-neutral-100/30 max-h-[19.375rem]"
-    >
+    <div class="overflow-hidden border-b border-border/20 max-h-[19.375rem]">
       <img
         :src="props.image"
         :alt="title"
@@ -30,7 +28,7 @@ const props = defineProps<{
     <!-- Content -->
     <div class="p-4">
       <BaseTitle size="md" class="mb-2">{{ props.title }}</BaseTitle>
-      <p>{{ props.description }}</p>
+      <p class="text-text-muted">{{ props.description }}</p>
       <ul class="flex flex-wrap gap-1 mt-4">
         <BaseTag as="li" v-for="tag in props.tags" :key="tag">
           {{ tag }}
@@ -51,7 +49,7 @@ const props = defineProps<{
         :href="props.githubUrl"
         target="_blank"
         rel="nofollow"
-        class="flex items-center gap-1 py-2 text-sm underline-offset-4 hover:underline"
+        class="microcopy flex items-center gap-1 py-2 text-text underline-offset-4 hover:underline"
       >
         <div>
           <img
@@ -60,7 +58,6 @@ const props = defineProps<{
             aria-hidden="true"
             width="20"
             height="20"
-            class="invert"
           />
         </div>
         <span>GitHub</span>
@@ -70,7 +67,7 @@ const props = defineProps<{
         :href="props.liveUrl"
         target="_blank"
         rel="nofollow"
-        class="flex items-center gap-1 py-2 text-sm underline-offset-4 hover:underline"
+        class="microcopy flex items-center gap-1 py-2 text-text underline-offset-4 hover:underline"
       >
         <div>
           <img
@@ -79,7 +76,6 @@ const props = defineProps<{
             aria-hidden="true"
             width="20"
             height="20"
-            class="invert"
           />
         </div>
         <span>Live</span>

@@ -71,15 +71,17 @@ watch(
 
 <template>
   <BaseContainer as="section">
-    <div class="mb-10 lg:mb-14">
+    <div class="mb-12 max-w-2xl lg:mb-20">
+      <p class="microcopy mb-4 text-text-muted">Insights</p>
+
       <BaseTitle
         as="h1"
-        size="lg"
+        size="xl"
         label="Compartilhando de tudo um pouco"
-        class="mb-4"
+        class="mb-6"
       />
 
-      <p class="text-text-muted leading-relaxed lg:text-lg">
+      <p class="text-text-muted lg:text-lg">
         Por aqui eu gosto de compartilhar dicas, trechos de código algumas
         reflexões sobre carreira e tecnologia.
       </p>
@@ -106,11 +108,11 @@ watch(
         v-for="index in numOfPages"
         :key="index"
         @click="() => router.push({ query: { page: index } })"
-        class="h-9 min-w-9 px-2 grid place-items-center rounded-lg border text-sm transition-all duration-200"
+        class="microcopy h-10 min-w-10 px-2 grid place-items-center rounded border transition-colors duration-200"
         :class="
           currentPage === index
-            ? 'border-transparent bg-brand text-brand-fg'
-            : 'border-border/60 dark:border-border/10 bg-surface/50 text-text-muted hover:border-brand/40 hover:text-text'
+            ? 'border-brand bg-accent text-accent-fg'
+            : 'border-border/20 text-text-muted hover:border-brand hover:text-text'
         "
       >
         {{ index }}

@@ -79,10 +79,12 @@ async function handleSubmit() {
 }
 
 const fieldClasses =
-  "w-full rounded-xl border bg-bg px-4 py-2.5 text-sm text-text placeholder:text-text-muted transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface"
+  "w-full rounded border bg-bg px-4 py-3 text-base text-text placeholder:text-text-muted transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 focus:ring-offset-surface"
 
+// O campo inválido ganha a borda cheia na tinta; a cor não é o único sinal,
+// o `aria-invalid` e a mensagem abaixo do campo carregam o erro.
 function borderClass(field: Field) {
-  return errors[field] ? "border-accent" : "border-border/60 dark:border-border/10"
+  return errors[field] ? "border-brand" : "border-border/20"
 }
 </script>
 
@@ -90,22 +92,22 @@ function borderClass(field: Field) {
   <!-- Confirmação: substitui o formulário para não dar margem a envio duplo -->
   <div v-if="status === 'success'" class="text-center">
     <p
-      class="mx-auto grid h-11 w-11 place-items-center rounded-full border border-accent text-accent"
+      class="mx-auto grid h-11 w-11 place-items-center rounded border border-brand bg-accent text-accent-fg"
       aria-hidden="true"
     >
       ✓
     </p>
 
-    <BaseTitle as="p" size="sm" class="mt-4" label="Mensagem enviada!" />
+    <BaseTitle as="p" size="md" class="mt-5" label="Mensagem enviada!" />
 
-    <p class="mx-auto mt-2 max-w-[38ch] text-sm leading-relaxed text-text-muted">
+    <p class="mx-auto mt-3 max-w-[38ch] text-sm text-text-muted">
       Obrigado pelo contato, {{ form.nome.trim() }}. Vou responder no
       {{ form.email.trim() }} o quanto antes.
     </p>
 
     <button
       type="button"
-      class="mt-6 rounded-full border border-border/60 bg-surface-2 px-6 py-2.5 text-sm font-medium text-text transition-colors duration-200 hover:border-brand/40 dark:border-border/10"
+      class="microcopy mt-8 rounded border border-brand px-7 py-3 text-text transition-colors duration-200 hover:bg-accent"
       @click="close"
     >
       Fechar
@@ -114,7 +116,7 @@ function borderClass(field: Field) {
 
   <form v-else novalidate class="space-y-5" @submit.prevent="handleSubmit">
     <div>
-      <label for="contato-nome" class="block text-sm font-medium text-text">
+      <label for="contato-nome" class="microcopy block text-text">
         Nome
       </label>
 
@@ -132,13 +134,13 @@ function borderClass(field: Field) {
         :class="[fieldClasses, borderClass('nome'), 'mt-2']"
       />
 
-      <p v-if="errors.nome" id="contato-nome-erro" class="mt-1.5 text-xs text-accent">
+      <p v-if="errors.nome" id="contato-nome-erro" class="mt-2 text-sm font-medium text-text">
         {{ errors.nome }}
       </p>
     </div>
 
     <div>
-      <label for="contato-email" class="block text-sm font-medium text-text">
+      <label for="contato-email" class="microcopy block text-text">
         Email
       </label>
 
@@ -155,13 +157,13 @@ function borderClass(field: Field) {
         :class="[fieldClasses, borderClass('email'), 'mt-2']"
       />
 
-      <p v-if="errors.email" id="contato-email-erro" class="mt-1.5 text-xs text-accent">
+      <p v-if="errors.email" id="contato-email-erro" class="mt-2 text-sm font-medium text-text">
         {{ errors.email }}
       </p>
     </div>
 
     <div>
-      <label for="contato-assunto" class="block text-sm font-medium text-text">
+      <label for="contato-assunto" class="microcopy block text-text">
         Assunto
       </label>
 
@@ -180,7 +182,7 @@ function borderClass(field: Field) {
       <p
         v-if="errors.assunto"
         id="contato-assunto-erro"
-        class="mt-1.5 text-xs text-accent"
+        class="mt-2 text-sm font-medium text-text"
       >
         {{ errors.assunto }}
       </p>
@@ -190,7 +192,7 @@ function borderClass(field: Field) {
     <p
       v-if="status === 'error'"
       role="alert"
-      class="rounded-xl border border-accent-3 bg-surface-2 px-4 py-3 text-xs leading-relaxed text-text"
+      class="rounded-r border-l-2 border-brand bg-accent/40 px-4 py-3 text-sm text-text"
     >
       {{ errorMessage }} Se preferir, me escreva direto em
       <a
@@ -205,7 +207,7 @@ function borderClass(field: Field) {
     <button
       type="submit"
       :disabled="status === 'sending'"
-      class="group flex w-full items-center justify-center gap-2 rounded-full border border-transparent bg-brand px-6 py-3 text-sm font-medium text-brand-fg transition-colors duration-200 hover:bg-brand-2 disabled:cursor-not-allowed disabled:bg-brand-2"
+      class="microcopy group flex w-full items-center justify-center gap-2 rounded border border-brand px-6 py-4 text-text transition-colors duration-200 hover:bg-accent disabled:cursor-not-allowed disabled:border-border/20 disabled:text-text-muted"
     >
       {{ status === "sending" ? "Enviando..." : "Enviar mensagem" }}
 

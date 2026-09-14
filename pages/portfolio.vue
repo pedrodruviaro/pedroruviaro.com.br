@@ -15,33 +15,29 @@ useSeoMeta({
 <template>
   <BaseContainer as="section" size="lg">
     <div class="mx-auto max-w-[76rem]">
-      <header class="mb-16 max-w-2xl lg:mb-24">
-        <p
-          class="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-accent"
-        >
-          Portfólio
-        </p>
+      <header class="mb-16 max-w-2xl border-b border-border/20 pb-10 lg:mb-24">
+        <p class="microcopy mb-4 text-text-muted">Portfólio</p>
 
         <BaseTitle
           as="h1"
           size="xl"
           label="Projetos que eu ajudei a construir"
-          class="mb-5"
+          class="mb-6"
         />
 
-        <p class="leading-relaxed text-text-muted lg:text-lg">
+        <p class="text-text-muted lg:text-lg">
           Aqui ficam alguns trabalhos em que eu participei do começo ao fim, do
           primeiro rascunho até o deploy. Se quiser ler o que eu ando
           escrevendo, dá uma passada nos
           <NuxtLink
             to="/insights"
-            class="font-medium text-text underline decoration-accent-3 decoration-2 underline-offset-4 transition-colors duration-200 hover:decoration-brand"
+            class="font-medium text-text underline decoration-accent decoration-2 underline-offset-4 transition-colors duration-200 hover:decoration-brand"
           >
             insights </NuxtLink
           >. E se a ideia for me conhecer melhor, a página
           <NuxtLink
             to="/sobre"
-            class="font-medium text-text underline decoration-accent-3 decoration-2 underline-offset-4 transition-colors duration-200 hover:decoration-brand"
+            class="font-medium text-text underline decoration-accent decoration-2 underline-offset-4 transition-colors duration-200 hover:decoration-brand"
           >
             sobre </NuxtLink
           >

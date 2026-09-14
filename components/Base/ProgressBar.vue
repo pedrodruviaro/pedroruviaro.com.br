@@ -19,7 +19,7 @@ onUnmounted(() => {
 
 <template>
   <div
-    class="fixed top-0 left-0 z-30 h-1 bg-accent-3"
+    class="fixed top-0 left-0 z-30 h-0.5 rounded-r-full bg-brand"
     :style="{ width: `${scrollProgress}%` }"
   ></div>
 </template>

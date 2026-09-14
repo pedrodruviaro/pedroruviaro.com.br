@@ -106,7 +106,7 @@ function goTo(index: number) {
           <SwiperSlide
             v-for="(image, index) in props.images"
             :key="`${image.src}-${index}`"
-            class="relative overflow-hidden rounded-2xl border border-border/60 bg-surface-2 dark:border-border/15"
+            class="relative overflow-hidden rounded-lg border border-border/20 bg-surface"
           >
             <img
               :src="image.src"
@@ -134,7 +134,7 @@ function goTo(index: number) {
              no mesmo enquadramento, para não haver salto de layout. -->
         <template #fallback>
           <div
-            class="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border/60 bg-surface-2 dark:border-border/15"
+            class="aspect-[4/3] w-full overflow-hidden rounded-lg border border-border/20 bg-surface"
           >
             <img
               :src="props.images[0]?.src"
@@ -154,7 +154,7 @@ function goTo(index: number) {
           <button
             type="button"
             :aria-label="`Imagem anterior de ${props.label}`"
-            class="grid h-10 w-10 place-items-center rounded-full border border-border/60 bg-surface/50 text-text-muted transition-colors duration-200 hover:border-brand/40 hover:text-text dark:border-border/10"
+            class="grid h-10 w-10 place-items-center rounded border border-border/20 text-text-muted transition-colors duration-200 hover:border-brand hover:bg-accent hover:text-text"
             @click="swiper?.slidePrev()"
           >
             <span aria-hidden="true">←</span>
@@ -163,7 +163,7 @@ function goTo(index: number) {
           <button
             type="button"
             :aria-label="`Próxima imagem de ${props.label}`"
-            class="grid h-10 w-10 place-items-center rounded-full border border-border/60 bg-surface/50 text-text-muted transition-colors duration-200 hover:border-brand/40 hover:text-text dark:border-border/10"
+            class="grid h-10 w-10 place-items-center rounded border border-border/20 text-text-muted transition-colors duration-200 hover:border-brand hover:bg-accent hover:text-text"
             @click="swiper?.slideNext()"
           >
             <span aria-hidden="true">→</span>
@@ -184,16 +184,16 @@ function goTo(index: number) {
                 class="block h-[3px] w-full rounded-full transition-colors duration-300"
                 :class="
                   index === activeIndex
-                    ? 'bg-accent-2'
-                    : 'bg-border/50 group-hover:bg-brand/40 dark:bg-border/20'
+                    ? 'bg-brand'
+                    : 'bg-border/20 group-hover:bg-brand/50'
                 "
               />
             </button>
           </li>
         </ul>
 
-        <p class="shrink-0 text-xs tabular-nums text-text-muted">
-          <span class="font-semibold text-text">{{ pad(activeIndex + 1) }}</span>
+        <p class="microcopy shrink-0 tabular-nums text-text-muted">
+          <span class="text-text">{{ pad(activeIndex + 1) }}</span>
           / {{ pad(total) }}
         </p>
       </div>
@@ -207,7 +207,7 @@ function goTo(index: number) {
       v-if="props.expandable"
       class="mt-2 flex items-center gap-2 text-sm text-text-muted"
     >
-      <span aria-hidden="true" class="text-accent">⤢</span>
+      <span aria-hidden="true" class="text-text">⤢</span>
       Clique na imagem para ver a página completa.
     </p>
   </div>

@@ -3,30 +3,54 @@ const { scrolled } = useHeaderScroll()
 </script>
 
 <template>
-  <section class="max-w-3xl">
+  <section
+    class="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16"
+  >
+    <!-- Retrato: no topo no mobile, na coluna da direita no desktop. Some ao
+         rolar, quando o header assume a foto (ver `useHeaderScroll`). -->
     <div
-      class="relative w-20 h-20 lg:w-32 lg:h-32 rounded-full overflow-hidden transition-opacity duration-500"
+      class="transition-opacity duration-500 lg:order-2 lg:pt-2"
       :class="scrolled ? 'opacity-0' : 'opacity-100'"
       :aria-hidden="scrolled"
     >
-      <img
-        src="/images/profile.png"
-        alt="Pedro, visto de frente"
-        width="80"
-        height="80"
-        class="h-full w-full object-cover"
-      />
+      <!-- Moldura impressa: um bloco azul deslocado atrás da foto, no lugar
+           de sombra. A imagem tem 200x203 de origem, então 192px é o limite
+           antes de perder nitidez. -->
+      <div class="relative w-40 lg:w-48">
+        <span
+          aria-hidden="true"
+          class="absolute inset-0 translate-x-3 translate-y-3 rounded-lg bg-accent"
+        />
+
+        <img
+          src="/images/profile.png"
+          alt="Pedro, visto de frente"
+          width="192"
+          height="195"
+          class="relative block w-full rounded-lg border border-border/20 bg-surface object-cover"
+        />
+      </div>
     </div>
 
-    <!-- Sem título de display: a apresentação é o próprio texto corrido -->
-    <h1 class="mt-7 max-w-[55ch] text-lg leading-relaxed text-text lg:text-xl">
-      Olá, eu sou o <strong class="font-semibold">Pedro</strong>, desenvolvedor
-      front-end. Construo algumas coisas por aí e escrevo sobre o processo.
-    </h1>
+    <!-- A apresentação é o próprio texto corrido, em Lora, no lugar de um
+         título curto seguido de parágrafo. -->
+    <div class="lg:order-1">
+      <h1
+        class="max-w-[24ch] font-display text-3xl font-normal leading-[1.15] tracking-tight text-text lg:text-5xl"
+      >
+        Olá, eu sou o Pedro, desenvolvedor front-end.
+      </h1>
 
-    <p class="mt-4 max-w-[58ch] text-text-muted leading-relaxed lg:text-lg">
-      Por aqui compartilho o que aprendo, erro e descubro no caminho: código,
-      carreira e algumas reflexões sobre tecnologia.
-    </p>
+      <p
+        class="mt-6 max-w-[58ch] font-display text-lg italic leading-snug text-text lg:text-xl"
+      >
+        Construo algumas coisas por aí e escrevo sobre o processo.
+      </p>
+
+      <p class="mt-6 max-w-[58ch] text-text-muted lg:text-lg">
+        Por aqui compartilho o que aprendo, erro e descubro no caminho: código,
+        carreira e algumas reflexões sobre tecnologia.
+      </p>
+    </div>
   </section>
 </template>

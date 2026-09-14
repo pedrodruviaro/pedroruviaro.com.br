@@ -44,14 +44,14 @@ onMounted(() => {
     class="py-5 fixed top-0 left-1/2 -translate-x-1/2 z-20 max-w-max"
   >
     <nav
-      class="flex gap-1 items-center p-1 rounded-full border border-border/60 dark:border-border/10 bg-surface/70 backdrop-blur-xl shadow-soft"
+      class="flex gap-1 items-center p-1 rounded-lg border border-border/20 bg-accent/90 backdrop-blur-xl"
     >
       <Transition name="header-avatar">
         <NuxtLink
           v-if="showAvatar"
           to="/"
           aria-label="Início"
-          class="header-avatar relative shrink-0 h-9 w-9 rounded-full overflow-hidden ring-1 ring-border/60 dark:ring-border/15"
+          class="header-avatar relative shrink-0 h-9 w-9 overflow-hidden rounded"
         >
           <img
             src="/images/profile.png"
@@ -67,21 +67,18 @@ onMounted(() => {
         v-for="link in links"
         :key="link.to"
         :to="link.to"
-        class="nav-link text-sm font-medium px-4 py-2 rounded-full text-text-muted hover:text-text hover:bg-surface-2/80 transition-colors duration-200"
+        class="nav-link microcopy rounded px-4 py-2.5 text-accent-fg underline-offset-4 transition-colors duration-200 hover:underline"
       >
         {{ link.label }}
       </NuxtLink>
-
-      <span class="mx-0.5 h-5 w-px bg-border/60 dark:bg-border/15" />
-
-      <LayoutThemeToggle />
     </nav>
   </BaseContainer>
 </template>
 
 <style scoped>
+/* Página atual: a tinta cheia sobre o azul, com um filete embaixo. */
 .nav-link.router-link-active {
-  @apply font-semibold text-text bg-surface-2;
+  @apply text-text underline decoration-[1.5px];
 }
 
 /* Foto entra/sai com zoom enquanto a pílula cresce/encolhe suavemente. */
