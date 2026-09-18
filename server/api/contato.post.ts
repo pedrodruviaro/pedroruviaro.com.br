@@ -1,19 +1,14 @@
 /**
- * Envio do formulário de contato (rodapé) através do EmailJS.
+ * Envio do formulário de contato (rodapé) para uma planilha do Google Sheets.
  *
- * O disparo acontece aqui, no servidor, para as chaves não irem no bundle do
+ * A gravação acontece aqui, no servidor, para o segredo não ir no bundle do
  * navegador. Configure no .env local e nas variáveis de ambiente do deploy:
  *
- *   NUXT_EMAILJS_SERVICE_ID    Email Services, no painel do EmailJS
- *   NUXT_EMAILJS_TEMPLATE_ID   Email Templates
- *   NUXT_EMAILJS_PUBLIC_KEY    Account > API Keys
- *   NUXT_EMAILJS_PRIVATE_KEY   Account > API Keys (obrigatório fora do browser)
+ *   NUXT_SHEETS_WEBHOOK_URL   URL do Apps Script publicado como Web App
+ *   NUXT_SHEETS_SECRET        Segredo definido no próprio Apps Script
  *
- * O destinatário fica no campo "To email" do template. O template recebe as
- * variáveis `nome`, `email`, `assunto`, `reply_to` e `to_email`.
+ * Ver docs/google-sheets.md para o passo a passo de publicação do script.
  */
-const EMAILJS_ENDPOINT = "https://api.emailjs.com/api/v1.0/email/send"
-
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 /** Mesmos limites dos `maxlength` do formulário */
@@ -29,26 +24,25 @@ type ContactBody = {
   assunto?: unknown
 }
 
+type SheetsResponse = {
+  ok?: boolean
+}
+
 function readField(value: unknown) {
   return typeof value === "string" ? value.trim() : ""
 }
 
 export default defineEventHandler(async (event) => {
-  const { emailjs } = useRuntimeConfig(event)
+  const { sheets } = useRuntimeConfig(event)
 
-  if (
-    !emailjs.serviceId ||
-    !emailjs.templateId ||
-    !emailjs.publicKey ||
-    !emailjs.privateKey
-  ) {
+  if (!sheets.webhookUrl || !sheets.secret) {
     console.error(
-      "[contato] Credenciais do EmailJS ausentes: confira as variáveis NUXT_EMAILJS_*",
+      "[contato] Credenciais da planilha ausentes: confira as variáveis NUXT_SHEETS_*",
     )
 
     throw createError({
       statusCode: 500,
-      statusMessage: "EmailJS is not configured",
+      statusMessage: "Sheets webhook is not configured",
       message: "O envio de mensagens está indisponível no momento.",
     })
   }
@@ -88,29 +82,20 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    await $fetch(EMAILJS_ENDPOINT, {
+    const response = await $fetch<SheetsResponse>(sheets.webhookUrl, {
       method: "POST",
-      // A API responde com o texto "OK", não com JSON
-      responseType: "text",
       body: {
-        service_id: emailjs.serviceId,
-        template_id: emailjs.templateId,
-        user_id: emailjs.publicKey,
-        accessToken: emailjs.privateKey,
-        template_params: {
-          nome,
-          email,
-          assunto,
-          // Responder no cliente de email já vai para quem escreveu
-          reply_to: email,
-          to_email: emailjs.toEmail,
-        },
+        secret: sheets.secret,
+        nome,
+        email,
+        assunto,
       },
     })
+
+    if (!response?.ok) {
+      throw new Error("resposta sem ok: true (segredo incorreto?)")
+    }
   } catch (error) {
-    // O EmailJS explica a recusa em texto puro no corpo da resposta, e é esse
-    // texto que diz o que corrigir no painel. Sem isso o log fica só com o
-    // status HTTP, que não diferencia chave errada de API bloqueada.
     const failure = error as { status?: number; data?: unknown; message?: string }
 
     const detail =
@@ -118,15 +103,13 @@ export default defineEventHandler(async (event) => {
         ? failure.data
         : (failure.message ?? "motivo não informado")
 
-    console.error(
-      `[contato] Falha no envio pelo EmailJS (HTTP ${failure.status ?? "?"}): ${detail}`,
-    )
+    console.error(`[contato] Falha ao gravar na planilha (HTTP ${failure.status ?? "?"}): ${detail}`)
 
     throw createError({
       statusCode: 502,
-      statusMessage: "EmailJS request failed",
+      statusMessage: "Sheets webhook request failed",
       message: import.meta.dev
-        ? `EmailJS recusou o envio: ${detail}`
+        ? `A planilha recusou o envio: ${detail}`
         : "Não foi possível enviar a sua mensagem agora.",
     })
   }

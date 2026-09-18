@@ -13,17 +13,13 @@ export default defineNuxtConfig({
     url: "https://pedroruviaro.com.br/",
     name: "pedroruviaro - Desenvolvedor Front-End",
   },
-  // Chaves do EmailJS usadas pelo formulário de contato (server/api/contato.post.ts).
-  // Só existem no servidor: nada aqui vai para o bundle do navegador.
-  // Sobrescreva com NUXT_EMAILJS_SERVICE_ID, NUXT_EMAILJS_TEMPLATE_ID,
-  // NUXT_EMAILJS_PUBLIC_KEY, NUXT_EMAILJS_PRIVATE_KEY e NUXT_EMAILJS_TO_EMAIL.
+  // Webhook do Apps Script usado pelo formulário de contato (server/api/contato.post.ts).
+  // Só existe no servidor: nada aqui vai para o bundle do navegador.
+  // Sobrescreva com NUXT_SHEETS_WEBHOOK_URL e NUXT_SHEETS_SECRET.
   runtimeConfig: {
-    emailjs: {
-      serviceId: "",
-      templateId: "",
-      publicKey: "",
-      privateKey: "",
-      toEmail: "pedrodruviaro@gmail.com",
+    sheets: {
+      webhookUrl: "",
+      secret: "",
     },
   },
   sitemap: {
@@ -51,36 +47,27 @@ export default defineNuxtConfig({
         { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
         { rel: "alternate icon", href: "/favicon.ico" },
       ],
-      script: [
-        {
-          // No-flash: aplica o tema antes do paint (localStorage > preferência do SO, padrão dark)
-          innerHTML: `(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.classList.toggle('dark',t!=='light');}catch(e){document.documentElement.classList.add('dark');}})();`,
-          tagPosition: "head",
-        },
-      ],
     },
   },
   fonts: {
     families: [
       {
-        name: "Inter",
+        name: "Manrope",
         provider: "google",
         weights: [400, 500, 600, 700],
       },
       {
-        name: "Lora",
+        name: "DM Serif Display",
         provider: "google",
-        weights: [400, 500, 600, 700],
+        weights: [400],
         styles: ["normal", "italic"],
       },
     ],
   },
   content: {
     highlight: {
-      theme: {
-        default: "github-light",
-        dark: "dracula-soft",
-      },
+      // Tema único: o site não tem modo escuro.
+      theme: "github-light",
       langs: [
         "vue",
         "html",

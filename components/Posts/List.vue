@@ -1,7 +1,9 @@
 <script setup lang="ts"></script>
 
 <template>
-  <div class="grid gap-3 md:gap-4">
+  <!-- Sem cards: os posts são linhas de um índice, separadas por filetes.
+       Sem régua antes do primeiro item: a lista começa direto no texto. -->
+  <div class="border-b border-border/20 divide-y">
     <slot />
   </div>
 </template>

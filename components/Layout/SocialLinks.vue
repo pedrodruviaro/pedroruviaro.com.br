@@ -11,7 +11,7 @@ import { socialLinks } from "~/constants/social"
           :href="link.href"
           :target="link.target"
           :rel="link.rel"
-          class="grid h-10 w-10 place-items-center rounded-full border border-border/60 bg-surface/60 transition-colors duration-200 hover:border-brand/40 hover:bg-surface dark:border-border/10"
+          class="grid h-10 w-10 place-items-center rounded border border-border/20 transition-colors duration-200 hover:border-brand hover:bg-accent"
         >
           <img
             :src="`/images/${link.icon}`"
@@ -19,7 +19,7 @@ import { socialLinks } from "~/constants/social"
             aria-hidden="true"
             width="18"
             height="18"
-            class="h-[18px] w-[18px] dark:invert"
+            class="h-[18px] w-[18px]"
           />
         </NuxtLink>
       </BaseTooltip>

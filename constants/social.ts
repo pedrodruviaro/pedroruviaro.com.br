@@ -1,8 +1,8 @@
 import type { SocialLink } from "~/types"
 
 /**
- * Email pessoal. Também é o destino do formulário de contato, mas lá o
- * endereço fica no template do EmailJS (ver server/api/contato.post.ts).
+ * Email pessoal, usado no link do rodapé e como alternativa exibida quando
+ * o formulário de contato falha (ver components/Contact/Form.vue).
  */
 export const contactEmail = "pedrodruviaro@gmail.com"
 

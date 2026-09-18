@@ -2,16 +2,14 @@
   <div class="w-full h-full calc-h grid place-items-center">
     <div>
       <h1
-        class="font-display text-2xl md:text-3xl text-balance mx-auto text-center text-text"
+        class="font-display text-3xl md:text-4xl font-normal leading-[1.15] text-balance mx-auto text-center text-text"
       >
         Parece que esse insight não existe
       </h1>
-      <span
-        class="w-full max-w-20 block bg-gradient-to-r from-brand to-brand-2 h-px mx-auto my-6"
-      ></span>
+      <span class="w-full max-w-20 block bg-brand h-px mx-auto my-8"></span>
       <NuxtLink
         to="/insights"
-        class="group mx-auto flex max-w-max items-center gap-1.5 rounded-full border border-border/60 dark:border-border/10 bg-surface/60 px-5 py-2.5 text-sm font-medium text-text transition-all duration-200 hover:border-brand/40"
+        class="microcopy group mx-auto flex max-w-max items-center gap-1.5 rounded border border-brand px-6 py-3 text-text transition-colors duration-200 hover:bg-accent"
       >
         <span
           class="transition-transform duration-200 group-hover:-translate-x-1"

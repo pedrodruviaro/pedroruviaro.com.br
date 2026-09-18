@@ -8,11 +8,11 @@
     rel="noreferrer"
     aria-label="Conheça a wire e transforme sua presença digital"
     id="banner"
-    class="block py-3 sm:py-2.5 group"
+    class="block bg-brand py-3 sm:py-2.5 group"
   >
     <BaseContainer class="flex items-center justify-between gap-2">
       <span
-        class="font-semibold text-sm md:text-base text-white group-hover:underline"
+        class="microcopy text-brand-fg underline-offset-4 group-hover:underline"
       >
         <span class="md:hidden">Impulsione sua marca com a gente.</span>
         <span class="hidden md:block">
@@ -33,8 +33,3 @@
   </NuxtLink>
 </template>
 
-<style scoped>
-#banner {
-  background: linear-gradient(20deg, #0a0a0a 0, #3f3f3f 100%);
-}
-</style>

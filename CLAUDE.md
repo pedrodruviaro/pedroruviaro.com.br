@@ -26,31 +26,44 @@ There is **no test suite and no linter/formatter configured** — no test script
 
 To verify a change, run `pnpm build` (it type-checks templates and fails on real errors) and/or `pnpm dev`.
 
-## Color system — read before touching any style
+## Design system — read before touching any style
 
-Every color in the app flows through **RGB-triplet CSS custom properties** defined once in [assets/css/main.css](assets/css/main.css) under `:root` (light) and `.dark`, then exposed to Tailwind in [tailwind.config.js](tailwind.config.js) as `rgb(var(--token) / <alpha-value>)`.
+The site is **light only**. There is no dark theme, no `.dark` class, no `darkMode` in the Tailwind config, no theme composable or toggle, and no `prefers-color-scheme` media query. Don't reintroduce any of them, and don't write `dark:` variants.
 
-Tokens: `--bg`, `--surface`, `--surface-2`, `--border`, `--text`, `--text-muted`, `--brand`, `--brand-2`, `--brand-fg`, `--accent`, `--accent-2`, `--accent-3`, `--accent-fg`.
+Every color flows through **RGB-triplet CSS custom properties** defined once in [assets/css/main.css](assets/css/main.css) under `:root`, then exposed to Tailwind in [tailwind.config.js](tailwind.config.js) as `rgb(var(--token) / <alpha-value>)`.
+
+The palette is terracota + off-white + neutros quentes:
+
+| token | hex | role |
+| --- | --- | --- |
+| `--bg` | `#FAF8F5` | papel: fundo global |
+| `--surface` | `#FFFCF8` | cards, diálogos, fundo de formulário |
+| `--brand` | `#A94F36` | terracota: CTAs, links, elementos ativos, identidade |
+| `--brand-light` | `#C96B4D` | hover / destaques secundários derivados do terracota |
+| `--brand-dark` | `#713A2C` | hover mais profundo, estados de maior contraste |
+| `--accent` | `#EBDAD3` | lavado de terracota: tags, navegação, hover sutil |
+| `--text` / `--border` | `#3F3734` | grafite quente: 100% dos textos, ícones e divisores |
+
+Plus derivatives: `--text-muted` (`rgb(112 101 96)`, a tinta lavada com o papel, para hierarquia de leitura), `--brand-fg` (o papel, para blocos invertidos como `bg-brand`) e `--accent-fg` (`--brand-dark`, para texto sobre `bg-accent`).
 
 Rules that follow from this:
 
-- **Never hardcode a hex/rgb color or use a stock Tailwind palette color** (`text-indigo-500`, `bg-slate-900`, …) in a component. Use the semantic utilities: `bg-bg`, `bg-surface`, `text-text`, `text-text-muted`, `border-border`, `text-brand`.
-- Triplets are stored **without** `rgb()` precisely so alpha works: `border-border/60`, `bg-brand/15`.
-- The base palette is deliberately **monochrome** (pure neutrals, no hue) in both themes: `--brand` is the max-contrast end, `--brand-2` the mid grey. Light mode is a light grey (not white); dark mode a dark grey (not black).
-- The `--accent*` tokens are the **only hued ones**, a three-step warm palette: terracotta `#e35336`, pumpkin `#ff7518` and coral `#ff8559`. Roles, not fixed hexes:
-  - `--accent` is the main detail tone and picks whichever step reads best on the theme's background: terracotta in light, coral in dark.
-  - `--accent-2` is always the pumpkin, in both themes. It is the progress/loading tone (`NuxtLoadingIndicator`, `BaseProgressBar`).
-  - `--accent-3` is the soft step (the lower-contrast one of the pair that `--accent` doesn't take, so coral in light and terracotta in dark), used for decorative rules and markers: post card hover border, experience card quote border, prose bullets and quote borders.
-  - `--accent-fg` is dark in **both** themes, since all three oranges are light. Text over `bg-accent` uses `text-accent-fg`, never `text-white`.
-- Accent is reserved for **small details** — page loading indicator, the reading progress bar, the post card's left hover rule and arrow, text selection, focus rings, the dot in the logo, tag pills, list bullets and quote borders. Don't use it for large fills, body text, or headings, and don't add other hues. Accent is applied at full opacity: use `--accent-3` when a softer tone is needed instead of an alpha step like `bg-accent/10`.
-- `--brand` **inverts between themes** (near-black in light, near-white in dark). So anything drawn *on top of* `bg-brand` must use `text-brand-fg`, never `text-white` — that token inverts with it. This is the easiest bug to introduce here.
-- Design direction is flat: no glow/light effects, no hover shadows, no gradient-filled text, and **all text renders at full opacity** (use underline / color / border for hover feedback, not `opacity-*`). There is intentionally no `shadow-glow` utility.
+- **Never hardcode a hex/rgb color or use a stock Tailwind palette color** (`text-indigo-500`, `bg-slate-900`, …). Use the semantic utilities: `bg-bg`, `bg-surface`, `text-text`, `text-text-muted`, `border-border`, `bg-accent`, `bg-brand`/`text-brand`, `bg-brand-light`, `bg-brand-dark`.
+- **No pure black and no cold greys.** `#3F3734` is the darkest ink in the system. **No blue and no roxo** — every accent is a variation of terracota or a warm neutral.
+- Divisores are the ink at low alpha: `border-border/20` and `divide-border/20`. Triplets are stored **without** `rgb()` precisely so this works.
+- The terracota wash (`--accent`) is **always a background, never text**: `bg-accent` carries `text-accent-fg` (brand-dark). Text over `bg-brand` uses `text-brand-fg`, never `text-white`.
+- **Bordas arredondadas, soft e consistentes.** The Tailwind `borderRadius` scale is overridden with two steps: `rounded` (12px) for botões, campos, tags e badges; `rounded-lg` (20px) for superfícies maiores (cards, imagens, diálogo, blocos de código, a pílula do header). `md`/`xl`/`2xl`/`3xl` all collapse onto those steps, so there is no way to get an inconsistent corner by accident. `rounded-full` is reserved for badges/tags em pílula e marcas genuinamente circulares (bolinhas de lista, ponto do logo, barras de progresso).
+- **Sombras suaves, usadas com moderação.** The `boxShadow` scale has soft, diffused shadows tinted with `--text` (never pure black) — reserved for floating/elevated surfaces (a pílula do header, o diálogo de contato, tooltips). Inline content (cards, imagens de post) stays flat; depth there comes from color, space and typography, not `shadow-*`.
+- Flat direction otherwise: no gradients, no glow, no gradient-filled text, and **all text renders at full opacity** (use underline / border for hover feedback, not `opacity-*`).
 
-## Dark mode
+## Typography
 
-`darkMode: "class"`, toggled on `<html>`.
+DM Serif Display (`font-display`) and Manrope (`font-sans`), both from `@nuxt/fonts`.
 
-The **source of truth for the initial theme is an inline no-flash script** in `app.head.script` in [nuxt.config.ts](nuxt.config.ts) — it runs before paint, reads `localStorage.theme`, falls back to the OS preference, and defaults to **dark**. [composables/useTheme.ts](composables/useTheme.ts) does *not* decide the initial value; its `init()` reads the class back off the DOM to sync reactive state at mount. If you change the default or the storage key, change it in **both** places.
+- **Títulos** are always DM Serif Display regular, `leading-[1.15]`, `tracking-tight`. Scale, not weight, carries the hierarchy — the font only ships weight 400, so avoid leaning on `bold`/medium for display text. [components/Base/Title.vue](components/Base/Title.vue) is the primitive: `size` xs→xl, `italic` for the DM Serif Display italic used in subtítulos and citações.
+- **Corpo** is Manrope regular 16-18px with `line-height: 1.6`, set once on `body` in main.css. Don't sprinkle `leading-relaxed` on top of it.
+- **Microcopy** (navegação, tags, labels, datas, botões, eyebrows) uses the `.microcopy` component class from main.css: Manrope medium, 12px, caixa alta, `tracking-[0.1em]`. Use it instead of re-typing `text-xs font-medium uppercase tracking-…`.
+- **Botões** are outline: `border border-brand` + `.microcopy` + `hover:bg-accent`. There are no filled CTAs.
 
 ## Content pipeline
 
@@ -72,7 +85,7 @@ The post title is the `# h1` inside the body; listing components read `title` fr
 Markdown rendering:
 - Prose components are overridden in `components/content/` (`ProseA` forces `target="_blank"`, `ProseCodeInline` restyles inline code). Add files there to restyle other elements.
 - The `prose` typography classes live on the wrapper in [pages/insights/[...slug].vue](pages/insights/[...slug].vue), with prose CSS variables mapped to the design tokens in tailwind.config.js.
-- Syntax highlighting is Shiki **dual-theme** (`github-light` / `dracula-soft`) configured in nuxt.config; the `.shiki` / `.dark .shiki` rules at the bottom of main.css swap the CSS variables. New languages must be added to `content.highlight.langs`.
+- Syntax highlighting is Shiki with a **single theme** (`github-light`) configured in nuxt.config. Shiki writes the background inline on the `<pre>`, so the `.shiki` rule at the bottom of main.css forces the `--surface` token with `!important`. New languages must be added to `content.highlight.langs`.
 - Some posts embed raw HTML with stock Tailwind classes in code samples — those are documentation of the snippet, not app styling, and are exempt from the color rules above.
 
 ## Pagination
@@ -98,17 +111,17 @@ The footer is the single contact surface of the site: a CTA block that opens `<C
 - [components/Contact/Dialog.vue](components/Contact/Dialog.vue) is the modal shell (Teleport, scroll lock, Esc and click-outside), mirroring `BaseLightbox`. [components/Contact/Form.vue](components/Contact/Form.vue) has the three fields (`nome`, `email`, `assunto`) and the submit state machine. The form lives inside the dialog's `v-if`, so it remounts on every open: that's where the autofocus and the state reset come from, and it's why there's no manual reset code.
 - Social links are data in [constants/social.ts](constants/social.ts) (`socialLinks`, `contactEmail`), typed as `SocialLink` in types.ts, rendered by `<LayoutSocialLinks />`.
 
-Sending goes through [server/api/contato.post.ts](server/api/contato.post.ts), which validates the payload and posts to the **EmailJS REST API** (no SDK dependency). The keys live in `runtimeConfig.emailjs` in nuxt.config, so they stay server-side; see [.env.example](.env.example) for the `NUXT_EMAILJS_*` variables. The private key is required because the request comes from the server, not the browser, and for the same reason "Allow EmailJS API for non-browser applications" has to be enabled in the dashboard.
+Sending goes through [server/api/contato.post.ts](server/api/contato.post.ts), which validates the payload and posts to a **Google Apps Script Web App** bound to a Google Sheet (no SDK dependency, plain REST). The webhook URL and shared secret live in `runtimeConfig.sheets` in nuxt.config, so they stay server-side; see [.env.example](.env.example) for the `NUXT_SHEETS_*` variables. The secret is required in the payload because the Web App itself is public once deployed, so it's the only thing stopping someone who finds the URL from writing arbitrary rows.
 
-The dashboard side is documented in [docs/emailjs.md](docs/emailjs.md) (which template field gets which value), and the template body itself lives in the repo as [docs/emailjs-template.html](docs/emailjs-template.html) so it can be edited and re-pasted. Neither file is part of the build. The template gets `nome`, `email`, `assunto`, `reply_to` and `to_email`; `assunto` sits in a `white-space: pre-wrap` div to keep the textarea's line breaks, so the variable has to stay flush against the tags.
+Setup is documented in [docs/google-sheets.md](docs/google-sheets.md) (how to publish the Web App, rotate the secret, redeploy after an edit), and the Apps Script source lives in the repo as [docs/apps-script.gs](docs/apps-script.gs) so it can be edited and re-pasted into the Apps Script editor. Neither file is part of the build. There is no email notification on submit: each row lands in the sheet only, so checking for new contacts means opening it (or wiring a Sheets notification rule, noted in the doc).
 
-Two consequences worth knowing: the route needs the Nitro server, so a pure `pnpm generate` deploy would ship a form that 404s on submit; and validation is duplicated on purpose (client for the inline field errors, server because the endpoint is public) — the length caps in `MAX_LENGTH` mirror the `maxlength` attributes on the fields.
+Two consequences worth knowing: the route needs the Nitro server, so a pure `pnpm generate` deploy would ship a form that 404s on submit; and validation is duplicated on purpose (client for the inline field errors, server because the endpoint is public), the length caps in `MAX_LENGTH` mirror the `maxlength` attributes on the fields.
 
 ## Conventions
 
 - Components are auto-imported with the directory as prefix: `components/Home/Hero.vue` → `<HomeHero />`, `components/Base/Title.vue` → `<BaseTitle />`.
-- `BaseTitle` and `BaseContainer` are the layout/typography primitives — prefer them over ad-hoc headings and width wrappers. In `BaseTitle`, sizes `lg`/`xl` switch to the Lora display serif; smaller sizes use Inter with weight from the `bold` prop.
-- Fonts come from `@nuxt/fonts` (Google provider), declared in nuxt.config: **Inter** as `font-sans`, **Lora** as `font-display`.
+- `BaseTitle` and `BaseContainer` are the layout/typography primitives — prefer them over ad-hoc headings and width wrappers. See **Typography** above for how `BaseTitle` behaves.
+- Fonts come from `@nuxt/fonts` (Google provider), declared in nuxt.config: **Manrope** as `font-sans`, **DM Serif Display** as `font-display`.
 - Per-page SEO is `useSeoMeta()` in each page; the title suffix is the `titleTemplate` in [app.vue](app.vue). Sitemap uses `strictNuxtContentPaths: true`, so content routes are derived automatically.
 - Page transitions are defined once in app.vue (`:transition` on `<NuxtPage>`) with the `.page-enter/leave` CSS in main.css, including scroll/hash restore in `onBeforeEnter`.
 
@@ -125,6 +138,8 @@ So the page is genuinely disabled, the component is live-but-unused. `types.ts` 
 
 `public/images/codepen-logo.svg` lost its last reference when the social links moved to the footer (which lists only Github, Linkedin and email). Add the entry back to `constants/social.ts` to use it again, or delete the file.
 
-`public/images/logo.svg` and `public/images/projects-shape.svg` are not referenced anywhere (the rendered wordmark is text in [components/Logo.vue](components/Logo.vue)). Both still contain a green `#62E884` accent from an older palette — ignore them when auditing colors, or delete them.
+`public/images/logo.svg` and `public/images/projects-shape.svg` are not referenced anywhere (the rendered wordmark is text in [components/Logo.vue](components/Logo.vue)). Both still carry colors from older palettes (a green `#62E884` in one, `fill="black"` in the other) — ignore them when auditing colors, or delete them. The icons that *are* used (`github-logo.svg`, `linkedin-logo.svg`, `email-logo.svg`, `codepen-logo.svg`, `live-demo-arrow.svg`) were recolored to `#3F3734` (the current `--text`/`--border` ink) and are rendered as-is, without a CSS filter.
+
+`public/images/avatar-80.webp`, `avatar-160.webp` and `avatar-240.webp` are **0-byte files** — empty, not referenced anywhere, and they would render as broken images if used. The real portrait is `profile.png`, at **200x203**, which caps how large the hero can draw it (currently 192px). Regenerate the webp set from a higher-resolution original before trying to enlarge the hero portrait.
 
 `public/images/wire.svg` is a **third-party brand mark** (the wire agency, linked from [components/Layout/Banner.vue](components/Layout/Banner.vue)) and keeps its own purple/blue. Don't recolor it to match the palette.

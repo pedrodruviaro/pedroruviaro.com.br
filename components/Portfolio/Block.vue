@@ -16,7 +16,7 @@ const props = withDefaults(
     <div class="min-w-0" :class="props.reversed ? 'lg:order-2' : 'lg:order-1'">
       <BaseTitle as="h2" size="lg" :label="props.item.title" class="mb-4" />
 
-      <p class="leading-relaxed text-text-muted">
+      <p class="text-text-muted">
         {{ props.item.description }}
       </p>
 
@@ -24,7 +24,7 @@ const props = withDefaults(
         <li
           v-for="tech in props.item.stack"
           :key="tech"
-          class="rounded-full border border-border/60 bg-surface/50 px-3 py-1 text-xs font-medium text-text-muted dark:border-border/10"
+          class="microcopy rounded border border-border/20 px-3 py-1.5 text-text-muted"
         >
           {{ tech }}
         </li>
@@ -39,7 +39,7 @@ const props = withDefaults(
           :href="props.item.liveUrl"
           target="_blank"
           rel="noopener"
-          class="group inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-surface/60 px-5 py-2.5 text-sm font-medium text-text transition-colors duration-200 hover:border-brand/40 dark:border-border/10"
+          class="microcopy group inline-flex items-center gap-1.5 rounded border border-brand px-6 py-3 text-text transition-colors duration-200 hover:bg-accent"
         >
           Ver o projeto
           <span
@@ -55,7 +55,7 @@ const props = withDefaults(
           :href="props.item.repoUrl"
           target="_blank"
           rel="noopener"
-          class="text-sm font-medium text-text-muted underline-offset-4 transition-colors duration-200 hover:text-text hover:underline"
+          class="microcopy text-text-muted underline-offset-4 transition-colors duration-200 hover:text-text hover:underline"
         >
           Código no GitHub
         </NuxtLink>

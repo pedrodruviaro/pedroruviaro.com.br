@@ -3,7 +3,7 @@
 <template>
   <AboutSection>
     <template #header>
-      <BaseTitle as="h1" size="lg" label="Sobre mim" />
+      <BaseTitle as="h1" size="xl" label="Sobre mim" />
     </template>
     <p>
       Tenho mais de 5 anos de experiência no desenvolvimento de aplicações web,

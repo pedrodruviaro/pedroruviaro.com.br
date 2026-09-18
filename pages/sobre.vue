@@ -10,7 +10,9 @@ useSeoMeta({
 </script>
 
 <template>
-  <BaseContainer class="space-y-10 lg:space-y-12">
+  <BaseContainer
+    class="divide-y divide-border/20 [&>section]:py-12 [&>section:first-child]:pt-0 lg:[&>section]:py-20"
+  >
     <AboutMe />
     <AboutStack />
     <AboutExperiences />
