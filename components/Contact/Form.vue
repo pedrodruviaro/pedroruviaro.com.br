@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Campos do formulário de contato. O envio passa por `/api/contato`, que é
- * quem fala com o EmailJS (as chaves ficam no servidor).
+ * quem fala com o Apps Script da planilha (o segredo fica no servidor).
  *
  * O componente vive dentro do `v-if` do `<ContactDialog />`, então ele monta
  * de novo a cada abertura: por isso o estado nasce limpo e o autofoco pode
@@ -9,7 +9,7 @@
  */
 import { contactEmail } from "~/constants/social"
 
-const { close } = useContactDialog()
+const { close, status } = useContactDialog()
 
 type Field = "nome" | "email" | "assunto"
 
@@ -24,9 +24,6 @@ const errors = reactive<Record<Field, string>>({
   email: "",
   assunto: "",
 })
-
-const status = ref<"idle" | "sending" | "success" | "error">("idle")
-const errorMessage = ref("")
 
 const nameInput = ref<HTMLInputElement | null>(null)
 
@@ -57,7 +54,6 @@ async function handleSubmit() {
   if (!validate()) return
 
   status.value = "sending"
-  errorMessage.value = ""
 
   try {
     await $fetch("/api/contato", {
@@ -70,11 +66,10 @@ async function handleSubmit() {
     })
 
     status.value = "success"
-  } catch (error) {
+  } catch {
+    // Mensagem genérica de propósito: o motivo real (validação, planilha
+    // fora do ar, etc.) fica só no log do servidor, nunca no cliente.
     status.value = "error"
-    errorMessage.value =
-      (error as { data?: { message?: string } })?.data?.message ??
-      "Não foi possível enviar a sua mensagem agora. Tente de novo em instantes."
   }
 }
 
@@ -98,7 +93,7 @@ function borderClass(field: Field) {
       ✓
     </p>
 
-    <BaseTitle as="p" size="md" class="mt-5" label="Mensagem enviada!" />
+    <BaseTitle id="contato-titulo" as="p" size="md" class="mt-5" label="Mensagem enviada!" />
 
     <p class="mx-auto mt-3 max-w-[38ch] text-sm text-text-muted">
       Obrigado pelo contato, {{ form.nome.trim() }}. Vou responder no
@@ -134,7 +129,7 @@ function borderClass(field: Field) {
         :class="[fieldClasses, borderClass('nome'), 'mt-2']"
       />
 
-      <p v-if="errors.nome" id="contato-nome-erro" class="mt-2 text-sm font-medium text-text">
+      <p v-if="errors.nome" id="contato-nome-erro" class="mt-2 text-sm font-medium text-brand">
         {{ errors.nome }}
       </p>
     </div>
@@ -157,7 +152,7 @@ function borderClass(field: Field) {
         :class="[fieldClasses, borderClass('email'), 'mt-2']"
       />
 
-      <p v-if="errors.email" id="contato-email-erro" class="mt-2 text-sm font-medium text-text">
+      <p v-if="errors.email" id="contato-email-erro" class="mt-2 text-sm font-medium text-brand">
         {{ errors.email }}
       </p>
     </div>
@@ -182,7 +177,7 @@ function borderClass(field: Field) {
       <p
         v-if="errors.assunto"
         id="contato-assunto-erro"
-        class="mt-2 text-sm font-medium text-text"
+        class="mt-2 text-sm font-medium text-brand"
       >
         {{ errors.assunto }}
       </p>
@@ -194,7 +189,8 @@ function borderClass(field: Field) {
       role="alert"
       class="rounded-r border-l-2 border-brand bg-accent/40 px-4 py-3 text-sm text-text"
     >
-      {{ errorMessage }} Se preferir, me escreva direto em
+      Não foi possível enviar a sua mensagem agora. Tente de novo em instantes ou
+      me escreva direto em
       <a
         :href="`mailto:${contactEmail}`"
         class="font-medium text-brand underline underline-offset-4"

@@ -9,10 +9,14 @@
  * open()
  * ```
  */
+export type ContactDialogStatus = "idle" | "sending" | "success" | "error"
+
 export const useContactDialog = () => {
   const isOpen = useState<boolean>("contact-dialog", () => false)
+  const status = useState<ContactDialogStatus>("contact-dialog-status", () => "idle")
 
   const open = () => {
+    status.value = "idle"
     isOpen.value = true
   }
 
@@ -20,5 +24,5 @@ export const useContactDialog = () => {
     isOpen.value = false
   }
 
-  return { isOpen, open, close }
+  return { isOpen, open, close, status }
 }

@@ -7,7 +7,7 @@
  * Teleport para o body, trava a rolagem do fundo, fecha no Esc e no clique
  * fora do cartão.
  */
-const { isOpen, close } = useContactDialog()
+const { isOpen, close, status } = useContactDialog()
 
 onKeyStroke("Escape", () => {
   if (isOpen.value) close()
@@ -37,7 +37,7 @@ onBeforeUnmount(() => {
       >
         <div class="w-full max-w-lg rounded-lg border border-brand bg-surface p-6 shadow-lg lg:p-10">
           <div class="flex items-start justify-between gap-4">
-            <div>
+            <div v-if="status !== 'success'">
               <BaseTitle
                 id="contato-titulo"
                 as="h2"
