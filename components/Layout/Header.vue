@@ -44,14 +44,14 @@ onMounted(() => {
     class="py-5 fixed top-0 left-1/2 -translate-x-1/2 z-20 max-w-max"
   >
     <nav
-      class="flex gap-1 items-center p-1 rounded-lg border border-border/20 bg-accent/90 backdrop-blur-xl"
+      class="flex gap-1 items-center p-1 rounded-lg border border-border/20 bg-accent/90 shadow backdrop-blur-xl"
     >
       <Transition name="header-avatar">
         <NuxtLink
           v-if="showAvatar"
           to="/"
           aria-label="Início"
-          class="header-avatar relative shrink-0 h-9 w-9 overflow-hidden rounded"
+          class="header-avatar relative shrink-0 h-9 w-9 overflow-hidden rounded-[0.875rem]"
         >
           <img
             src="/images/profile.png"
@@ -76,15 +76,18 @@ onMounted(() => {
 </template>
 
 <style scoped>
-/* Página atual: a tinta cheia sobre o azul, com um filete embaixo. */
+/* Página atual: a tinta cheia sobre o lavado de terracota, com um filete embaixo. */
 .nav-link.router-link-active {
-  @apply text-text underline decoration-[1.5px];
+  @apply text-text underline;
 }
 
 /* Foto entra/sai com zoom enquanto a pílula cresce/encolhe suavemente. */
 .header-avatar-enter-active,
 .header-avatar-leave-active {
-  transition: opacity 0.3s ease, transform 0.3s ease, width 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    width 0.3s ease;
 }
 
 .header-avatar-enter-from,

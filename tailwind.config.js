@@ -19,13 +19,15 @@ module.exports = {
         text: "rgb(var(--text) / <alpha-value>)",
         "text-muted": "rgb(var(--text-muted) / <alpha-value>)",
         brand: "rgb(var(--brand) / <alpha-value>)",
+        "brand-light": "rgb(var(--brand-light) / <alpha-value>)",
+        "brand-dark": "rgb(var(--brand-dark) / <alpha-value>)",
         "brand-fg": "rgb(var(--brand-fg) / <alpha-value>)",
         accent: "rgb(var(--accent) / <alpha-value>)",
         "accent-fg": "rgb(var(--accent-fg) / <alpha-value>)",
       },
       fontFamily: {
         sans: [
-          "Inter",
+          "Manrope",
           "ui-sans-serif",
           "system-ui",
           "-apple-system",
@@ -35,7 +37,7 @@ module.exports = {
           "Arial",
           "sans-serif",
         ],
-        display: ["Lora", "ui-serif", "Georgia", "serif"],
+        display: ["DM Serif Display", "ui-serif", "Georgia", "serif"],
       },
       typography: () => ({
         DEFAULT: {
@@ -45,7 +47,7 @@ module.exports = {
             "--tw-prose-bold": "rgb(var(--text))",
             "--tw-prose-links": "rgb(var(--brand))",
             "--tw-prose-quotes": "rgb(var(--text))",
-            "--tw-prose-quote-borders": "rgb(var(--accent))",
+            "--tw-prose-quote-borders": "rgb(var(--brand))",
             "--tw-prose-bullets": "rgb(var(--text))",
             "--tw-prose-counters": "rgb(var(--text-muted))",
             "--tw-prose-hr": "rgb(var(--border) / 0.2)",
@@ -59,31 +61,38 @@ module.exports = {
             },
             blockquote: {
               fontStyle: "italic",
-              fontFamily: "Lora, ui-serif, Georgia, serif",
+              fontFamily: "DM Serif Display, ui-serif, Georgia, serif",
             },
           },
         },
       }),
     },
-    // Arredondamento discreto: a escala do Tailwind é substituída por três
-    // degraus curtos, para o canto suavizar sem virar "pílula".
-    //   DEFAULT (4px) -> botões, campos, tags, pills
-    //   lg (8px)      -> superfícies maiores: imagens, diálogo, código
-    // `full` fica reservado a marcadores circulares.
+    // Arredondamento soft e contemporâneo: a escala do Tailwind é substituída
+    // por dois degraus, para o canto ficar consistente em toda a interface.
+    //   DEFAULT (12px) -> botões, campos, tags, badges
+    //   lg (20px)      -> superfícies maiores: cards, imagens, diálogo, código
+    // `full` fica reservado a marcadores circulares e badges em pílula.
     borderRadius: {
       none: "0",
-      sm: "2px",
-      DEFAULT: "4px",
-      md: "6px",
-      lg: "8px",
-      xl: "8px",
-      "2xl": "8px",
-      "3xl": "8px",
+      sm: "8px",
+      DEFAULT: "12px",
+      md: "12px",
+      lg: "20px",
+      xl: "20px",
+      "2xl": "20px",
+      "3xl": "20px",
       full: "9999px",
     },
-    // Estética flat: nenhuma sombra no sistema.
+    // Sombras suaves e difusas, na tinta quente (nunca preto puro), usadas
+    // com moderação em superfícies flutuantes/elevadas.
     boxShadow: {
       none: "none",
+      sm: "0 1px 2px rgb(var(--text) / 0.05)",
+      DEFAULT:
+        "0 1px 2px rgb(var(--text) / 0.05), 0 6px 16px rgb(var(--text) / 0.07)",
+      md: "0 2px 4px rgb(var(--text) / 0.05), 0 12px 28px rgb(var(--text) / 0.09)",
+      lg: "0 2px 4px rgb(var(--text) / 0.05), 0 12px 28px rgb(var(--text) / 0.09)",
+      xl: "0 2px 4px rgb(var(--text) / 0.05), 0 12px 28px rgb(var(--text) / 0.09)",
     },
   },
 

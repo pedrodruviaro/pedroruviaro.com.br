@@ -30,7 +30,7 @@ const props = defineProps<{
         as="h3"
         size="xs"
         :label="props.title"
-        class="underline-offset-[6px] group-hover:underline"
+        class="underline-offset-[6px]"
       />
 
       <span

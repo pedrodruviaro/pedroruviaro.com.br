@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
         aria-labelledby="contato-titulo"
         @click.self="close"
       >
-        <div class="w-full max-w-lg rounded-lg border border-brand bg-surface p-6 lg:p-10">
+        <div class="w-full max-w-lg rounded-lg border border-brand bg-surface p-6 shadow-lg lg:p-10">
           <div class="flex items-start justify-between gap-4">
             <div>
               <BaseTitle

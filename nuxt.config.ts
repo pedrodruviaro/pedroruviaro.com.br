@@ -56,14 +56,14 @@ export default defineNuxtConfig({
   fonts: {
     families: [
       {
-        name: "Inter",
+        name: "Manrope",
         provider: "google",
         weights: [400, 500, 600, 700],
       },
       {
-        name: "Lora",
+        name: "DM Serif Display",
         provider: "google",
-        weights: [400, 500, 600, 700],
+        weights: [400],
         styles: ["normal", "italic"],
       },
     ],

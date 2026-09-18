@@ -10,7 +10,7 @@ const props = withDefaults(
 <template>
   <Component
     :is="props.as"
-    class="microcopy block max-w-max rounded text-center px-2.5 py-1.5 leading-none text-accent-fg bg-accent"
+    class="microcopy block max-w-max rounded-full text-center px-2.5 py-1.5 leading-none text-accent-fg bg-accent"
   >
     <slot />
   </Component>

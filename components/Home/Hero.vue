@@ -13,9 +13,9 @@ const { scrolled } = useHeaderScroll()
       :class="scrolled ? 'opacity-0' : 'opacity-100'"
       :aria-hidden="scrolled"
     >
-      <!-- Moldura impressa: um bloco azul deslocado atrás da foto, no lugar
-           de sombra. A imagem tem 200x203 de origem, então 192px é o limite
-           antes de perder nitidez. -->
+      <!-- Moldura impressa: um bloco de terracota deslocado atrás da foto,
+           no lugar de sombra. A imagem tem 200x203 de origem, então 192px é
+           o limite antes de perder nitidez. -->
       <div class="relative w-40 lg:w-48">
         <span
           aria-hidden="true"
