@@ -35,6 +35,16 @@ export type PortfolioImage = {
   full?: string
 }
 
+export type CredentialStatus = "concluido" | "andamento"
+
+export type Credential = {
+  title: string
+  institution: string
+  period: string
+  status: CredentialStatus
+  description?: string
+}
+
 export type PortfolioItem = {
   title: string
   description: string
