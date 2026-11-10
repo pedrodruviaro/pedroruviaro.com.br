@@ -24,8 +24,6 @@ const inProgress = computed(() =>
 const completed = computed(() =>
   credentials.filter((item) => item.status === "concluido"),
 )
-
-const { open } = useContactDialog()
 </script>
 
 <template>

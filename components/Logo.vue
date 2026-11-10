@@ -1,7 +1,9 @@
+<!-- Wordmark em Manrope bold: a DM Serif Display só tem peso 400, então o
+     negrito nela seria sintetizado pelo navegador. -->
 <template>
-  <span class="font-display text-3xl leading-none flex items-end text-text"
+  <span class="flex items-end font-sans text-xl font-bold leading-none tracking-tight text-text"
     >pedroruviaro<strong
-      class="block size-1.5 rounded-full bg-accent relative bottom-1 ml-0.5"
+      class="relative bottom-0.5 ml-0.5 block size-1.5 rounded-full bg-accent"
     ></strong
   ></span>
 </template>

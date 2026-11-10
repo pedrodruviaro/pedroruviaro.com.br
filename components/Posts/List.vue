@@ -1,9 +1,9 @@
 <script setup lang="ts"></script>
 
 <template>
-  <!-- Sem cards: os posts são linhas de um índice, separadas por filetes.
-       Sem régua antes do primeiro item: a lista começa direto no texto. -->
-  <div class="border-b border-border/20 divide-y">
+  <!-- Sem cards e sem filetes: os posts são linhas de um índice, separadas
+       só pelo respiro vertical de cada item (o py do PostsCard). -->
+  <div>
     <slot />
   </div>
 </template>

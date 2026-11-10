@@ -6,7 +6,7 @@ import { formatDate } from "~/utils/post/formatDate"
   <BaseContainer as="section">
     <BaseProgressBar />
 
-    <article class="mx-auto max-w-[46rem]">
+    <article>
       <ContentDoc>
         <template v-slot="{ doc }">
           <div>

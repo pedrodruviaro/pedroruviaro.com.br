@@ -1,5 +1,5 @@
 /**
- * Envio do formulário de contato (rodapé) para uma planilha do Google Sheets.
+ * Envio do formulário de contato (página /contato) para uma planilha do Google Sheets.
  *
  * A gravação acontece aqui, no servidor, para o segredo não ir no bundle do
  * navegador. Configure no .env local e nas variáveis de ambiente do deploy:
