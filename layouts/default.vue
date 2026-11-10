@@ -2,7 +2,7 @@
 
 <template>
   <LayoutHeader />
-  <main class="mt-14 lg:mt-20 pt-24 main-content">
+  <main class="pt-16 lg:pt-28 main-content">
     <slot />
   </main>
   <LayoutFooter />
