@@ -38,7 +38,7 @@ const { scrolled } = useHeaderScroll()
       <h1
         class="max-w-[24ch] font-display text-3xl font-normal leading-[1.15] tracking-tight text-text lg:text-5xl"
       >
-        Olá, eu sou o Pedro, desenvolvedor front-end.
+        Olá, eu sou o Pedro, desenvolvedor full stack.
       </h1>
 
       <p

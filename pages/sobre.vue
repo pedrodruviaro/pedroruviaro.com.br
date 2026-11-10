@@ -2,10 +2,10 @@
 useSeoMeta({
   title: "Sobre mim",
   description:
-    "Desenvolvedor front-end especializado em Vue e React. Saiba mais sobre minha experiência, habilidades e projetos.",
+    "Desenvolvedor full stack com foco em React, TypeScript e C#/.NET. Saiba mais sobre minha experiência, habilidades e projetos.",
   ogTitle: "Sobre mim",
   ogDescription:
-    "Desenvolvedor front-end especializado em Vue e React. Saiba mais sobre minha experiência, habilidades e projetos.",
+    "Desenvolvedor full stack com foco em React, TypeScript e C#/.NET. Saiba mais sobre minha experiência, habilidades e projetos.",
 })
 </script>
 
@@ -14,7 +14,6 @@ useSeoMeta({
     class="divide-y divide-border/20 [&>section]:py-12 [&>section:first-child]:pt-0 lg:[&>section]:py-20"
   >
     <AboutMe />
-    <AboutStack />
     <AboutExperiences />
     <AboutVolunteer />
   </BaseContainer>

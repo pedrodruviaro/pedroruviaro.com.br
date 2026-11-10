@@ -56,7 +56,7 @@ const { open } = useContactDialog()
         <p>
           Por isso decidi investir formalmente em estudos de gestão de pessoas,
           negócios e TI, complementando a bagagem técnica que já tenho em
-          desenvolvimento front-end. A ideia é registrar aqui essa jornada:
+          desenvolvimento web. A ideia é registrar aqui essa jornada:
           cursos, certificações e reflexões, conforme forem acontecendo.
         </p>
 
