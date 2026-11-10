@@ -1,15 +1,17 @@
 <script setup lang="ts">
 /**
- * Campos do formulário de contato. O envio passa por `/api/contato`, que é
- * quem fala com o Apps Script da planilha (o segredo fica no servidor).
+ * Campos do formulário de contato, renderizado na página /contato. O envio
+ * passa por `/api/contato`, que é quem fala com o Apps Script da planilha
+ * (o segredo fica no servidor).
  *
- * O componente vive dentro do `v-if` do `<ContactDialog />`, então ele monta
- * de novo a cada abertura: por isso o estado nasce limpo e o autofoco pode
- * morar no `onMounted`.
+ * Não há autofoco: numa página inteira ele abriria o teclado no celular e
+ * faria o leitor de tela pular a introdução.
  */
 import { contactEmail } from "~/constants/social"
 
-const { close, status } = useContactDialog()
+type Status = "idle" | "sending" | "success" | "error"
+
+const status = ref<Status>("idle")
 
 type Field = "nome" | "email" | "assunto"
 
@@ -25,11 +27,23 @@ const errors = reactive<Record<Field, string>>({
   assunto: "",
 })
 
-const nameInput = ref<HTMLInputElement | null>(null)
+const successTitle = ref<{ $el: HTMLElement } | null>(null)
 
-onMounted(() => {
-  nameInput.value?.focus()
+// O formulário some quando o envio dá certo, então o foco vai para a
+// confirmação: quem navega por teclado ou leitor de tela não fica perdido.
+watch(status, async (value) => {
+  if (value !== "success") return
+  await nextTick()
+  successTitle.value?.$el.focus()
 })
+
+// Volta ao formulário vazio para uma nova mensagem
+function reset() {
+  form.nome = ""
+  form.email = ""
+  form.assunto = ""
+  status.value = "idle"
+}
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -93,7 +107,14 @@ function borderClass(field: Field) {
       ✓
     </p>
 
-    <BaseTitle id="contato-titulo" as="p" size="md" class="mt-5" label="Mensagem enviada!" />
+    <BaseTitle
+      ref="successTitle"
+      as="p"
+      size="md"
+      tabindex="-1"
+      class="mt-5 focus:outline-none"
+      label="Mensagem enviada!"
+    />
 
     <p class="mx-auto mt-3 max-w-[38ch] text-sm text-text-muted">
       Obrigado pelo contato, {{ form.nome.trim() }}. Vou responder no
@@ -103,9 +124,9 @@ function borderClass(field: Field) {
     <button
       type="button"
       class="microcopy mt-8 rounded border border-brand px-7 py-3 text-text transition-colors duration-200 hover:bg-accent"
-      @click="close"
+      @click="reset"
     >
-      Fechar
+      Enviar outra mensagem
     </button>
   </div>
 
@@ -117,7 +138,6 @@ function borderClass(field: Field) {
 
       <input
         id="contato-nome"
-        ref="nameInput"
         v-model="form.nome"
         type="text"
         name="nome"

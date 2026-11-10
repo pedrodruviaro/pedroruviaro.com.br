@@ -1,12 +1,12 @@
 export const jobExperiences = [
   {
-    title: "Desenvolvedor Front-End @ Migrate Brasil",
+    title: "Desenvolvedor Full Stack @ Migrate Brasil",
     subtitle: "Fev de 2025 - momento",
     content: [
       "Concepção e manutenção de projetos de alta disponibilidade e alcance internacional, propondo e desenvolvendo boas práticas para a evolução sustentável das aplicações, utilizando microsserviços, testes automatizados e clean code.",
       "Desenvolvimento e manutenção do novo site da empresa, focado em performance, SEO e UX, trabalhando de perto com a equipe de marketing e design.",
     ],
-    stack: "React, NextJS, TypeScript, C#, NodeJS, Python",
+    stack: "React, NextJS, TypeScript, C#, .NET, NodeJS, Python",
   },
   {
     title: "Desenvolvedor Front-End @ wire art",

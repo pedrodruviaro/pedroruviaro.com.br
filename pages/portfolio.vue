@@ -13,8 +13,8 @@ useSeoMeta({
 </script>
 
 <template>
-  <BaseContainer as="section" size="lg">
-    <div class="mx-auto max-w-[76rem]">
+  <BaseContainer as="section">
+    <div>
       <header class="mb-16 max-w-2xl border-b border-border/20 pb-10 lg:mb-24">
         <p class="microcopy mb-4 text-text-muted">Portfólio</p>
 
