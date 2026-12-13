@@ -4,13 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Personal site + blog of Pedro Ruviaro — https://pedroruviaro.com.br/. Nuxt 3 SSR, `@nuxt/content` v2 for the blog, Tailwind for styling.
+Personal site + blog of Pedro Ruviaro — https://pedroruviaro.com.br/. Nuxt 4 SSR, `@nuxt/content` v3 for the blog, Tailwind for styling.
 
 **All UI copy and code comments are in Brazilian Portuguese** (`htmlAttrs.lang: "pt-BR"`). Match that when adding either.
 
 ## Commands
 
-Package manager is **pnpm** (`packageManager` is pinned in package.json). Node **22** (`.nvmrc`).
+Package manager is **pnpm** (`packageManager` is pinned in package.json). Node **22** (`.nvmrc`; o `@nuxtjs/sitemap` 9 exige Node ^22.22.3, e o Content usa o `node:sqlite` nativo, então não suba para menos que isso).
+
+A estrutura é a do Nuxt 3 (pages/, components/ ... na raiz): `srcDir: "."` no nuxt.config mantém isso no Nuxt 4, que por padrão esperaria tudo em `app/`.
 
 O Node precisa acompanhar o pnpm: o corepack que vem embutido no Node 20 é anterior à 0.31.0 e quebra ao carregar o pnpm 10+ (`ERR_VM_DYNAMIC_IMPORT_CALLBACK_MISSING`), derrubando o install na Netlify. Ao subir a versão do `packageManager`, confira se o Node do `.nvmrc` traz um corepack compatível.
 
@@ -83,14 +85,23 @@ tag: "css"
 The post title is the `# h1` inside the body; listing components read `title` from the parsed doc. Tags are free-form strings that drive `/insights/tag/<tag>` — adding a post with a new tag creates that page implicitly, no registry to update.
 
 Markdown rendering:
+- A página do post (`pages/insights/[...slug].vue`) busca com `queryCollection("insights").path(route.path).first()` e responde 404 (`setResponseStatus`) quando não acha.
 - Prose components are overridden in `components/content/` (`ProseA` forces `target="_blank"`, `ProseCodeInline` restyles inline code). Add files there to restyle other elements.
 - The `prose` typography classes live on the wrapper in [pages/insights/[...slug].vue](pages/insights/[...slug].vue), with prose CSS variables mapped to the design tokens in tailwind.config.js.
-- Syntax highlighting is Shiki with a **single theme** (`github-light`) configured in nuxt.config. Shiki writes the background inline on the `<pre>`, so the `.shiki` rule at the bottom of main.css forces the `--surface` token with `!important`. New languages must be added to `content.highlight.langs`.
+- Syntax highlighting is Shiki with a **single theme** (`github-light`) configured in nuxt.config. Shiki writes the background inline on the `<pre>`, so the `.shiki` rule at the bottom of main.css forces the `--surface` token with `!important`. New languages must be added to `content.build.markdown.highlight.langs`. No Content v3 o Shiki deixa o `style` do `<pre>` vazio, mas a regra continua valendo.
 - Some posts embed raw HTML with stock Tailwind classes in code samples — those are documentation of the snippet, not app styling, and are exempt from the color rules above.
+
+## Content v3 (coleções)
+
+As coleções são declaradas em [content.config.ts](content.config.ts): `insights` (`content/insights/**/*.md`, schema zod com `date` e `tag`). Consultas usam `queryCollection("insights")` (`.where("tag", "=", x)`, `.order("date", "DESC")`, `.select(...)`, `.all()`/`.first()`/`.count()`); os campos são `id` e `path` (sem underscore). Nas listagens use `.select("id", "path", "title", "tag", "date")`: sem isso o corpo inteiro de cada post vai no payload da página. Um campo novo no frontmatter precisa entrar no schema.
+
+O sitemap só enxerga a coleção por causa do `defineSitemapSchema({ name: "insights" })` no schema, e o módulo `@nuxtjs/sitemap` precisa vir **antes** do `@nuxt/content` em `modules`. `content.experimental.sqliteConnector: "native"` evita o `better-sqlite3` (compilação nativa) no deploy.
+
+`pnpm-workspace.yaml` tem `overrides` para vulnerabilidades transitivas do `pnpm audit` (hoje zerado). Ao adicionar um override, prenda na mesma série major quando a major nova mudar o formato do pacote (`cross-spawn` 8 é só ESM e quebra o `postinstall`) e rode `pnpm build` depois. O `zod` do Content está forçado para a v4 (a mesma do projeto, exigida pelo sitemap/robots); o `@nuxt/devtools` fica como devDependency explícita na v4 porque a 3.x, puxada como peer, trazia o `simple-git` vulnerável.
 
 ## Pagination
 
-[pages/insights/index.vue](pages/insights/index.vue) (`LIMIT` 14) and [pages/insights/tag/[slug].vue](pages/insights/tag/[slug].vue) (`LIMIT` 10) implement the **same pattern twice**, near-identically: `useAsyncData` + `queryContent().count()` for SSR of the first page, then a client-side `queryContent()` in `fetchNotes()` on page change, driven by the `?page=` query and a `watch`. If you fix a bug in one, fix the other.
+[pages/insights/index.vue](pages/insights/index.vue) (`LIMIT` 14) and [pages/insights/tag/[slug].vue](pages/insights/tag/[slug].vue) (`LIMIT` 10) implement the **same pattern twice**, near-identically: `useAsyncData` + `queryCollection().count()` for the total, and a `useAsyncData` with `watch: [currentPage]` for the page itself, driven by the `?page=` query (SSR na primeira carga, cliente nas trocas de página). If you fix a bug in one, fix the other.
 
 ## Legacy URL redirects
 
@@ -121,7 +132,7 @@ Two consequences worth knowing: the route needs the Nitro server, so a pure `pnp
 - Components are auto-imported with the directory as prefix: `components/Home/Hero.vue` → `<HomeHero />`, `components/Base/Title.vue` → `<BaseTitle />`.
 - `BaseTitle` and `BaseContainer` are the layout/typography primitives — prefer them over ad-hoc headings and width wrappers. See **Typography** above for how `BaseTitle` behaves.
 - Fonts come from `@nuxt/fonts` (Google provider), declared in nuxt.config: **Manrope** as `font-sans`, **DM Serif Display** as `font-display`.
-- Per-page SEO is `useSeoMeta()` in each page; the title suffix is the `titleTemplate` in [app.vue](app.vue). Sitemap uses `strictNuxtContentPaths: true`, so content routes are derived automatically.
+- Per-page SEO is `useSeoMeta()` in each page; the title suffix is the `titleTemplate` in [app.vue](app.vue). O sitemap deriva as rotas de conteúdo da coleção `insights` (ver **Content v3**).
 - Page transitions are defined once in app.vue (`:transition` on `<NuxtPage>`) with the `.page-enter/leave` CSS in main.css, including scroll/hash restore in `onBeforeEnter`.
 
 ## Dash-prefixed files (parked work)
