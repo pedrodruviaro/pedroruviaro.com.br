@@ -2,7 +2,7 @@
 
 URL: https://pedroruviaro.com.br/
 
-## This project uses Nuxt 3 
+## This project uses Nuxt 4 
 
 ### Setup
 

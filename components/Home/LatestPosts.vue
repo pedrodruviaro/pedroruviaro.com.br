@@ -1,6 +1,10 @@
 <script setup lang="ts">
 const { data: notes } = await useAsyncData("home-notes", () =>
-  queryContent("/insights").sort({ date: -1 }).limit(7).find(),
+  queryCollection("insights")
+    .select("id", "path", "title", "tag", "date")
+    .order("date", "DESC")
+    .limit(7)
+    .all(),
 )
 </script>
 
@@ -28,9 +32,9 @@ const { data: notes } = await useAsyncData("home-notes", () =>
     <PostsList>
       <PostsCard
         v-for="note in notes"
-        :key="note._id"
-        :path="note._path!"
-        :title="note.title!"
+        :key="note.id"
+        :path="note.path"
+        :title="note.title"
         :tag="note.tag"
         :date="note.date"
       />

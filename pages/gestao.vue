@@ -11,11 +11,12 @@ const TAG = "gestao"
 const POSTS_LIMIT = 6
 
 const { data: posts } = await useAsyncData("gestao-posts", () =>
-  queryContent("/insights")
-    .where({ tag: TAG })
-    .sort({ date: -1 })
+  queryCollection("insights")
+    .where("tag", "=", TAG)
+    .select("id", "path", "title", "tag", "date")
+    .order("date", "DESC")
     .limit(POSTS_LIMIT)
-    .find(),
+    .all(),
 )
 
 const inProgress = computed(() =>
@@ -82,9 +83,9 @@ const completed = computed(() =>
       <PostsList v-if="posts && posts.length > 0">
         <PostsCard
           v-for="post in posts"
-          :key="post._id"
-          :path="post._path!"
-          :title="post.title!"
+          :key="post.id"
+          :path="post.path"
+          :title="post.title"
           :tag="post.tag"
           :date="post.date"
         />

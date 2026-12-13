@@ -1,9 +1,14 @@
 export default defineNuxtConfig({
-  compatibilityDate: "2024-04-03",
+  compatibilityDate: "2026-12-13",
+  // Nuxt 4 espera o código da aplicação em `app/`; mantemos a estrutura
+  // anterior (pages/, components/ ... na raiz) apontando srcDir para ela.
+  srcDir: ".",
+  serverDir: "server",
   devtools: { enabled: true },
   modules: [
     "@nuxtjs/tailwindcss",
     "@nuxtjs/robots",
+    // O sitemap precisa vir antes do content para enxergar as coleções.
     "@nuxtjs/sitemap",
     "@nuxt/content",
     "@vueuse/nuxt",
@@ -21,9 +26,6 @@ export default defineNuxtConfig({
       webhookUrl: "",
       secret: "",
     },
-  },
-  sitemap: {
-    strictNuxtContentPaths: true,
   },
   // Redirects 301 permanentes: a seção foi renomeada de /notes para /insights,
   // então as URLs antigas (já publicadas no Google, LinkedIn, etc.) continuam
@@ -65,21 +67,27 @@ export default defineNuxtConfig({
     ],
   },
   content: {
-    highlight: {
-      // Tema único: o site não tem modo escuro.
-      theme: "github-light",
-      langs: [
-        "vue",
-        "html",
-        "css",
-        "javascript",
-        "js",
-        "jsx",
-        "typescript",
-        "ts",
-        "php",
-        "go",
-      ],
+    // SQLite nativo do Node (>= 22.5): evita compilar o better-sqlite3 no deploy.
+    experimental: { sqliteConnector: "native" },
+    build: {
+      markdown: {
+        highlight: {
+          // Tema único: o site não tem modo escuro.
+          theme: "github-light",
+          langs: [
+            "vue",
+            "html",
+            "css",
+            "javascript",
+            "js",
+            "jsx",
+            "typescript",
+            "ts",
+            "php",
+            "go",
+          ],
+        },
+      },
     },
   },
 })

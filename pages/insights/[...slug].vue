@@ -1,5 +1,14 @@
 <script setup lang="ts">
 import { formatDate } from "~/utils/post/formatDate"
+
+const route = useRoute()
+
+const { data: doc } = await useAsyncData(`insight-${route.path}`, () =>
+  queryCollection("insights").path(route.path).first(),
+)
+
+// Post inexistente: mantém a mensagem amigável, mas responde 404 (SEO).
+if (!doc.value) setResponseStatus(404)
 </script>
 
 <template>
@@ -7,8 +16,7 @@ import { formatDate } from "~/utils/post/formatDate"
     <BaseProgressBar />
 
     <article>
-      <ContentDoc>
-        <template v-slot="{ doc }">
+      <template v-if="doc">
           <div>
             <NuxtLink
               to="/insights"
@@ -43,12 +51,9 @@ import { formatDate } from "~/utils/post/formatDate"
               <ContentRenderer :value="doc" />
             </div>
           </div>
-        </template>
+      </template>
 
-        <template #not-found>
-          <PostsNotFound />
-        </template>
-      </ContentDoc>
+      <PostsNotFound v-else />
     </article>
   </BaseContainer>
 </template>

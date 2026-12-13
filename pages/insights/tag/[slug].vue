@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import type { ParsedContent } from "@nuxt/content"
-
 const route = useRoute()
+const router = useRouter()
 const slug = computed(() => route.params.slug as string)
 
 useSeoMeta({
@@ -9,67 +8,36 @@ useSeoMeta({
   description: `Confira o que eu ando escrevendo sobre ${slug.value}`,
 })
 
-const notes = ref<ParsedContent[]>([])
-
 const LIMIT = 10
-const skip = ref(0)
-const numOfPages = ref(0)
-const currentPage = ref(1)
 
-const initialPage = computed(() => parseInt(route.query.page as string) || 1)
-currentPage.value = initialPage.value
-skip.value = (currentPage.value - 1) * LIMIT
+const currentPage = computed(() =>
+  Math.max(1, parseInt(route.query.page as string) || 1),
+)
 
 const { data: totalCount } = await useAsyncData("slug-notes-count", () =>
-  queryContent("/insights").where({ tag: slug.value }).count()
+  queryCollection("insights").where("tag", "=", slug.value).count(),
 )
 
-const { data } = await useAsyncData("notes-tag-slug", () =>
-  queryContent("/insights")
-    .sort({ date: -1 })
-    .limit(LIMIT)
-    .skip(skip.value)
-    .where({ tag: slug.value })
-    .find()
-)
-
-if (data.value && totalCount.value) {
-  numOfPages.value = Math.ceil(Number(totalCount.value) / LIMIT)
-  notes.value = data.value
-}
-
-const router = useRouter()
-const { y } = useWindowScroll()
-
-async function fetchNotes(page: number) {
-  if (page === currentPage.value) return
-
-  currentPage.value = page
-  skip.value = (currentPage.value - 1) * LIMIT
-
-  try {
-    const data = await queryContent("/insights")
-      .sort({ date: -1 })
+// Refaz a consulta sempre que ?page= muda (SSR na primeira página, depois no cliente).
+const { data: notes } = await useAsyncData(
+  "notes-tag-slug",
+  () =>
+    queryCollection("insights")
+      .where("tag", "=", slug.value)
+      .select("id", "path", "title", "tag", "date")
+      .order("date", "DESC")
       .limit(LIMIT)
-      .skip(skip.value)
-      .where({ tag: slug.value })
-      .find()
-
-    notes.value = data
-    y.value = 100
-
-    router.push({ query: { page: currentPage.value.toString() } })
-  } catch (error) {
-    console.error(error)
-  }
-}
-
-watch(
-  () => initialPage.value,
-  (val) => {
-    fetchNotes(val)
-  }
+      .skip((currentPage.value - 1) * LIMIT)
+      .all(),
+  { watch: [currentPage] },
 )
+
+const numOfPages = computed(() => Math.ceil((totalCount.value ?? 0) / LIMIT))
+
+const { y } = useWindowScroll()
+watch(currentPage, () => {
+  y.value = 100
+})
 </script>
 
 <template>
@@ -94,9 +62,9 @@ watch(
     <PostsList v-if="notes && notes.length > 0">
       <PostsCard
         v-for="note in notes"
-        :key="note._id"
-        :path="note._path!"
-        :title="note.title!"
+        :key="note.id"
+        :path="note.path"
+        :title="note.title"
         :tag="note.tag"
         :date="note.date"
       />
