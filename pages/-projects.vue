@@ -18,7 +18,7 @@ useSeoMeta({
     />
 
     <section class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      <PortfolioCard
+      <ProjectsCard
         v-for="project in projects"
         :key="project.title"
         :image="project.image"

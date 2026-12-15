@@ -15,10 +15,18 @@ const status = ref<Status>("idle")
 
 type Field = "nome" | "email" | "assunto"
 
+// `?email=` vem do campo de email do hero/footer e `?assunto=` dos botões
+// de serviço da home: os dois chegam pré-preenchidos.
+const route = useRoute()
+const fromQuery = (key: string, max: number) => {
+  const value = route.query[key]
+  return typeof value === "string" ? value.trim().slice(0, max) : ""
+}
+
 const form = reactive<Record<Field, string>>({
   nome: "",
-  email: "",
-  assunto: "",
+  email: fromQuery("email", 160),
+  assunto: fromQuery("assunto", 3000),
 })
 
 const errors = reactive<Record<Field, string>>({
@@ -87,52 +95,46 @@ async function handleSubmit() {
   }
 }
 
+// Campos editoriais: só a borda inferior, que escurece no foco. O anel de
+// foco padrão sai porque a própria borda já sinaliza.
 const fieldClasses =
-  "w-full rounded border bg-bg px-4 py-3 text-base text-text placeholder:text-text-muted transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 focus:ring-offset-surface"
+  "w-full border-0 border-b bg-transparent px-0 py-3 text-lg text-text placeholder:text-text-muted transition-colors duration-200 focus:border-text focus:shadow-[0_1px_0_rgb(var(--text))] focus:outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0"
 
-// O campo inválido ganha a borda cheia na tinta; a cor não é o único sinal,
+// O campo inválido ganha a borda no accent; a cor não é o único sinal,
 // o `aria-invalid` e a mensagem abaixo do campo carregam o erro.
 function borderClass(field: Field) {
-  return errors[field] ? "border-brand" : "border-border/20"
+  return errors[field] ? "border-accent" : "border-border"
 }
 </script>
 
 <template>
   <!-- Confirmação: substitui o formulário para não dar margem a envio duplo -->
-  <div v-if="status === 'success'" class="text-center">
-    <p
-      class="mx-auto grid h-11 w-11 place-items-center rounded border border-brand bg-accent text-accent-fg"
-      aria-hidden="true"
-    >
-      ✓
-    </p>
+  <div v-if="status === 'success'">
+    <LogoMark size="lg" />
 
     <BaseTitle
       ref="successTitle"
       as="p"
       size="md"
+      caps
       tabindex="-1"
-      class="mt-5 focus:outline-none"
+      class="mt-6 focus:outline-none"
       label="Mensagem enviada!"
     />
 
-    <p class="mx-auto mt-3 max-w-[38ch] text-sm text-text-muted">
+    <p class="mt-3 max-w-[38ch] text-text-muted">
       Obrigado pelo contato, {{ form.nome.trim() }}. Vou responder no
       {{ form.email.trim() }} o quanto antes.
     </p>
 
-    <button
-      type="button"
-      class="microcopy mt-8 rounded border border-brand px-7 py-3 text-text transition-colors duration-200 hover:bg-accent"
-      @click="reset"
-    >
+    <BaseButton variant="secondary" class="mt-8" @click="reset">
       Enviar outra mensagem
-    </button>
+    </BaseButton>
   </div>
 
-  <form v-else novalidate class="space-y-5" @submit.prevent="handleSubmit">
+  <form v-else novalidate class="space-y-8" @submit.prevent="handleSubmit">
     <div>
-      <label for="contato-nome" class="microcopy block text-text">
+      <label for="contato-nome" class="microcopy block text-text-muted">
         Nome
       </label>
 
@@ -146,16 +148,20 @@ function borderClass(field: Field) {
         placeholder="Como posso te chamar?"
         :aria-invalid="Boolean(errors.nome)"
         :aria-describedby="errors.nome ? 'contato-nome-erro' : undefined"
-        :class="[fieldClasses, borderClass('nome'), 'mt-2']"
+        :class="[fieldClasses, borderClass('nome')]"
       />
 
-      <p v-if="errors.nome" id="contato-nome-erro" class="mt-2 text-sm font-medium text-brand">
+      <p
+        v-if="errors.nome"
+        id="contato-nome-erro"
+        class="mt-2 text-sm font-medium text-accent"
+      >
         {{ errors.nome }}
       </p>
     </div>
 
     <div>
-      <label for="contato-email" class="microcopy block text-text">
+      <label for="contato-email" class="microcopy block text-text-muted">
         Email
       </label>
 
@@ -169,35 +175,39 @@ function borderClass(field: Field) {
         placeholder="seu@email.com"
         :aria-invalid="Boolean(errors.email)"
         :aria-describedby="errors.email ? 'contato-email-erro' : undefined"
-        :class="[fieldClasses, borderClass('email'), 'mt-2']"
+        :class="[fieldClasses, borderClass('email')]"
       />
 
-      <p v-if="errors.email" id="contato-email-erro" class="mt-2 text-sm font-medium text-brand">
+      <p
+        v-if="errors.email"
+        id="contato-email-erro"
+        class="mt-2 text-sm font-medium text-accent"
+      >
         {{ errors.email }}
       </p>
     </div>
 
     <div>
-      <label for="contato-assunto" class="microcopy block text-text">
-        Assunto
+      <label for="contato-assunto" class="microcopy block text-text-muted">
+        Mensagem
       </label>
 
       <textarea
         id="contato-assunto"
         v-model="form.assunto"
         name="assunto"
-        rows="5"
+        rows="4"
         maxlength="3000"
         placeholder="Conte um pouco sobre o que você tem em mente."
         :aria-invalid="Boolean(errors.assunto)"
         :aria-describedby="errors.assunto ? 'contato-assunto-erro' : undefined"
-        :class="[fieldClasses, borderClass('assunto'), 'mt-2 resize-y']"
+        :class="[fieldClasses, borderClass('assunto'), 'resize-y']"
       />
 
       <p
         v-if="errors.assunto"
         id="contato-assunto-erro"
-        class="mt-2 text-sm font-medium text-brand"
+        class="mt-2 text-sm font-medium text-accent"
       >
         {{ errors.assunto }}
       </p>
@@ -207,33 +217,35 @@ function borderClass(field: Field) {
     <p
       v-if="status === 'error'"
       role="alert"
-      class="rounded-r border-l-2 border-brand bg-accent/40 px-4 py-3 text-sm text-text"
+      class="border-l-2 border-accent bg-surface px-4 py-3 text-sm text-text"
     >
       Não foi possível enviar a sua mensagem agora. Tente de novo em instantes ou
       me escreva direto em
       <a
         :href="`mailto:${contactEmail}`"
-        class="font-medium text-brand underline underline-offset-4"
+        class="font-medium text-accent underline underline-offset-4"
       >
         {{ contactEmail }}
       </a>
       .
     </p>
 
-    <button
+    <BaseButton
       type="submit"
+      block
+      :arrow="status !== 'sending'"
       :disabled="status === 'sending'"
-      class="microcopy group flex w-full items-center justify-center gap-2 rounded border border-brand px-6 py-4 text-text transition-colors duration-200 hover:bg-accent disabled:cursor-not-allowed disabled:border-border/20 disabled:text-text-muted"
     >
       {{ status === "sending" ? "Enviando..." : "Enviar mensagem" }}
+    </BaseButton>
 
-      <span
-        v-if="status !== 'sending'"
-        aria-hidden="true"
-        class="transition-transform duration-200 group-hover:translate-x-1"
-      >
-        →
-      </span>
-    </button>
+    <p class="text-xs text-text-muted">
+      Ao enviar, você concorda com a
+      <NuxtLink
+        to="/politica-de-privacidade"
+        class="text-text underline underline-offset-4 hover:text-accent"
+        >política de privacidade</NuxtLink
+      >.
+    </p>
   </form>
 </template>

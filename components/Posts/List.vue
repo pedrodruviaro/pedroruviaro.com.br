@@ -1,9 +1,8 @@
 <script setup lang="ts"></script>
 
 <template>
-  <!-- Sem cards e sem filetes: os posts são linhas de um índice, separadas
-       só pelo respiro vertical de cada item (o py do PostsCard). -->
-  <div>
+  <!-- Índice em linhas, separadas por filetes, como uma tabela -->
+  <ul class="border-t border-border/40">
     <slot />
-  </div>
+  </ul>
 </template>

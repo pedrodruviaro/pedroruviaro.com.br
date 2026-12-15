@@ -1,27 +1,50 @@
 <script setup lang="ts">
-const currentYear = computed(() => new Date().getFullYear())
+import { navLinks } from "~/constants/navigation"
+
+const currentYear = new Date().getFullYear()
 </script>
 
 <template>
-  <!-- Faixa creme: o rodapé é a única seção com fundo secundário, separada
-       do corpo da página por um filete fino. O contato vive em /contato. -->
-  <footer class="mt-20 lg:mt-32 border-t border-border/20 bg-surface">
+  <!-- Faixa escura: o fundo é a própria tinta (#1C1C1C) e o texto secundário
+       é o cinza #AEAEAE, que só tem contraste suficiente aqui. -->
+  <footer id="rodape" class="mt-24 bg-text text-bg lg:mt-36">
     <BaseContainer>
       <div
-        class="flex flex-col gap-6 py-8 sm:flex-row sm:items-center sm:justify-between"
+        class="grid gap-12 py-16 md:grid-cols-[1.5fr_1fr] lg:py-20"
       >
+        <div class="space-y-5">
+          <NuxtLink to="/" class="flex max-w-max items-center gap-2.5">
+            <LogoMark size="sm" />
+            <span class="font-medium tracking-tight">Pedro Ruviaro</span>
+          </NuxtLink>
+
+          <ContactEmailCta variant="dark" />
+
+          <LayoutSocialLinks />
+        </div>
+
+        <nav aria-label="Rodapé" class="md:justify-self-end md:text-right">
+          <ul class="space-y-2.5 text-sm">
+            <li v-for="link in navLinks" :key="link.to">
+              <NuxtLink :to="link.to" class="underline-offset-4 hover:underline">
+                {{ link.label }}
+              </NuxtLink>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div
+        class="flex flex-col gap-3 border-t border-bg/15 py-6 text-xs text-border sm:flex-row sm:items-center sm:justify-between"
+      >
+        <p>&copy; {{ currentYear }} Pedro Ruviaro. Todos os direitos reservados.</p>
+
         <NuxtLink
-          to="/"
-          class="microcopy text-text underline-offset-4 transition-all duration-200 hover:underline"
+          to="/politica-de-privacidade"
+          class="underline-offset-4 hover:text-bg hover:underline"
         >
-          pedroruviaro.com.br
+          Política de privacidade
         </NuxtLink>
-
-        <LayoutSocialLinks />
-
-        <p class="microcopy text-text-muted">
-          &copy; {{ currentYear }} - Todos os direitos reservados.
-        </p>
       </div>
     </BaseContainer>
   </footer>

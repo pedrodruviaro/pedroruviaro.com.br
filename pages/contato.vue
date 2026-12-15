@@ -1,47 +1,48 @@
 <script setup lang="ts">
 import { contactEmail } from "~/constants/social"
 
+const description =
+  "Projeto novo, parceria ou qualquer tipo de dúvida? Fale comigo, eu leio e respondo pessoalmente todas as mensagens."
+
 useSeoMeta({
   title: "Contato",
-  description:
-    "Projeto novo, parceria ou qualquer tipo de dúvida? Fale comigo, eu leio e respondo pessoalmente todas as mensagens.",
+  description,
   ogTitle: "Contato",
-  ogDescription:
-    "Projeto novo, parceria ou qualquer tipo de dúvida? Fale comigo, eu leio e respondo pessoalmente todas as mensagens.",
+  ogDescription: description,
 })
 </script>
 
 <template>
   <BaseContainer as="section">
-    <div class="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+    <BasePageHeader>
+      <template #title>Vamos<br />conversar?</template>
+    </BasePageHeader>
+
+    <div class="grid gap-14 md:grid-cols-[1fr_2fr] md:gap-16">
       <!-- Introdução + canal alternativo -->
-      <div class="max-w-xl">
-        <p class="microcopy mb-4 text-text-muted">Contato</p>
-
-        <BaseTitle as="h1" size="xl" label="Vamos conversar?" class="mb-6" />
-
-        <div class="space-y-4 text-text-muted lg:text-lg">
+      <div class="space-y-10">
+        <div class="space-y-4 text-text-muted">
           <p>Projeto novo, parceria ou qualquer tipo de dúvida?</p>
-
-          <p>
-            Fale comigo, eu leio e respondo pessoalmente todas as mensagens.
-          </p>
+          <p>Fale comigo, eu leio e respondo pessoalmente todas as mensagens.</p>
         </div>
 
-        <p class="microcopy mt-10 text-text-muted">Prefere email?</p>
+        <div>
+          <p class="microcopy mb-2 text-text-muted">Prefere email?</p>
+          <a
+            :href="`mailto:${contactEmail}`"
+            class="break-all font-medium text-text underline decoration-accent underline-offset-4 hover:text-accent"
+          >
+            {{ contactEmail }}
+          </a>
+        </div>
 
-        <a
-          :href="`mailto:${contactEmail}`"
-          class="mt-2 inline-block font-medium text-brand underline-offset-4 transition-all duration-200 hover:underline"
-        >
-          {{ contactEmail }}
-        </a>
+        <div>
+          <p class="microcopy mb-3 text-text-muted">Redes</p>
+          <LayoutSocialLinks class="[&_a]:bg-surface" />
+        </div>
       </div>
 
-      <!-- Formulário: superfície plana, a profundidade vem da cor -->
-      <div class="rounded-lg border border-border/20 bg-surface p-6 lg:p-10">
-        <ContactForm />
-      </div>
+      <ContactForm />
     </div>
   </BaseContainer>
 </template>

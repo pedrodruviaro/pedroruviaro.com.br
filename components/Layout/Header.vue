@@ -1,22 +1,8 @@
 <script setup lang="ts">
-const links = [
-  {
-    label: "Início",
-    to: "/",
-  },
-  {
-    label: "Sobre",
-    to: "/sobre",
-  },
-  {
-    label: "Insights",
-    to: "/insights",
-  },
-  {
-    label: "Contato",
-    to: "/contato",
-  },
-]
+import { navLinks } from "~/constants/navigation"
+
+// "Contato" já aparece como botão no fim do header: fora da lista de links.
+const headerLinks = navLinks.filter((link) => link.to !== "/contato")
 
 // Menu mobile: abre pelo botão de hambúrguer e fecha ao navegar, no Esc ou
 // quando a tela cresce até o breakpoint em que os links ficam visíveis.
@@ -33,37 +19,65 @@ onKeyStroke("Escape", () => {
   if (isOpen.value) close()
 })
 
+// A borda inferior só aparece depois que a página começa a rolar.
+const { y: scrollY } = useWindowScroll()
+const isScrolled = computed(() => scrollY.value > 0)
+
 const isDesktop = useMediaQuery("(min-width: 768px)")
 watch(isDesktop, (desktop) => {
   if (desktop) close()
 })
+
+// O link ativo ganha colchetes, como na referência: `[ Início ]`. As rotas
+// internas (/insights/..., /portfolio/...) não são filhas no roteador, então
+// o match por prefixo é feito aqui, e não pelo `router-link-active`.
+const isActive = (to: string) =>
+  to === "/" ? route.path === "/" : route.path.startsWith(to)
 </script>
 
 <template>
-  <header class="sticky top-0 z-20 border-b border-border/20 bg-bg">
+  <header
+    class="sticky top-0 z-20 border-b bg-bg transition-colors duration-200"
+    :class="isScrolled ? 'border-border/40' : 'border-transparent'"
+  >
     <BaseContainer class="flex h-16 items-center justify-between gap-6">
-      <NuxtLink to="/" aria-label="Início" @click="close">
-        <Logo />
+      <NuxtLink
+        to="/"
+        aria-label="Pedro Ruviaro, início"
+        class="flex items-center gap-2.5"
+        @click="close"
+      >
+        <LogoMark size="sm" />
+        <span class="font-medium uppercase tracking-tight text-text"
+          >Pedro Ruviaro</span
+        >
       </NuxtLink>
 
-      <!-- Desktop: links em linha, à direita -->
-      <nav aria-label="Principal" class="hidden md:block">
-        <ul class="flex items-center gap-8">
-          <li v-for="link in links" :key="link.to">
-            <NuxtLink
-              :to="link.to"
-              class="microcopy text-text underline-offset-4 hover:underline"
-            >
-              {{ link.label }}
-            </NuxtLink>
-          </li>
-        </ul>
-      </nav>
+      <!-- Desktop: links em linha + CTA, à direita -->
+      <div class="hidden items-center gap-8 md:flex">
+        <nav aria-label="Principal">
+          <ul class="flex items-center gap-5 lg:gap-7">
+            <li v-for="link in headerLinks" :key="link.to">
+              <NuxtLink
+                :to="link.to"
+                class="text-sm text-text underline-offset-4 hover:underline"
+                :aria-current="isActive(link.to) ? 'page' : undefined"
+              >
+                <span v-if="isActive(link.to)" aria-hidden="true">[ </span
+                >{{ link.label
+                }}<span v-if="isActive(link.to)" aria-hidden="true"> ]</span>
+              </NuxtLink>
+            </li>
+          </ul>
+        </nav>
+
+        <BaseButton to="/contato">Contato</BaseButton>
+      </div>
 
       <!-- Mobile: botão de hambúrguer, vira um X quando o menu está aberto -->
       <button
         type="button"
-        class="grid h-10 w-10 place-items-center rounded border border-border/20 text-text transition-colors duration-200 hover:border-brand hover:bg-accent md:hidden"
+        class="grid h-10 w-10 place-items-center rounded bg-surface text-text transition-colors duration-200 hover:bg-text hover:text-bg md:hidden"
         :aria-expanded="isOpen"
         aria-controls="menu-mobile"
         :aria-label="isOpen ? 'Fechar menu' : 'Abrir menu'"
@@ -94,17 +108,25 @@ watch(isDesktop, (desktop) => {
         v-if="isOpen"
         id="menu-mobile"
         aria-label="Principal"
-        class="border-t border-border/20 bg-bg md:hidden"
+        class="border-t border-border/40 bg-bg md:hidden"
       >
         <BaseContainer as="ul" class="py-2">
-          <li v-for="link in links" :key="link.to">
+          <li v-for="link in headerLinks" :key="link.to">
             <NuxtLink
               :to="link.to"
-              class="microcopy block py-3 text-text underline-offset-4 hover:underline"
+              class="block py-3 text-text underline-offset-4 hover:underline"
+              :aria-current="isActive(link.to) ? 'page' : undefined"
               @click="close"
             >
-              {{ link.label }}
+              <span v-if="isActive(link.to)" aria-hidden="true">[ </span
+              >{{ link.label
+              }}<span v-if="isActive(link.to)" aria-hidden="true"> ]</span>
             </NuxtLink>
+          </li>
+          <li class="pb-3 pt-2">
+            <BaseButton to="/contato" block arrow @click="close">
+              Contato
+            </BaseButton>
           </li>
         </BaseContainer>
       </nav>

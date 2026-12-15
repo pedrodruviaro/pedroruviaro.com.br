@@ -1,6 +1,5 @@
 <script setup lang="ts">
 const route = useRoute()
-const router = useRouter()
 const slug = computed(() => route.params.slug as string)
 
 useSeoMeta({
@@ -34,30 +33,29 @@ const { data: notes } = await useAsyncData(
 
 const numOfPages = computed(() => Math.ceil((totalCount.value ?? 0) / LIMIT))
 
+// Ao trocar de página volta ao topo: com um offset fixo o título gigante
+// ficava cortado debaixo do header.
 const { y } = useWindowScroll()
 watch(currentPage, () => {
-  y.value = 100
+  y.value = 0
 })
 </script>
 
 <template>
   <BaseContainer as="section">
-    <div class="mb-12 lg:mb-20 max-w-2xl">
-      <NuxtLink
-        to="/insights"
-        class="microcopy group mb-6 inline-flex items-center gap-1.5 text-text-muted underline-offset-4 transition-all hover:text-text hover:underline"
+    <NuxtLink
+      to="/insights"
+      class="group mb-10 inline-flex items-center gap-1.5 text-sm text-text-muted underline-offset-4 hover:text-text hover:underline"
+    >
+      <span
+        class="transition-transform duration-200 group-hover:-translate-x-1"
+        aria-hidden="true"
+        >←</span
       >
-        <span
-          class="transition-transform duration-200 group-hover:-translate-x-1"
-          aria-hidden="true"
-          >←</span
-        >
-        Todos os insights
-      </NuxtLink>
-      <BaseTitle as="h1" size="xl">
-        Posts sobre <span class="italic">{{ slug }}</span>
-      </BaseTitle>
-    </div>
+      Todos os insights
+    </NuxtLink>
+
+    <BasePageHeader :title="slug" />
 
     <PostsList v-if="notes && notes.length > 0">
       <PostsCard
@@ -72,20 +70,6 @@ watch(currentPage, () => {
 
     <p v-else class="text-text-muted">Sem posts por aqui.</p>
 
-    <div v-if="numOfPages > 1" class="flex items-center justify-end gap-2 mt-12">
-      <button
-        v-for="index in numOfPages"
-        :key="index"
-        class="microcopy h-10 min-w-10 px-2 grid place-items-center rounded border transition-colors duration-200"
-        :class="
-          currentPage === index
-            ? 'border-brand bg-accent text-accent-fg'
-            : 'border-border/20 text-text-muted hover:border-brand hover:text-text'
-        "
-        @click="() => router.push({ query: { page: index } })"
-      >
-        {{ index }}
-      </button>
-    </div>
+    <PostsPagination :current="currentPage" :total="numOfPages" />
   </BaseContainer>
 </template>

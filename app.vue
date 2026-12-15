@@ -10,6 +10,20 @@ useHead({
   },
 })
 
+// Banner padrão de compartilhamento (public/og.png, 1200x630). Páginas que
+// definem o próprio `ogImage` (ex.: projetos do portfólio) sobrescrevem este.
+const siteUrl = useSiteConfig().url
+const ogImage = new URL("/og.png", siteUrl).href
+
+useSeoMeta({
+  ogImage,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: "Pedro Ruviaro, desenvolvedor full stack",
+  twitterCard: "summary_large_image",
+  twitterImage: ogImage,
+})
+
 const route = useRoute()
 
 // Com `mode: "out-in"` esse momento ocorre depois que a página antiga já
@@ -31,7 +45,7 @@ const pageTransition: TransitionProps = {
 <template>
   <div>
     <NuxtLayout>
-      <NuxtLoadingIndicator :height="2" color="rgb(var(--brand))" />
+      <NuxtLoadingIndicator :height="2" color="rgb(var(--accent))" />
       <NuxtPage :transition="pageTransition" />
     </NuxtLayout>
   </div>
