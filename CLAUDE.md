@@ -63,6 +63,7 @@ Rules that follow from this:
 
 **Inter** only (`font-sans`, weights 300–600, from `@nuxt/fonts`, self-hosted at build time).
 
+- **Carregamento** (PageSpeed mobile): `features.inlineStyles: true` no nuxt.config inlina também o CSS de entrada (o padrão só inlina o dos componentes `.vue`), então não há `<link rel="stylesheet">` bloqueando a renderização. A Inter é variável (um woff2 por subset serve todos os pesos), limitada aos subsets `latin`/`latin-ext` e com `preload` só do latin normal, para a fonte não depender do CSS para ser descoberta. Se mudar o CSS global, confira que o HTML da home não voltou a ter `<link rel="stylesheet" href="/_nuxt/entry...">` no `<head>`.
 - **Títulos**: [components/Base/Title.vue](components/Base/Title.vue), `size` xs→2xl, Inter medium with tracking that tightens as size grows. `caps` puts it in caixa alta — used for page titles and section titles ("PROJETOS EM DESTAQUE"), as in the reference. `2xl` is the giant page title (up to `8.5rem`).
 - **Page headers** go through [components/Base/PageHeader.vue](components/Base/PageHeader.vue): `BaseTitle size="2xl" caps` (no label above it and no divider below), optional paragraph (default slot) and a `#title` slot for titles with `<br />`.
 - **Corpo** is Inter 16px with `line-height: 1.6`, set once on `body`.

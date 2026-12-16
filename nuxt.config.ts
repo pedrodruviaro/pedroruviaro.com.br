@@ -51,12 +51,23 @@ export default defineNuxtConfig({
       ],
     },
   },
+  // Inline do CSS de entrada (não só o dos componentes): o <link> do entry.css
+  // bloqueava a renderização e, por trás dele, a fonte só era descoberta depois.
+  features: {
+    inlineStyles: true,
+  },
   fonts: {
     families: [
       {
         name: "Inter",
         provider: "google",
         weights: [300, 400, 500, 600],
+        // pt-BR cabe no latin (+ latin-ext para casos raros): sem isso saem
+        // @font-face de cirílico, grego e vietnamita no HTML de toda página.
+        subsets: ["latin", "latin-ext"],
+        // A Inter é variável: um único arquivo serve todos os pesos. Pré-carrega
+        // só o latin normal, que é o texto de todas as páginas.
+        preload: { subsets: ["latin"], styles: ["normal"], weights: [400] },
       },
     ],
   },
