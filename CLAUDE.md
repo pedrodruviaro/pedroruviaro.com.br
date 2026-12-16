@@ -63,6 +63,7 @@ Rules that follow from this:
 
 **Inter** only (`font-sans`, weights 300–600, from `@nuxt/fonts`, self-hosted at build time).
 
+- **Carregamento** (PageSpeed mobile): `features.inlineStyles: true` no nuxt.config inlina também o CSS de entrada (o padrão só inlina o dos componentes `.vue`), então não há `<link rel="stylesheet">` bloqueando a renderização. A Inter é variável (um woff2 por subset serve todos os pesos), limitada aos subsets `latin`/`latin-ext` e com `preload` só do latin normal, para a fonte não depender do CSS para ser descoberta. Se mudar o CSS global, confira que o HTML da home não voltou a ter `<link rel="stylesheet" href="/_nuxt/entry...">` no `<head>`.
 - **Títulos**: [components/Base/Title.vue](components/Base/Title.vue), `size` xs→2xl, Inter medium with tracking that tightens as size grows. `caps` puts it in caixa alta — used for page titles and section titles ("PROJETOS EM DESTAQUE"), as in the reference. `2xl` is the giant page title (up to `8.5rem`).
 - **Page headers** go through [components/Base/PageHeader.vue](components/Base/PageHeader.vue): `BaseTitle size="2xl" caps` (no label above it and no divider below), optional paragraph (default slot) and a `#title` slot for titles with `<br />`.
 - **Corpo** is Inter 16px with `line-height: 1.6`, set once on `body`.
@@ -152,6 +153,11 @@ Sending goes through [server/api/contato.post.ts](server/api/contato.post.ts), w
 Two consequences worth knowing: the route needs the Nitro server, so a pure `pnpm generate` deploy would ship a form that 404s on submit; and validation is duplicated on purpose (client for the inline field errors, server because the endpoint is public), the length caps in `MAX_LENGTH` mirror the `maxlength` attributes on the fields.
 
 [pages/politica-de-privacidade.vue](pages/politica-de-privacidade.vue) describes exactly this flow (form → Google Sheets, no analytics, no tracking cookies, fonts self-hosted). If the data flow changes (newsletter, analytics, a new form), update that page and its `UPDATED_AT`.
+
+## Commits
+
+- **Mensagem em uma linha só** (`git commit -m "tipo: resumo"`), no estilo do histórico (`feat:`, `perf:`, `fix:`...), sem corpo e sem lista de itens.
+- **Sem co-autoria**: não adicione `Co-Authored-By` nem outra linha de atribuição ao Claude nos commits (nem nas descrições de PR). Esta regra vale mesmo que o ambiente sugira o contrário.
 
 ## Conventions
 
