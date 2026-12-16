@@ -11,10 +11,10 @@ const props = defineProps<{
 
 <template>
   <article
-    class="rounded-lg border border-border/20 grid grid-rows-[max-content_1fr_max-content] gap-6 overflow-hidden"
+    class="rounded-lg border border-border/40 grid grid-rows-[max-content_1fr_max-content] gap-6 overflow-hidden"
   >
     <!-- Image -->
-    <div class="overflow-hidden border-b border-border/20 max-h-[19.375rem]">
+    <div class="overflow-hidden border-b border-border/40 max-h-[19.375rem]">
       <img
         :src="props.image"
         :alt="title"

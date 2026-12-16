@@ -11,38 +11,48 @@ const props = defineProps<{
 </script>
 
 <template>
-  <NuxtLink
-    :to="props.path"
-    class="group relative -mx-4 block rounded px-4 py-7 transition-colors duration-300 hover:bg-accent/25"
+  <!-- O card inteiro é clicável pelo link do título (`after:absolute
+       after:inset-0` estica a área), e a tag é um segundo link por cima dele
+       (`z-10`): dois <a> não podem ficar um dentro do outro. -->
+  <li
+    class="group relative grid items-center gap-x-8 gap-y-4 border-b border-border/40 py-6 md:grid-cols-[1fr_auto] lg:py-7"
   >
-    <div class="mb-3 flex items-center gap-3">
-      <BaseTag v-if="props.tag">
-        {{ props.tag }}
-      </BaseTag>
+    <div>
+      <p class="mb-2 text-sm text-text-muted">{{ formatDate(props.date) }}</p>
 
-      <p class="microcopy text-text-muted">
-        {{ formatDate(props.date) }}
+      <h3
+        class="text-lg font-medium tracking-tight text-text md:text-xl"
+      >
+        <NuxtLink
+          :to="props.path"
+          class="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
+        >
+          {{ props.title }}
+        </NuxtLink>
+      </h3>
+
+      <p v-if="props.description" class="mt-2 text-sm text-text-muted">
+        {{ props.description }}
       </p>
     </div>
 
-    <div class="flex items-start justify-between gap-4">
-      <BaseTitle
-        as="h3"
-        size="xs"
-        :label="props.title"
-        class="underline-offset-[6px]"
-      />
+    <div class="flex items-center gap-4">
+      <NuxtLink
+        v-if="props.tag"
+        :to="`/insights/tag/${encodeURIComponent(props.tag)}`"
+        :aria-label="`Ver posts sobre ${props.tag}`"
+        class="relative z-10"
+      >
+        <BaseTag class="transition-colors duration-200 hover:border-text">
+          {{ props.tag }}
+        </BaseTag>
+      </NuxtLink>
 
       <span
         aria-hidden="true"
-        class="mt-1 shrink-0 text-text opacity-0 -translate-x-1 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+        class="hidden text-accent transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 md:inline"
+        >↗</span
       >
-        →
-      </span>
     </div>
-
-    <p v-if="props.description" class="mt-2 text-sm text-text-muted">
-      {{ props.description }}
-    </p>
-  </NuxtLink>
+  </li>
 </template>

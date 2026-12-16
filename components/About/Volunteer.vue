@@ -3,10 +3,7 @@ import { volunteerExperiences } from "~/constants/experiences"
 </script>
 
 <template>
-  <AboutSection>
-    <template #header>
-      <BaseTitle size="md" label="Voluntariado" />
-    </template>
+  <AboutSection label="Voluntariado">
     <p>
       Contribuo com causas sociais desenvolvendo sites, melhorando
       acessibilidade e ajudando organizações a terem uma melhor presença

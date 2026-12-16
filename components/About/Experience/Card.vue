@@ -3,43 +3,43 @@ const props = defineProps<{
   title: string
   subtitle: string
   content: string[]
+  /** Stack separada por vírgula, vira uma lista de tags */
   infos?: string
 }>()
+
+const stack = computed(() =>
+  (props.infos ?? "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean),
+)
 </script>
 
 <template>
-  <li
-    class="grid gap-x-10 gap-y-3 py-7 first:pt-0 last:pb-0 md:grid-cols-[9.5rem_1fr] lg:py-8"
-  >
-    <!-- Período: coluna própria no desktop, linha acima do título no mobile -->
-    <p class="microcopy text-text-muted md:pt-2">
-      {{ props.subtitle }}
-    </p>
-
-    <div>
-      <BaseTitle as="h3" size="sm" :label="props.title" />
-
-      <ul v-if="props.content.length" class="mt-3 space-y-2">
-        <li
-          v-for="exp in props.content"
-          :key="exp"
-          class="flex gap-2.5 text-sm text-text-muted"
-        >
-          <span
-            class="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-text"
-            aria-hidden="true"
-          />
-          <span>{{ exp }}</span>
-        </li>
-      </ul>
-
-      <p
-        v-if="!!props.infos"
-        class="mt-5 border-l-2 border-accent pl-4 text-sm text-text-muted"
-      >
-        Stack de trabalho:
-        <span class="font-medium text-text">{{ props.infos }}</span>
-      </p>
+  <li class="py-8 first:pt-0 last:pb-0">
+    <div
+      class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+    >
+      <BaseTitle as="h3" size="xs" :label="props.title" />
+      <p class="shrink-0 text-sm text-text-muted">{{ props.subtitle }}</p>
     </div>
+
+    <ul v-if="props.content.length" class="mt-4 space-y-2">
+      <li
+        v-for="exp in props.content"
+        :key="exp"
+        class="flex gap-3 text-sm text-text-muted"
+      >
+        <span
+          class="mt-2 size-1 shrink-0 rounded-full bg-accent"
+          aria-hidden="true"
+        />
+        <span>{{ exp }}</span>
+      </li>
+    </ul>
+
+    <ul v-if="stack.length" class="mt-5 flex flex-wrap gap-1.5">
+      <BaseTag v-for="tech in stack" :key="tech" as="li">{{ tech }}</BaseTag>
+    </ul>
   </li>
 </template>

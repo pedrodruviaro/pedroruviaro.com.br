@@ -3,14 +3,14 @@ const props = withDefaults(
   defineProps<{
     as?: string
   }>(),
-  { as: "span" }
+  { as: "span" },
 )
 </script>
 
 <template>
   <Component
     :is="props.as"
-    class="microcopy block max-w-max rounded-full text-center px-2.5 py-1.5 leading-none text-accent-fg bg-accent"
+    class="microcopy block max-w-max rounded-sm border border-border px-2 py-1 leading-none text-text"
   >
     <slot />
   </Component>

@@ -3,11 +3,7 @@ import { jobExperiences } from "~/constants/experiences"
 </script>
 
 <template>
-  <AboutSection>
-    <template #header>
-      <BaseTitle size="md" label="Experiência profissional" />
-    </template>
-
+  <AboutSection label="Experiência">
     <AboutExperienceList>
       <AboutExperienceCard
         v-for="job in jobExperiences"

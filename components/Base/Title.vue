@@ -1,9 +1,5 @@
 <script setup lang="ts">
-type Sizes = "xs" | "sm" | "md" | "lg" | "xl"
-
-type SizeClasses = {
-  [key in Sizes]: string
-}
+type Sizes = "xs" | "sm" | "md" | "lg" | "xl" | "2xl"
 
 const props = withDefaults(
   defineProps<{
@@ -11,44 +7,37 @@ const props = withDefaults(
     size?: Sizes
     center?: boolean
     label?: string
-    bold?: boolean
-    /** Lora itálico, para subtítulos e citações */
-    italic?: boolean
+    /** Caixa alta, usada nos títulos de seção e de página */
+    caps?: boolean
   }>(),
   {
     as: "h2",
     size: "md",
     center: false,
-    bold: false,
-    italic: false,
+    caps: false,
   },
 )
 
-// Todos os títulos usam a serif de display (Lora), em peso regular ou
-// medium: o contraste vem da escala, não do peso.
-const fontClasses = computed(() => {
-  const weight = props.bold ? "font-medium" : "font-normal"
-  const style = props.italic ? "italic" : ""
-  return `font-display ${weight} ${style} tracking-tight leading-[1.15]`
-})
-
-const sizeClasses: SizeClasses = {
-  xs: "text-lg md:text-xl",
-  sm: "text-xl md:text-2xl",
-  md: "text-2xl md:text-3xl",
-  lg: "text-3xl md:text-4xl",
-  xl: "text-4xl md:text-6xl",
+// Inter em peso regular/medium: a hierarquia vem da escala e do tracking
+// apertado, não do negrito. Quanto maior o título, mais fechado o tracking.
+const sizeClasses: Record<Sizes, string> = {
+  xs: "text-lg md:text-xl font-medium tracking-tight leading-[1.2]",
+  sm: "text-xl md:text-2xl font-medium tracking-tight leading-[1.15]",
+  md: "text-2xl md:text-3xl font-medium tracking-[-0.02em] leading-[1.1]",
+  lg: "text-3xl md:text-5xl font-medium tracking-[-0.03em] leading-[1]",
+  xl: "text-4xl md:text-6xl font-medium tracking-[-0.04em] leading-[0.95]",
+  "2xl":
+    "text-[3.25rem] sm:text-7xl md:text-8xl lg:text-[8.5rem] font-medium tracking-[-0.05em] leading-[0.88]",
 }
 </script>
 
 <template>
   <Component
-    class="text-balance text-text leading-normal"
     :is="props.as"
+    class="text-balance font-sans text-text"
     :class="[
-      { 'mx-auto text-center': props.center },
       sizeClasses[props.size],
-      fontClasses,
+      { uppercase: props.caps, 'mx-auto text-center': props.center },
     ]"
   >
     <template v-if="props.label">
