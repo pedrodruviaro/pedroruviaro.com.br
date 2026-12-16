@@ -2,8 +2,8 @@
  * Estado compartilhado do visualizador de imagem em tela cheia.
  *
  * Qualquer bloco da página pode chamar `open()` com uma imagem; quem renderiza
- * é o `<BaseLightbox />`, montado uma única vez na página. Hoje só a grade de
- * landing pages usa, mas a ideia é reaproveitar nos outros blocos.
+ * é o `<BaseLightbox />`, montado uma única vez na página. Hoje quem usa é o
+ * bento grid da página de cada projeto (`<PortfolioBento />`).
  *
  * ```ts
  * const { open } = useLightbox()

@@ -30,20 +30,11 @@ const completed = computed(() =>
 <template>
   <BaseContainer
     as="section"
-    class="[&>div]:py-12 [&>div:first-child]:pt-0 lg:[&>div]:py-20"
+    class="[&>div]:py-12 [&>header+div]:pt-0 lg:[&>div]:py-20 lg:[&>header+div]:pt-0"
   >
     <!-- 1. Introdução -->
-    <div class="max-w-2xl">
-      <p class="microcopy mb-4 text-text-muted">Gestão</p>
-
-      <BaseTitle
-        as="h1"
-        size="xl"
-        label="Uma nova fase de estudos"
-        class="mb-6"
-      />
-
-      <div class="space-y-4 text-text-muted lg:text-lg">
+    <BasePageHeader title="Gestão">
+      <div class="space-y-4">
         <p>
           Sempre gostei da parte de gestão dentro dos meus cargos técnicos:
           acompanhar entregas, alinhar escopo com times de marketing e design, e
@@ -65,7 +56,7 @@ const completed = computed(() =>
           vivi em projetos e times.
         </p>
       </div>
-    </div>
+    </BasePageHeader>
 
     <!-- 2. Posts sobre o assunto -->
     <div>

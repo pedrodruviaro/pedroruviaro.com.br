@@ -1,17 +1,29 @@
 <script setup lang="ts">
+const description =
+  "Pedro Ruviaro, desenvolvedor full stack. Construo produtos web e escrevo sobre o processo."
+
 useSeoMeta({
   title: "Início",
-  description: "Olá, eu sou o Pedro. Desenvolvedor Full Stack",
+  description,
   ogTitle: "Início",
-  ogDescription: "Olá, eu sou o Pedro. Desenvolvedor Full Stack",
+  ogDescription: description,
 })
 </script>
 
 <template>
-  <div class="relative isolate w-full">
+  <div>
     <BaseContainer>
       <HomeHero />
-      <HomeLatestPosts class="mt-10 lg:mt-20" />
+      <HomeAbout class="mt-24 lg:mt-40" />
     </BaseContainer>
+
+    <HomeMarquee class="mt-16 lg:mt-24" />
+
+    <BaseContainer>
+      <HomeFeaturedProjects class="mt-24 lg:mt-40" />
+      <HomeServices class="mt-24 lg:mt-40" />
+    </BaseContainer>
+
+    <HomeLatestPosts class="mt-24 lg:mt-40" />
   </div>
 </template>

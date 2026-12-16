@@ -5,9 +5,31 @@ useHead({
   htmlAttrs: {
     lang: "pt-BR",
   },
+  // Marca que o JS está ativo antes da primeira pintura: é o que autoriza o
+  // CSS a esconder os elementos que vão animar na entrada (ver main.css).
+  script: [
+    {
+      innerHTML: "document.documentElement.classList.add('js')",
+      tagPosition: "head",
+    },
+  ],
   titleTemplate: (chunk) => {
     return chunk ? `${chunk} - pedroruviaro` : "pedroruviaro"
   },
+})
+
+// Banner padrão de compartilhamento (public/og.png, 1200x630). Páginas que
+// definem o próprio `ogImage` (ex.: projetos do portfólio) sobrescrevem este.
+const siteUrl = useSiteConfig().url
+const ogImage = new URL("/og.png", siteUrl).href
+
+useSeoMeta({
+  ogImage,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: "Pedro Ruviaro, desenvolvedor full stack",
+  twitterCard: "summary_large_image",
+  twitterImage: ogImage,
 })
 
 const route = useRoute()
@@ -31,7 +53,7 @@ const pageTransition: TransitionProps = {
 <template>
   <div>
     <NuxtLayout>
-      <NuxtLoadingIndicator :height="2" color="rgb(var(--brand))" />
+      <NuxtLoadingIndicator :height="2" color="rgb(var(--accent))" />
       <NuxtPage :transition="pageTransition" />
     </NuxtLayout>
   </div>

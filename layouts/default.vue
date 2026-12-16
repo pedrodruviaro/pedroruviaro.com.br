@@ -2,7 +2,7 @@
 
 <template>
   <LayoutHeader />
-  <main class="pt-16 lg:pt-28 main-content">
+  <main class="main-content pt-12 lg:pt-16">
     <slot />
   </main>
   <LayoutFooter />
@@ -10,6 +10,6 @@
 
 <style scoped>
 .main-content {
-  min-height: calc(100vh - 55px);
+  min-height: calc(100vh - 4rem);
 }
 </style>

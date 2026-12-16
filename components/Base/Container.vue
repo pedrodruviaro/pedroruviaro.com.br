@@ -17,7 +17,7 @@ const props = withDefaults(
 )
 
 const sizeClasses: SizeClasses = {
-  base: "max-w-4xl",
+  base: "max-w-6xl",
   lg: "max-w-[100rem]",
 }
 </script>

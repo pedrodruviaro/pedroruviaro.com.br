@@ -1,13 +1,13 @@
 <script setup lang="ts">
 useSeoMeta({
   title: "Insights",
-  description: "O que eu ando escrevendo",
+  description:
+    "Dicas, trechos de código e reflexões sobre carreira e tecnologia.",
 })
 
 const LIMIT = 14
 
 const route = useRoute()
-const router = useRouter()
 
 const currentPage = computed(() =>
   Math.max(1, parseInt(route.query.page as string) || 1),
@@ -32,29 +32,22 @@ const { data: notes } = await useAsyncData(
 
 const numOfPages = computed(() => Math.ceil((totalCount.value ?? 0) / LIMIT))
 
+// Ao trocar de página volta ao topo: com um offset fixo o título gigante
+// ficava cortado debaixo do header.
 const { y } = useWindowScroll()
 watch(currentPage, () => {
-  y.value = 100
+  y.value = 0
 })
 </script>
 
 <template>
   <BaseContainer as="section">
-    <div class="mb-12 max-w-2xl lg:mb-20">
-      <p class="microcopy mb-4 text-text-muted">Insights</p>
-
-      <BaseTitle
-        as="h1"
-        size="xl"
-        label="Compartilhando de tudo um pouco"
-        class="mb-6"
-      />
-
-      <p class="text-text-muted lg:text-lg">
-        Por aqui eu gosto de compartilhar dicas, trechos de código algumas
-        reflexões sobre carreira e tecnologia.
+    <BasePageHeader title="Insights">
+      <p>
+        Por aqui eu compartilho dicas, trechos de código e algumas reflexões
+        sobre carreira e tecnologia.
       </p>
-    </div>
+    </BasePageHeader>
 
     <PostsList v-if="notes && notes.length > 0">
       <PostsCard
@@ -69,23 +62,6 @@ watch(currentPage, () => {
 
     <p v-else class="text-text-muted">Sem posts por aqui.</p>
 
-    <div
-      v-if="numOfPages > 1"
-      class="flex items-center justify-end gap-2 mt-12"
-    >
-      <button
-        v-for="index in numOfPages"
-        :key="index"
-        @click="() => router.push({ query: { page: index } })"
-        class="microcopy h-10 min-w-10 px-2 grid place-items-center rounded border transition-colors duration-200"
-        :class="
-          currentPage === index
-            ? 'border-brand bg-accent text-accent-fg'
-            : 'border-border/20 text-text-muted hover:border-brand hover:text-text'
-        "
-      >
-        {{ index }}
-      </button>
-    </div>
+    <PostsPagination :current="currentPage" :total="numOfPages" />
   </BaseContainer>
 </template>

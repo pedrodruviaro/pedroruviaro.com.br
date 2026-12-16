@@ -1,19 +1,21 @@
 <script setup lang="ts">
+const description =
+  "Desenvolvedor full stack com foco em React, TypeScript e C#/.NET. Saiba mais sobre minha experiência, habilidades e projetos."
+
 useSeoMeta({
   title: "Sobre mim",
-  description:
-    "Desenvolvedor full stack com foco em React, TypeScript e C#/.NET. Saiba mais sobre minha experiência, habilidades e projetos.",
+  description,
   ogTitle: "Sobre mim",
-  ogDescription:
-    "Desenvolvedor full stack com foco em React, TypeScript e C#/.NET. Saiba mais sobre minha experiência, habilidades e projetos.",
+  ogDescription: description,
 })
 </script>
 
 <template>
-  <BaseContainer
-    class="divide-y divide-border/20 [&>section]:py-12 [&>section:first-child]:pt-0 lg:[&>section]:py-20"
-  >
-    <AboutMe />
+  <BaseContainer>
+    <!-- O respiro vem do padding da primeira AboutSection, sem filete acima dela -->
+    <BasePageHeader title="Sobre mim" class="!mb-0" />
+
+    <AboutMe class="!border-t-0" />
     <AboutExperiences />
     <AboutVolunteer />
   </BaseContainer>

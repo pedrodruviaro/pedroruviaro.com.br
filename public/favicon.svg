@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50" height="50">
-  <!-- terracota do projeto, token --brand -->
-  <circle cx="25" cy="25" r="25" fill="#A94F36" />
+  <!-- Marca do site: accent (#5F935D, token --accent) com /> em traços brancos (mesmo desenho de components/Logo/Mark.vue) -->
+  <circle cx="25" cy="25" r="25" fill="#5F935D" />
+  <path d="M14 33L21 17M28 18L36 25L28 32" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

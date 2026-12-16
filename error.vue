@@ -9,33 +9,25 @@ const handleError = () => clearError({ redirect: "/" })
 </script>
 
 <template>
-  <div>
-    <main
-      class="container mx-auto grid min-h-screen place-items-center px-4 text-center"
-    >
-      <div>
-        <h2
-          class="font-display text-8xl font-normal leading-[1.1] text-text sm:text-9xl"
-        >
-          {{ props.error?.statusCode || 404 }}
-        </h2>
-        <p
-          class="mb-12 mt-6 font-display text-xl italic text-text-muted lg:text-2xl"
-        >
-          Parece que você se perdeu
-        </p>
-        <button
-          @click="handleError"
-          class="microcopy group inline-flex items-center gap-1.5 rounded border border-brand px-6 py-3 text-text transition-colors duration-200 hover:bg-accent"
-        >
-          <span
-            class="transition-transform duration-200 group-hover:-translate-x-1"
-            aria-hidden="true"
-            >←</span
-          >
-          Voltar para o início
-        </button>
-      </div>
-    </main>
-  </div>
+  <main
+    class="mx-auto grid min-h-screen max-w-6xl place-items-center px-4 text-center"
+  >
+    <div>
+      <LogoMark size="lg" class="mx-auto" />
+
+      <p
+        class="mt-8 text-[7rem] font-medium leading-[0.85] tracking-[-0.06em] text-text sm:text-[10rem]"
+      >
+        {{ props.error?.statusCode || 404 }}
+      </p>
+
+      <h1 class="mt-6 text-lg text-text-muted lg:text-xl">
+        Parece que você se perdeu.
+      </h1>
+
+      <BaseButton class="mt-10" arrow @click="handleError">
+        Voltar para o início
+      </BaseButton>
+    </div>
+  </main>
 </template>

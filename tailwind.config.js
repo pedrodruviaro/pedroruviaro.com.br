@@ -18,16 +18,14 @@ module.exports = {
         border: "rgb(var(--border) / <alpha-value>)",
         text: "rgb(var(--text) / <alpha-value>)",
         "text-muted": "rgb(var(--text-muted) / <alpha-value>)",
-        brand: "rgb(var(--brand) / <alpha-value>)",
-        "brand-light": "rgb(var(--brand-light) / <alpha-value>)",
-        "brand-dark": "rgb(var(--brand-dark) / <alpha-value>)",
-        "brand-fg": "rgb(var(--brand-fg) / <alpha-value>)",
         accent: "rgb(var(--accent) / <alpha-value>)",
+        "accent-dark": "rgb(var(--accent-dark) / <alpha-value>)",
         "accent-fg": "rgb(var(--accent-fg) / <alpha-value>)",
+        danger: "rgb(var(--danger) / <alpha-value>)",
       },
       fontFamily: {
         sans: [
-          "Manrope",
+          "Inter",
           "ui-sans-serif",
           "system-ui",
           "-apple-system",
@@ -37,7 +35,6 @@ module.exports = {
           "Arial",
           "sans-serif",
         ],
-        display: ["DM Serif Display", "ui-serif", "Georgia", "serif"],
       },
       typography: () => ({
         DEFAULT: {
@@ -45,46 +42,59 @@ module.exports = {
             "--tw-prose-body": "rgb(var(--text-muted))",
             "--tw-prose-headings": "rgb(var(--text))",
             "--tw-prose-bold": "rgb(var(--text))",
-            "--tw-prose-links": "rgb(var(--brand))",
+            "--tw-prose-links": "rgb(var(--accent))",
             "--tw-prose-quotes": "rgb(var(--text))",
-            "--tw-prose-quote-borders": "rgb(var(--brand))",
-            "--tw-prose-bullets": "rgb(var(--text))",
+            "--tw-prose-quote-borders": "rgb(var(--accent))",
+            "--tw-prose-bullets": "rgb(var(--accent))",
             "--tw-prose-counters": "rgb(var(--text-muted))",
-            "--tw-prose-hr": "rgb(var(--border) / 0.2)",
+            "--tw-prose-hr": "rgb(var(--border) / 0.5)",
             "--tw-prose-captions": "rgb(var(--text-muted))",
             "--tw-prose-code": "rgb(var(--text))",
             "--tw-prose-pre-bg": "rgb(var(--surface))",
             maxWidth: "none",
             lineHeight: "1.6",
             "h1, h2, h3, h4": {
-              lineHeight: "1.15",
+              lineHeight: "1.1",
+              fontWeight: "500",
+              letterSpacing: "-0.02em",
             },
             blockquote: {
-              fontStyle: "italic",
-              fontFamily: "DM Serif Display, ui-serif, Georgia, serif",
+              fontStyle: "normal",
+              fontWeight: "400",
+            },
+            a: {
+              fontWeight: "500",
+              textDecoration: "none",
+              textUnderlineOffset: "4px",
+              "&:hover": { textDecoration: "underline" },
+            },
+            pre: {
+              borderRadius: "6px",
+              border: "1px solid rgb(var(--border) / 0.5)",
+            },
+            img: {
+              border: "1px solid rgb(var(--border) / 0.5)",
             },
           },
         },
       }),
     },
-    // Arredondamento soft e contemporâneo: a escala do Tailwind é substituída
-    // por dois degraus, para o canto ficar consistente em toda a interface.
-    //   DEFAULT (12px) -> botões, campos, tags, badges
-    //   lg (20px)      -> superfícies maiores: cards, imagens, diálogo, código
-    // `full` fica reservado a marcadores circulares e badges em pílula.
+    // Cantos secos, como a referência: só um leve arredondamento em botões e
+    // campos. `full` fica reservado à logo e a marcadores circulares.
+    //   DEFAULT (4px) -> botões, campos, tags
+    //   lg (6px)      -> cards e superfícies maiores
     borderRadius: {
       none: "0",
-      sm: "8px",
-      DEFAULT: "12px",
-      md: "12px",
-      lg: "20px",
-      xl: "20px",
-      "2xl": "20px",
-      "3xl": "20px",
+      sm: "2px",
+      DEFAULT: "4px",
+      md: "4px",
+      lg: "6px",
+      xl: "6px",
+      "2xl": "6px",
+      "3xl": "6px",
       full: "9999px",
     },
-    // Sombras suaves e difusas, na tinta quente (nunca preto puro), usadas
-    // com moderação em superfícies flutuantes/elevadas.
+    // Sombras suaves na tinta, só para superfícies flutuantes (tooltip).
     boxShadow: {
       none: "none",
       sm: "0 1px 2px rgb(var(--text) / 0.05)",

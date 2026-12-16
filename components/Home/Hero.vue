@@ -1,47 +1,89 @@
+<script setup lang="ts">
+import type { ComponentPublicInstance } from "vue"
+import { loadMotion, prefersReducedMotion } from "~/utils/motion"
+
+// Entrada do hero: as letras do nome sobem de dentro de uma máscara e o selo
+// gira até a posição. O servidor já marca os dois com `data-reveal="pending"`
+// (escondidos pelo CSS enquanto o JS não chega); aqui o atributo é liberado
+// no instante em que o GSAP assume o estado inicial, ou em qualquer falha.
+const title = ref<ComponentPublicInstance | null>(null)
+const badge = ref<ComponentPublicInstance | null>(null)
+
+let context: { revert: () => void } | undefined
+
+onMounted(async () => {
+  const elements = [title.value?.$el, badge.value?.$el].filter(
+    Boolean,
+  ) as HTMLElement[]
+  const release = () =>
+    elements.forEach((element) => element.removeAttribute("data-reveal"))
+
+  if (prefersReducedMotion()) return release()
+
+  try {
+    const { gsap, SplitText } = await loadMotion()
+    // Com a fonte final carregada, as letras já nascem no lugar certo.
+    await document.fonts.ready
+
+    context = gsap.context(() => {
+      const [titleEl, badgeEl] = elements
+      const split = SplitText.create(titleEl, {
+        type: "lines,chars",
+        mask: "lines",
+      })
+
+      gsap.set(split.chars, { yPercent: 120 })
+      gsap.set(badgeEl, { opacity: 0, scale: 0.6, rotate: -90 })
+      release()
+
+      gsap.to(split.chars, {
+        yPercent: 0,
+        duration: 1.2,
+        ease: "expo.out",
+        stagger: 0.04,
+        delay: 0.1,
+      })
+      gsap.to(badgeEl, {
+        opacity: 1,
+        scale: 1,
+        rotate: 0,
+        duration: 1.6,
+        ease: "expo.out",
+        delay: 0.35,
+        clearProps: "transform,opacity",
+      })
+    })
+  } catch {
+    release()
+  }
+})
+
+onBeforeUnmount(() => context?.revert())
+</script>
+
 <template>
-  <section
-    class="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16"
-  >
-    <!-- Retrato: no topo no mobile, na coluna da direita no desktop -->
-    <div class="lg:order-2 lg:pt-2">
-      <!-- Moldura impressa: um bloco de terracota deslocado atrás da foto,
-           no lugar de sombra. A imagem tem 200x203 de origem, então 192px é
-           o limite antes de perder nitidez. -->
-      <div class="relative w-40 lg:w-48">
-        <span
-          aria-hidden="true"
-          class="absolute inset-0 translate-x-3 translate-y-3 rounded-lg bg-accent"
-        />
+  <section>
+    <div class="flex items-end justify-between gap-6">
+      <BaseTitle ref="title" as="h1" size="2xl" caps data-reveal="pending">
+        Pedro<br />
+        Ruviaro
+      </BaseTitle>
 
-        <img
-          src="/images/profile.png"
-          alt="Pedro, visto de frente"
-          width="192"
-          height="195"
-          class="relative block w-full rounded-lg border border-border/20 bg-surface object-cover"
-        />
-      </div>
+      <LogoBadge
+        ref="badge"
+        class="w-20 shrink-0 sm:w-32 lg:w-44"
+        data-reveal="pending"
+      />
     </div>
 
-    <!-- A apresentação é o próprio texto corrido, em Lora, no lugar de um
-         título curto seguido de parágrafo. -->
-    <div class="lg:order-1">
-      <h1
-        class="max-w-[24ch] font-display text-3xl font-normal leading-[1.15] tracking-tight text-text lg:text-5xl"
-      >
-        Olá, eu sou o Pedro, desenvolvedor full stack.
-      </h1>
+    <p
+      v-reveal="{ delay: 0.5 }"
+      class="mt-10 max-w-md text-text-muted lg:mt-14"
+    >
+      Desenvolvedor full stack. Construo produtos web e escrevo sobre o
+      processo: código, carreira e algumas reflexões sobre tecnologia.
+    </p>
 
-      <p
-        class="mt-6 max-w-[58ch] font-display text-lg italic leading-snug text-text lg:text-xl"
-      >
-        Construo algumas coisas por aí e escrevo sobre o processo.
-      </p>
-
-      <p class="mt-6 max-w-[58ch] text-text-muted lg:text-lg">
-        Por aqui compartilho o que aprendo, erro e descubro no caminho: código,
-        carreira e algumas reflexões sobre tecnologia.
-      </p>
-    </div>
+    <ContactEmailCta v-reveal="{ delay: 0.65 }" class="mt-12 lg:mt-16" />
   </section>
 </template>

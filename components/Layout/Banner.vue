@@ -8,11 +8,11 @@
     rel="noreferrer"
     aria-label="Conheça a wire e transforme sua presença digital"
     id="banner"
-    class="block bg-brand py-3 sm:py-2.5 group"
+    class="block bg-accent py-3 sm:py-2.5 group"
   >
     <BaseContainer class="flex items-center justify-between gap-2">
       <span
-        class="microcopy text-brand-fg underline-offset-4 group-hover:underline"
+        class="microcopy text-accent-fg underline-offset-4 group-hover:underline"
       >
         <span class="md:hidden">Impulsione sua marca com a gente.</span>
         <span class="hidden md:block">

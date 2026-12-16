@@ -4,43 +4,45 @@
 
 @layer base {
   /* ----------------------------------------------------------------
-     Design tokens. O site é exclusivamente light: não existe tema
+     Design tokens. Paleta neutra (branco, grafite, cinza) com um único
+     accent, #5F935D. O site é exclusivamente light: não existe tema
      escuro, variante `.dark` nem media query de prefers-color-scheme.
      Triplets RGB para suportar alpha via Tailwind (rgb(var(--x) / a)).
      ---------------------------------------------------------------- */
   :root {
-    /* Papel: fundo global, um off-white quente */
-    --bg: 250 248 245; /* #FAF8F5 */
-    /* Superfície: cards, diálogos e fundos de formulário, um degrau acima do papel */
-    --surface: 255 252 248; /* #FFFCF8 */
-    /* Divisores: sempre a tinta com alpha baixo (border-border/20) */
-    --border: 63 55 52; /* #3F3734 */
+    /* Fundo global: branco chapado */
+    --bg: 255 255 255; /* #FFFFFF */
+    /* Cinza claro derivado: faixas de seção, placeholders de imagem e o
+       botão secundário. Não está na paleta base, é o degrau entre o branco
+       e o cinza #AEAEAE. */
+    --surface: 244 244 244; /* #F4F4F4 */
+    /* Filetes e bordas. Também é o texto secundário SOBRE O FUNDO ESCURO
+       (footer): sobre o branco ele tem contraste ~2.3:1 e não serve para
+       texto. */
+    --border: 174 174 174; /* #AEAEAE */
 
-    /* Tinta: grafite quente. Nunca preto puro. */
-    --text: 63 55 52; /* #3F3734 */
-    /* Mesma tinta lavada com o papel, para hierarquia de leitura sem
-       introduzir um cinza frio. */
-    --text-muted: 112 101 96; /* #706560 */
+    /* Tinta: grafite. Texto, botão primário e o fundo invertido do footer. */
+    --text: 28 28 28; /* #1C1C1C */
+    /* Texto secundário sobre o branco (~6.5:1, passa no WCAG AA). */
+    --text-muted: 94 94 94; /* #5E5E5E */
 
-    /* Terracota: a assinatura da marca. CTAs, links, elementos ativos e
-       detalhes de identidade. `-light`/`-dark` são os estados de hover.
-       `brand-fg` é o papel, para os blocos invertidos (bg-brand). */
-    --brand: 169 79 54; /* #A94F36 */
-    --brand-light: 201 107 77; /* #C96B4D */
-    --brand-dark: 113 58 44; /* #713A2C */
-    --brand-fg: 250 248 245; /* #FAF8F5 */
+    /* Accent: logo, links, foco, hover do botão primário e marcadores.
+       Usado com parcimônia: é a única cor do site. */
+    --accent: 95 147 93; /* #5F935D */
+    --accent-dark: 76 118 74; /* #4C764A */
+    /* Texto sobre accent */
+    --accent-fg: 255 255 255; /* #FFFFFF */
 
-    /* Lavado de terracota: sempre fundo, nunca cor de texto. Tags,
-       marcadores, navegação e hover sutil. Texto sobre ele usa `accent-fg`. */
-    --accent: 235 218 211; /* #EBDAD3 */
-    --accent-fg: 113 58 44; /* #713A2C, brand-dark */
+    /* Erro: só para validação de formulário (borda, mensagem, aviso de falha).
+       ~6.7:1 sobre o branco, passa no WCAG AA como texto. */
+    --danger: 180 35 24; /* #B42318 */
 
     color-scheme: light;
   }
 
   html,
   body {
-    @apply font-sans overflow-x-clip text-text antialiased;
+    @apply font-sans overflow-x-clip bg-bg text-text antialiased;
   }
 
   /* Corpo de texto: 16px com entrelinha generosa (1.6) */
@@ -48,19 +50,7 @@
     @apply text-base leading-[1.6];
   }
 
-  /* ----------------------------------------------------------------
-     Textura de papel: um grão sutil no fundo de todas as páginas.
-     Fica no <html> e o <body> de propósito não tem cor de fundo, senão
-     ele cobriria a textura. O ruído é gerado por `feTurbulence` em SVG
-     inline (sem asset externo) e a variação vai no *alpha*, não na cor,
-     então o tom médio do fundo continua sendo o `--bg`: só aparecem
-     grãos bem fracos, como a fibra do papel de um livro.
-     ---------------------------------------------------------------- */
   html {
-    @apply bg-bg;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0 0 0 -0.09'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
-    background-size: 220px 220px;
-    background-repeat: repeat;
     /* O header é sticky (h-16): âncoras param abaixo dele, não por baixo */
     scroll-padding-top: 5rem;
   }
@@ -70,23 +60,22 @@
   }
 
   /* Foco visível e acessível em toda a UI interativa */
-  :where(a, button, [tabindex]):focus-visible {
-    @apply outline-none rounded ring-2 ring-brand ring-offset-2 ring-offset-bg;
+  :where(a, button, input, textarea, [tabindex]):focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg;
   }
 }
 
 @layer components {
-  /* Microcopy, navegação, tags e labels: Inter medium, caixa alta e
-     espaçamento de letras ampliado. */
+  /* Microcopy, navegação, tags, labels e botões: Inter medium, caixa alta
+     e espaçamento de letras ampliado. */
   .microcopy {
-    @apply font-sans text-xs font-medium uppercase tracking-[0.1em];
+    @apply font-sans text-xs font-medium uppercase tracking-[0.08em];
   }
 }
 
 /* ------------------------------------------------------------------
-   Código (Shiki, tema único github-light). O bloco herda o creme do
-   design system em vez do branco do tema, e o `!important` é
-   necessário porque o Shiki escreve a cor de fundo inline no <pre>.
+   Código (Shiki, tema único github-light). O `!important` é necessário
+   porque o Shiki escreve a cor de fundo inline no <pre>.
    ------------------------------------------------------------------ */
 .shiki {
   background-color: rgb(var(--surface)) !important;
@@ -97,10 +86,47 @@
   text-decoration: none !important;
 }
 
+/* ------------------------------------------------------------------
+   Animações de entrada (GSAP, ver utils/motionDirectives.ts).
+   O HTML do servidor sai com `data-reveal="pending"`. O conteúdo só é
+   escondido quando o JS está ativo (`html.js`, marcado no <head>) e o
+   usuário não pediu menos movimento; a diretiva então assume o estado
+   inicial e remove o atributo. Se o JS demorar ou falhar, o `failsafe`
+   mostra tudo depois de 3s: nada fica invisível para sempre.
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal="pending"],
+  html.js [data-reveal-group="pending"] > * {
+    opacity: 0;
+    animation: motion-failsafe 0.01s 3s forwards;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-clip="pending"] {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    animation: motion-failsafe-clip 0.01s 3s forwards;
+  }
+}
+
+@keyframes motion-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-failsafe-clip {
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
 /* Transição de página (blur sutil) */
 .page-enter-active,
 .page-leave-active {
-  transition: opacity 0.25s ease, filter 0.25s ease;
+  transition:
+    opacity 0.25s ease,
+    filter 0.25s ease;
 }
 .page-enter-from,
 .page-leave-to {

@@ -55,7 +55,7 @@ onBeforeUnmount(() => {
           <button
             ref="closeButton"
             type="button"
-            class="microcopy inline-flex shrink-0 items-center gap-2 rounded border border-brand px-4 py-2 text-text transition-colors duration-200 hover:bg-accent"
+            class="microcopy inline-flex shrink-0 items-center gap-2 rounded bg-text px-4 py-2 text-bg transition-colors duration-200 hover:bg-accent"
             @click="close"
           >
             Fechar
@@ -68,7 +68,7 @@ onBeforeUnmount(() => {
           <img
             :src="image.src"
             :alt="image.alt"
-            class="mx-auto block w-full max-w-5xl rounded-lg border border-border/20"
+            class="mx-auto block w-full max-w-5xl border border-border/50"
           />
         </div>
       </div>

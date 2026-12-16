@@ -1,13 +1,14 @@
-<script setup lang="ts"></script>
-
 <template>
   <AboutSection>
-    <template #header>
-      <BaseTitle as="h1" size="xl" label="Sobre mim" />
-    </template>
+    <p
+      class="text-balance text-2xl leading-[1.25] tracking-[-0.02em] text-text md:text-[2rem]"
+    >
+      Desenvolvedor full stack, com mais de 5 anos construindo aplicações web,
+      sites e landing pages.
+    </p>
+
     <p>
-      Tenho mais de 5 anos de experiência no desenvolvimento de aplicações web,
-      atuando principalmente com React e, mais recentemente, C#. Além do
+      Atuo principalmente com React e, mais recentemente, C#. Além do
       desenvolvimento front-end, também participo de projetos na área de
       marketing, criando sites e landing pages com foco em desempenho, SEO e
       conversão.
