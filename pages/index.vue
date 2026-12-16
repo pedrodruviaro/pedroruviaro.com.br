@@ -2,10 +2,16 @@
 const description =
   "Pedro Ruviaro, desenvolvedor full stack. Construo produtos web e escrevo sobre o processo."
 
+// Título completo (~54 caracteres) em vez de "Início": a home é a página que
+// aparece na busca e nos compartilhamentos, e já traz o nome, então o sufixo
+// do titleTemplate (app.vue) é dispensado.
+const title = "Pedro Ruviaro - Desenvolvedor Full Stack, React e .NET"
+
 useSeoMeta({
-  title: "Início",
+  title,
+  titleTemplate: "%s",
   description,
-  ogTitle: "Início",
+  ogTitle: title,
   ogDescription: description,
 })
 </script>

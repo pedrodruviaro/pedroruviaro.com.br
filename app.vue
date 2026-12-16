@@ -24,6 +24,7 @@ const siteUrl = useSiteConfig().url
 const ogImage = new URL("/og.png", siteUrl).href
 
 useSeoMeta({
+  ogSiteName: "pedroruviaro",
   ogImage,
   ogImageWidth: 1200,
   ogImageHeight: 630,
