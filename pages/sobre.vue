@@ -2,10 +2,12 @@
 const description =
   "Desenvolvedor full stack com foco em React, TypeScript e C#/.NET. Saiba mais sobre minha experiência, habilidades e projetos."
 
+const title = "Sobre mim: desenvolvedor full stack"
+
 useSeoMeta({
-  title: "Sobre mim",
+  title,
   description,
-  ogTitle: "Sobre mim",
+  ogTitle: title,
   ogDescription: description,
 })
 </script>

@@ -2,7 +2,7 @@
 import { credentials } from "~/constants/management"
 
 useSeoMeta({
-  title: "Gestão",
+  title: "Gestão: estudos em pessoas, negócios e TI",
   description:
     "Minha jornada de estudos em gestão de pessoas, negócios e TI, complementando minha atuação técnica como desenvolvedor.",
 })

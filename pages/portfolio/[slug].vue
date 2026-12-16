@@ -9,7 +9,10 @@ const { data: project } = await useAsyncData(`project-${route.path}`, () =>
 if (!project.value) setResponseStatus(404)
 
 useSeoMeta({
-  title: () => project.value?.title ?? "Projeto não encontrado",
+  title: () =>
+    project.value
+      ? `${project.value.title}: ${project.value.category.toLowerCase()}`
+      : "Projeto não encontrado",
   description: () =>
     project.value
       ? `${project.value.title}: ${project.value.category.toLowerCase()} desenvolvido por Pedro Ruviaro.`

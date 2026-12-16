@@ -3,7 +3,7 @@ const route = useRoute()
 const slug = computed(() => route.params.slug as string)
 
 useSeoMeta({
-  title: `Posts sobre: ${slug.value}`,
+  title: `Posts sobre ${slug.value}: artigos e dicas de código`,
   description: `Confira o que eu ando escrevendo sobre ${slug.value}`,
 })
 
