@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: "Insights",
+  title: "Insights: código, carreira e tecnologia",
   description:
     "Dicas, trechos de código e reflexões sobre carreira e tecnologia.",
 })

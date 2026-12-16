@@ -4,10 +4,12 @@ import { contactEmail } from "~/constants/social"
 const description =
   "Como o site pedroruviaro.com.br trata os dados enviados pelo formulário de contato."
 
+const title = "Política de privacidade e uso de dados"
+
 useSeoMeta({
-  title: "Política de privacidade",
+  title,
   description,
-  ogTitle: "Política de privacidade",
+  ogTitle: title,
   ogDescription: description,
 })
 

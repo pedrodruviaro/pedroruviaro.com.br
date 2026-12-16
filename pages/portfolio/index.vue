@@ -2,10 +2,12 @@
 const description =
   "Uma seleção de projetos em que eu atuei do primeiro rascunho até o deploy."
 
+const title = "Portfólio: projetos web de ponta a ponta"
+
 useSeoMeta({
-  title: "Portfólio",
+  title,
   description,
-  ogTitle: "Portfólio",
+  ogTitle: title,
   ogDescription: description,
 })
 

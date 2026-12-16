@@ -4,10 +4,12 @@ import { contactEmail } from "~/constants/social"
 const description =
   "Projeto novo, parceria ou qualquer tipo de dúvida? Fale comigo, eu leio e respondo pessoalmente todas as mensagens."
 
+const title = "Contato: vamos conversar sobre seu projeto"
+
 useSeoMeta({
-  title: "Contato",
+  title,
   description,
-  ogTitle: "Contato",
+  ogTitle: title,
   ogDescription: description,
 })
 </script>
