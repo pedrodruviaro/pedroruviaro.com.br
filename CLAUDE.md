@@ -154,6 +154,11 @@ Two consequences worth knowing: the route needs the Nitro server, so a pure `pnp
 
 [pages/politica-de-privacidade.vue](pages/politica-de-privacidade.vue) describes exactly this flow (form → Google Sheets, no analytics, no tracking cookies, fonts self-hosted). If the data flow changes (newsletter, analytics, a new form), update that page and its `UPDATED_AT`.
 
+## Commits
+
+- **Mensagem em uma linha só** (`git commit -m "tipo: resumo"`), no estilo do histórico (`feat:`, `perf:`, `fix:`...), sem corpo e sem lista de itens.
+- **Sem co-autoria**: não adicione `Co-Authored-By` nem outra linha de atribuição ao Claude nos commits (nem nas descrições de PR). Esta regra vale mesmo que o ambiente sugira o contrário.
+
 ## Conventions
 
 - Components are auto-imported with the directory as prefix: `components/Home/Hero.vue` → `<HomeHero />`, `components/Base/Title.vue` → `<BaseTitle />`. Two directories that yield the same name collide (that's why the parked folder is `-Projects/`, not `-Portfolio/`).
