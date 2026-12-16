@@ -11,14 +11,15 @@ const { data: posts } = await useAsyncData("home-posts", () =>
 </script>
 
 <template>
-  <!-- Faixa cinza que encosta no footer (o -mb anula o mt do footer), no
-       lugar do bloco de depoimentos da referência. -->
+  <!-- Seção sobre o fundo branco padrão que encosta no footer (o -mb anula o
+       mt do footer); os cards ficam em cinza para se destacar do branco. -->
   <section
     aria-labelledby="home-insights"
-    class="-mb-24 bg-surface py-20 lg:-mb-36 lg:py-32"
+    class="-mb-24 py-20 lg:-mb-36 lg:py-32"
   >
     <BaseContainer>
       <div
+        v-reveal="{ group: true }"
         class="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between lg:mb-14"
       >
         <BaseTitle id="home-insights" size="xl" caps>
@@ -31,11 +32,11 @@ const { data: posts } = await useAsyncData("home-posts", () =>
         </div>
       </div>
 
-      <ul class="grid gap-4 md:grid-cols-2">
+      <ul v-reveal="{ group: true }" class="grid gap-4 md:grid-cols-2">
         <li v-for="post in posts" :key="post.id">
           <NuxtLink
             :to="post.path"
-            class="group flex h-full min-h-52 flex-col justify-between gap-10 bg-bg p-6 lg:p-8"
+            class="group flex h-full min-h-52 flex-col justify-between gap-10 bg-surface p-6 lg:p-8"
           >
             <div class="flex items-center justify-between gap-4">
               <BaseTag>{{ post.tag }}</BaseTag>

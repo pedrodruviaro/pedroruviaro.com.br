@@ -12,6 +12,7 @@ const { data: projects } = await useAsyncData("featured-projects", () =>
 <template>
   <section aria-labelledby="home-projetos">
     <div
+      v-reveal="{ group: true }"
       class="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between lg:mb-14"
     >
       <BaseTitle id="home-projetos" size="xl" caps>
@@ -24,7 +25,7 @@ const { data: projects } = await useAsyncData("featured-projects", () =>
       </div>
     </div>
 
-    <ul class="grid gap-x-4 gap-y-10 md:grid-cols-2">
+    <ul v-reveal="{ group: true }" class="grid gap-x-4 gap-y-10 md:grid-cols-2">
       <li v-for="project in projects" :key="project.id">
         <PortfolioCard
           :path="project.path"

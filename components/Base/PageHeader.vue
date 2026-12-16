@@ -10,7 +10,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <header class="mb-14 lg:mb-20">
+  <header v-reveal="{ group: true }" class="mb-14 lg:mb-20">
     <BaseTitle as="h1" size="2xl" caps>
       <slot name="title">{{ props.title }}</slot>
     </BaseTitle>

@@ -4,8 +4,8 @@
  * passa por `/api/contato`, que é quem fala com o Apps Script da planilha
  * (o segredo fica no servidor).
  *
- * Não há autofoco: numa página inteira ele abriria o teclado no celular e
- * faria o leitor de tela pular a introdução.
+ * O nome recebe foco ao abrir a página, só em dispositivos com ponteiro
+ * preciso (ver `onMounted`): no celular o autofoco abriria o teclado.
  */
 import { contactEmail } from "~/constants/social"
 
@@ -43,6 +43,17 @@ watch(status, async (value) => {
   if (value !== "success") return
   await nextTick()
   successTitle.value?.$el.focus()
+})
+
+// Ao abrir a página o foco vai para o nome. Só com mouse/trackpad
+// (`pointer: fine`): no celular o autofoco abriria o teclado e cobriria a
+// página antes de a pessoa ler qualquer coisa. `preventScroll` evita que o
+// navegador role a página durante a transição de entrada.
+const nomeInput = ref<HTMLInputElement | null>(null)
+
+onMounted(() => {
+  if (!window.matchMedia("(pointer: fine)").matches) return
+  nomeInput.value?.focus({ preventScroll: true })
 })
 
 // Volta ao formulário vazio para uma nova mensagem
@@ -100,10 +111,13 @@ async function handleSubmit() {
 const fieldClasses =
   "w-full border-0 border-b bg-transparent px-0 py-3 text-lg text-text placeholder:text-text-muted transition-colors duration-200 focus:border-text focus:shadow-[0_1px_0_rgb(var(--text))] focus:outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0"
 
-// O campo inválido ganha a borda no accent; a cor não é o único sinal,
-// o `aria-invalid` e a mensagem abaixo do campo carregam o erro.
+// O campo inválido ganha a borda vermelha (`danger`); a cor não é o único
+// sinal, o `aria-invalid` e a mensagem abaixo do campo carregam o erro. No
+// foco a borda continua vermelha, para o erro não sumir enquanto se corrige.
 function borderClass(field: Field) {
-  return errors[field] ? "border-accent" : "border-border"
+  return errors[field]
+    ? "border-danger focus:border-danger focus:shadow-[0_1px_0_rgb(var(--danger))]"
+    : "border-border"
 }
 </script>
 
@@ -140,6 +154,7 @@ function borderClass(field: Field) {
 
       <input
         id="contato-nome"
+        ref="nomeInput"
         v-model="form.nome"
         type="text"
         name="nome"
@@ -154,7 +169,7 @@ function borderClass(field: Field) {
       <p
         v-if="errors.nome"
         id="contato-nome-erro"
-        class="mt-2 text-sm font-medium text-accent"
+        class="mt-2 text-sm font-medium text-danger"
       >
         {{ errors.nome }}
       </p>
@@ -181,7 +196,7 @@ function borderClass(field: Field) {
       <p
         v-if="errors.email"
         id="contato-email-erro"
-        class="mt-2 text-sm font-medium text-accent"
+        class="mt-2 text-sm font-medium text-danger"
       >
         {{ errors.email }}
       </p>
@@ -207,7 +222,7 @@ function borderClass(field: Field) {
       <p
         v-if="errors.assunto"
         id="contato-assunto-erro"
-        class="mt-2 text-sm font-medium text-accent"
+        class="mt-2 text-sm font-medium text-danger"
       >
         {{ errors.assunto }}
       </p>
@@ -217,7 +232,7 @@ function borderClass(field: Field) {
     <p
       v-if="status === 'error'"
       role="alert"
-      class="border-l-2 border-accent bg-surface px-4 py-3 text-sm text-text"
+      class="border-l-2 border-danger bg-surface px-4 py-3 text-sm text-text"
     >
       Não foi possível enviar a sua mensagem agora. Tente de novo em instantes ou
       me escreva direto em

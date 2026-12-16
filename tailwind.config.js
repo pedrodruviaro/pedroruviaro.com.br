@@ -21,6 +21,7 @@ module.exports = {
         accent: "rgb(var(--accent) / <alpha-value>)",
         "accent-dark": "rgb(var(--accent-dark) / <alpha-value>)",
         "accent-fg": "rgb(var(--accent-fg) / <alpha-value>)",
+        danger: "rgb(var(--danger) / <alpha-value>)",
       },
       fontFamily: {
         sans: [

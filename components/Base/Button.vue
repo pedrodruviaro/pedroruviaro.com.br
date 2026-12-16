@@ -39,6 +39,7 @@ const tag = computed(() => (props.to ? resolveComponent("NuxtLink") : "button"))
 <template>
   <Component
     :is="tag"
+    v-magnetic="!props.block && !props.disabled"
     :to="props.to"
     :external="props.to ? props.external : undefined"
     :target="props.external ? '_blank' : undefined"

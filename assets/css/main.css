@@ -33,6 +33,10 @@
     /* Texto sobre accent */
     --accent-fg: 255 255 255; /* #FFFFFF */
 
+    /* Erro: só para validação de formulário (borda, mensagem, aviso de falha).
+       ~6.7:1 sobre o branco, passa no WCAG AA como texto. */
+    --danger: 180 35 24; /* #B42318 */
+
     color-scheme: light;
   }
 
@@ -80,6 +84,41 @@
 /* remove o sublinhado dos títulos h2 com âncora dentro do prose */
 .prose h2 a {
   text-decoration: none !important;
+}
+
+/* ------------------------------------------------------------------
+   Animações de entrada (GSAP, ver utils/motionDirectives.ts).
+   O HTML do servidor sai com `data-reveal="pending"`. O conteúdo só é
+   escondido quando o JS está ativo (`html.js`, marcado no <head>) e o
+   usuário não pediu menos movimento; a diretiva então assume o estado
+   inicial e remove o atributo. Se o JS demorar ou falhar, o `failsafe`
+   mostra tudo depois de 3s: nada fica invisível para sempre.
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal="pending"],
+  html.js [data-reveal-group="pending"] > * {
+    opacity: 0;
+    animation: motion-failsafe 0.01s 3s forwards;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-clip="pending"] {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    animation: motion-failsafe-clip 0.01s 3s forwards;
+  }
+}
+
+@keyframes motion-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-failsafe-clip {
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
 }
 
 /* Transição de página (blur sutil) */

@@ -27,12 +27,18 @@ const contactLink = (title: string) => ({
 
 <template>
   <section aria-labelledby="home-servicos">
-    <BaseTitle id="home-servicos" size="xl" caps class="mb-12 lg:mb-16">
+    <BaseTitle
+      id="home-servicos"
+      v-reveal
+      size="xl"
+      caps
+      class="mb-12 lg:mb-16"
+    >
       Serviços que<br />
       eu ofereço
     </BaseTitle>
 
-    <ul class="grid gap-12 md:grid-cols-3 md:gap-4">
+    <ul v-reveal="{ group: true }" class="grid gap-12 md:grid-cols-3 md:gap-4">
       <li
         v-for="service in services"
         :key="service.title"

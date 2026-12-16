@@ -52,7 +52,8 @@ Rules that follow from this:
 - **Never hardcode a hex/rgb color or use a stock Tailwind palette color** (`text-indigo-500`, `bg-slate-900`, …). Use the semantic utilities: `bg-bg`, `bg-surface`, `text-text`, `text-text-muted`, `border-border`, `bg-accent`/`text-accent`, `text-accent-fg`.
 - **`#AEAEAE` is not a text color on white** (contraste ~2.3:1, reprova o WCAG AA). On white use `text-text-muted`; `text-border` is for the dark footer (`bg-text`), where it reads at ~8:1.
 - `--surface` and `--text-muted` are derived tones, not part of the base palette the owner gave (`#FFFFFF`, `#1C1C1C`, `#AEAEAE`, `#5F935D`). Don't add more greys.
-- The accent is the **only** color: use it sparingly (identity, links, markers, hover). No second hue, no gradients, no glow.
+- The accent is the **only** brand color: use it sparingly (identity, links, markers, hover). No second hue, no gradients, no glow.
+- The one exception is `--danger` (`#B42318`, `text-danger` / `border-danger`), a red reserved for **form validation errors** (field border, message, send-failure notice in [components/Contact/Form.vue](components/Contact/Form.vue)). Not for decoration or anything else.
 - Divisores: `border-border/40` (ou `/50` em volta de imagens). Triplets are stored **without** `rgb()` precisely so this works.
 - **Cantos secos.** `borderRadius` is overridden: `rounded-sm` (2px) for tags, `rounded` (4px) for botões e campos, `rounded-lg` (6px) is the max; `md`/`xl`/`2xl`/`3xl` collapse onto 4/6px. Images and cards are square. `rounded-full` is only for the logo and dot markers.
 - **Sombras** only on floating surfaces (none in use today besides the scale itself). Inline content is flat.
@@ -71,6 +72,20 @@ Rules that follow from this:
 ## Logo
 
 [components/Logo/Mark.vue](components/Logo/Mark.vue) (`<LogoMark />`) is the brand: an accent circle with `/>` drawn as strokes (not text, so it doesn't depend on the font). [components/Logo/Badge.vue](components/Logo/Badge.vue) (`<LogoBadge />`) is the hero seal: the same mark with a rotating ring of text (`<textPath>`, stops under `prefers-reduced-motion`). [public/favicon.svg](public/favicon.svg) is the same mark in SVG and `favicon.ico` (16/32/48) is generated from it; `public/og.png` (1200×630) is the social banner, referenced in app.vue.
+
+## Motion (GSAP)
+
+Animation is GSAP (`gsap`, with the free `ScrollTrigger` and `SplitText` plugins). Rules that keep it safe:
+
+- **Server never imports GSAP.** [utils/motion.ts](utils/motion.ts) exposes `loadMotion()` (dynamic import, one chunk, registers the plugins once) and `prefersReducedMotion()`. Anything that animates goes through them, inside `onMounted`/directive hooks.
+- **Content must exist and be readable without JS.** The SSR HTML is complete. Directives mark elements `data-reveal="pending"` / `data-reveal-group="pending"` on the server (`getSSRProps`); [main.css](assets/css/main.css) hides them **only** when `html.js` is set (inline script in app.vue's `useHead`) and `prefers-reduced-motion: no-preference`, with a 3s CSS `failsafe` animation that shows everything if the JS never takes over. The directive sets the initial inline state and removes the attribute in the same task. Every animation path must `try/catch` and release the attribute on failure.
+- **Reduced motion = no motion**: every directive/component returns early and releases the element.
+- Directives live in [utils/motionDirectives.ts](utils/motionDirectives.ts), registered by the universal [plugins/motion.ts](plugins/motion.ts) (universal on purpose: they need to exist on the server for `getSSRProps`): `v-reveal` (fade/rise on enter; `{ group: true }` animates direct children with `ScrollTrigger.batch`, so long lists animate as they scroll in; it waits for `fontsReady()` first so it starts together with the hero, and `delay` only applies to elements already on screen at mount, which is what sequences the load: on short mobile screens the first sections are visible at load and must enter after the hero title), `v-clip` (clip-path wipe open on enter, used on the home photo), `v-parallax` (image drifts inside an `overflow-hidden` parent), `v-magnetic` (buttons, pointer devices only; `BaseButton` already uses it, off for `block`). The plugin refreshes ScrollTrigger on `page:finish`.
+- O header anima na entrada com `v-reveal="{ group: true, y: -20 }"` no container (logo, navegação e hambúrguer descem em sequência); o `<header>` em si não, porque já usa `transform` para esconder ao rolar.
+- Components with their own timelines: [Home/Hero.vue](components/Home/Hero.vue) (SplitText name + badge intro) and [Home/Marquee.vue](components/Home/Marquee.vue) (infinite strip whose speed follows scroll velocity). Create tweens inside `gsap.context()` and `revert()` it in `onBeforeUnmount`.
+- Animate only `opacity` and `transform` (no layout shift), and use `clearProps` when done so Tailwind hover transforms keep working.
+- The header hides on scroll down and returns on scroll up (CSS transform, `focus-within` brings it back for keyboard users).
+- To check animations in a browser, a plain headless screenshot is misleading (virtual time stalls the GSAP ticker): drive Chrome over CDP and wait in real time.
 
 ## Content pipeline
 
@@ -120,7 +135,7 @@ O sitemap só enxerga as coleções por causa do `defineSitemapSchema({ name })`
 
 ## Layout and shared state
 
-- [components/Layout/Header.vue](components/Layout/Header.vue): sticky bar (`h-16`) with `<LogoMark />` + name on the left, links from [constants/navigation.ts](constants/navigation.ts) and the "Vamos conversar" button from `md` up; below `md` a hamburger (closes on navigation, Esc and when the viewport reaches `md`). The active link is wrapped in brackets (`[ Sobre ]`), matched by path prefix so `/insights/...` and `/portfolio/...` count. `scroll-padding-top` on `html` in main.css keeps hash targets clear of the bar; update it if the header height changes.
+- [components/Layout/Header.vue](components/Layout/Header.vue): sticky bar (`h-16`) with `<LogoMark />` + name on the left, links from [constants/navigation.ts](constants/navigation.ts) and the "Vamos conversar" button from `md` up; below `md` a hamburger (two bars that morph into an X) that opens a full-screen dark menu (`bg-text`) with large links, the CTA and email/social at the bottom; it opens with a CSS `clip-path` wipe and staggered items (`--i`), lives **outside** the `<header>` (its `transform` would trap `position: fixed`), locks page scroll while open, and closes on navigation, Esc and when the viewport reaches `md`. The active link is wrapped in brackets (`[ Sobre ]`), matched by path prefix so `/insights/...` and `/portfolio/...` count. `scroll-padding-top` on `html` in main.css keeps hash targets clear of the bar; update it if the header height changes.
 - [components/Layout/Footer.vue](components/Layout/Footer.vue) (`id="rodape"`): dark band (`bg-text`), logo, email field, social icons, a single untitled navigation column (`navLinks`), and the link to `/politica-de-privacidade`. The home's last section ([components/Home/LatestPosts.vue](components/Home/LatestPosts.vue)) uses a negative bottom margin to sit flush against it.
 - [components/Layout/SocialLinks.vue](components/Layout/SocialLinks.vue) draws the icons as inline SVG with `currentColor`, keyed by the `icon` filename in [constants/social.ts](constants/social.ts).
 - [composables/useLightbox.ts](composables/useLightbox.ts) holds the open state of the lightbox overlay, rendered once per page (`<BaseLightbox />`) and opened by calling `open()` from anywhere.
@@ -129,7 +144,7 @@ O sitemap só enxerga as coleções por causa do `defineSitemapSchema({ name })`
 
 [pages/contato.vue](pages/contato.vue) (`/contato`) is the single contact surface. The email field in the hero and in the footer ([components/Contact/EmailCta.vue](components/Contact/EmailCta.vue)) **doesn't send anything**: it navigates to `/contato?email=...`, and the service buttons on the home go to `/contato?assunto=...`. [components/Contact/Form.vue](components/Contact/Form.vue) reads both query params as initial values (capped at the field `maxlength`).
 
-- The form has three fields (`nome`, `email`, `assunto` — labelled "Mensagem") and the submit state machine as local state (`idle` / `sending` / `success` / `error`). On success it moves focus to the confirmation heading, and "Enviar outra mensagem" calls `reset()`. No autofocus on mount, on purpose.
+- The form has three fields (`nome`, `email`, `assunto` — labelled "Mensagem") and the submit state machine as local state (`idle` / `sending` / `success` / `error`). On success it moves focus to the confirmation heading, and "Enviar outra mensagem" calls `reset()`. On mount the `nome` input is focused, but only when `(pointer: fine)` matches (with `preventScroll`): on touch devices autofocus would pop the keyboard over the page.
 - Social links are data in [constants/social.ts](constants/social.ts) (`socialLinks`, `contactEmail`), typed as `SocialLink` in types.ts.
 
 Sending goes through [server/api/contato.post.ts](server/api/contato.post.ts), which validates the payload and posts to a **Google Apps Script Web App** bound to a Google Sheet (no SDK dependency, plain REST). The webhook URL and shared secret live in `runtimeConfig.sheets` in nuxt.config, so they stay server-side; see [.env.example](.env.example) for the `NUXT_SHEETS_*` variables. The secret is required in the payload because the Web App itself is public once deployed.

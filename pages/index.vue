@@ -15,6 +15,11 @@ useSeoMeta({
     <BaseContainer>
       <HomeHero />
       <HomeAbout class="mt-24 lg:mt-40" />
+    </BaseContainer>
+
+    <HomeMarquee class="mt-16 lg:mt-24" />
+
+    <BaseContainer>
       <HomeFeaturedProjects class="mt-24 lg:mt-40" />
       <HomeServices class="mt-24 lg:mt-40" />
     </BaseContainer>

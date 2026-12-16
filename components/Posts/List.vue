@@ -2,7 +2,7 @@
 
 <template>
   <!-- Índice em linhas, separadas por filetes, como uma tabela -->
-  <ul class="border-t border-border/40">
+  <ul v-reveal="{ group: true, y: 20, stagger: 0.06 }" class="border-t border-border/40">
     <slot />
   </ul>
 </template>

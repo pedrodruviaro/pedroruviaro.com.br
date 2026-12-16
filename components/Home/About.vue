@@ -3,7 +3,9 @@
     aria-labelledby="home-sobre"
     class="grid gap-10 md:grid-cols-[1fr_18rem] md:items-start md:gap-16 lg:grid-cols-[1fr_22rem]"
   >
-    <div>
+    <!-- delay: em telas baixas esta seção já está visível ao carregar, e deve
+         entrar só depois do título do hero -->
+    <div v-reveal="{ group: true, delay: 1 }">
       <BaseTitle id="home-sobre" size="xl" caps>Sobre mim</BaseTitle>
 
       <p
@@ -27,14 +29,22 @@
       </div>
     </div>
 
-    <img
-      src="/images/pedro-ruviaro.webp"
-      alt="Retrato de Pedro Ruviaro sorrindo, de camiseta verde, sentado em um café"
-      width="607"
-      height="607"
-      loading="lazy"
-      decoding="async"
-      class="aspect-[4/5] w-full max-w-xs bg-surface object-cover md:max-w-none"
-    />
+    <!-- A foto é "revelada" por um clip-path ao entrar na tela e desliza
+         devagar dentro do quadro conforme a página rola -->
+    <div
+      v-clip
+      class="aspect-[4/5] w-full max-w-xs overflow-hidden rounded bg-surface md:max-w-none"
+    >
+      <img
+        v-parallax
+        src="/images/pedro-ruviaro.webp"
+        alt="Retrato de Pedro Ruviaro sorrindo, de camiseta verde, sentado em um café"
+        width="607"
+        height="607"
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover"
+      />
+    </div>
   </section>
 </template>
