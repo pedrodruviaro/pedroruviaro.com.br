@@ -1,7 +1,10 @@
 ---
 title: "Site Migrate"
 category: "Site institucional"
-order: 2
+group: "sites"
+origin: "migrate"
+order: 6
+summary: "Site institucional da Migrate, com blog e hub de conteúdos."
 featured: true
 liveUrl: "https://migrate.info"
 cover:
@@ -23,4 +26,15 @@ images:
     caption: "Hub de conteúdos"
 ---
 
-Texto em breve.
+<!-- Texto provisório, escrito a partir dos prints: revisar e completar (papel, stack, resultados). -->
+
+## O que é
+
+O site institucional da Migrate, empresa de emissão e gestão de documentos fiscais eletrônicos. Apresenta a plataforma e sustenta a aquisição de clientes com conteúdo.
+
+## O que tem
+
+- **Página inicial** com o banner de emissão e gestão de documentos fiscais.
+- **Blog** com leitura em destaque, filtros por categoria e publicações recentes.
+- **Artigo** com resumo executivo, índice lateral, narração em áudio e resumo por IA.
+- **Hub de conteúdos** com filtros por tipo de material e cards de vídeo, PDF e página online.

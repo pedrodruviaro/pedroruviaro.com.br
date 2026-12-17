@@ -3,7 +3,8 @@ const props = withDefaults(
   defineProps<{
     path: string
     title: string
-    category: string
+    /** Texto secundário à direita do título (categoria ou origem) */
+    meta: string
     cover: { src: string; alt: string }
     /** Título do card como h2 (listagem) ou h3 (dentro de uma seção) */
     headingAs?: "h2" | "h3"
@@ -33,7 +34,7 @@ const props = withDefaults(
         {{ props.title }}
       </Component>
 
-      <p class="shrink-0 text-sm text-text-muted">{{ props.category }}</p>
+      <p class="shrink-0 text-sm text-text-muted">{{ props.meta }}</p>
     </div>
   </NuxtLink>
 </template>

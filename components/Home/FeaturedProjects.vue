@@ -30,7 +30,7 @@ const { data: projects } = await useAsyncData("featured-projects", () =>
         <PortfolioCard
           :path="project.path"
           :title="project.title"
-          :category="project.category"
+          :meta="project.category"
           :cover="project.cover"
         />
       </li>

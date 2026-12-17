@@ -81,8 +81,11 @@
   background-color: rgb(var(--surface)) !important;
 }
 
-/* remove o sublinhado dos títulos h2 com âncora dentro do prose */
-.prose h2 a {
+/* o Content envolve cada título do prose em um <a> de âncora: ele herda a
+   cor e o peso do título (preto) em vez da cor de link (accent) e não sublinha */
+.prose :is(h1, h2, h3, h4, h5, h6) a {
+  color: inherit;
+  font-weight: inherit;
   text-decoration: none !important;
 }
 

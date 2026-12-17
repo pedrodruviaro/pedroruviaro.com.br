@@ -1,7 +1,10 @@
 ---
 title: "Landing Pages"
 category: "Landing pages"
-order: 4
+group: "sites"
+origin: "bowe"
+order: 8
+summary: "Landing pages de campanha para Adobe, Seidor, Lenovo e outros clientes."
 featured: true
 cover:
   src: "/images/portfolio/landing-pages/adobe-document-cloud-v1-card.webp"
@@ -40,4 +43,17 @@ images:
     caption: "Studio Célula"
 ---
 
-Texto em breve.
+<!-- Texto provisório, escrito a partir dos prints: revisar e completar (papel, stack, resultados). -->
+
+## O que é
+
+Uma seleção de landing pages de campanha, cada uma com um objetivo claro: levar o visitante ao formulário. Os prints mostram a página inteira; o clique abre a versão completa.
+
+## Páginas
+
+- **Adobe Document Cloud**, em duas versões, com formulário no topo e blocos sobre o Acrobat Sign.
+- **Adobe Acrobat Pro DC**, em parceria com a PARS, com formulário e comparativo entre Acrobat Pro e Reader.
+- **Bowe RevOps**, com formulário de contato e diagrama de Revenue Operations.
+- **Seidor e SAP Business One**, para captar consultoria gratuita.
+- **Lenovo ISG**, sobre infraestrutura Lenovo TruScale, em espanhol.
+- **Studio Célula**, de marketing para profissionais da saúde.

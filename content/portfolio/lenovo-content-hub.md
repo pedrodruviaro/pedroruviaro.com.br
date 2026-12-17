@@ -1,7 +1,10 @@
 ---
 title: "Lenovo Content Hub"
 category: "Portal de conteúdo"
-order: 6
+group: "sites"
+origin: "bowe"
+order: 9
+summary: "Portal de conteúdos da Lenovo, com e-books, infográficos e outros materiais por solução."
 liveUrl: "https://www.lenovocontenthub.com/br/"
 cover:
   src: "/images/portfolio/lenovo-content-hub/01-home.webp"
@@ -28,4 +31,16 @@ images:
     caption: "Listagem paginada"
 ---
 
-Texto em breve.
+<!-- Texto provisório, escrito a partir dos prints: revisar e completar (papel, stack, resultados). -->
+
+## O que é
+
+Portal que reúne os materiais de conteúdo da Lenovo (e-books, infográficos e páginas temáticas) num só lugar, organizados por categoria e por solução.
+
+## O que tem
+
+- **Página inicial** com carrossel de destaques e formulário de newsletter.
+- **Listagem de conteúdos** filtrável por categoria, como e-book, e paginada.
+- **Página de material**, com chamada para acessar o conteúdo e a ficha com solução, ponto de vista, tipo de material e aliança.
+- **Infográficos**, como o da Lenovo 360 e do DWS na Copa do Mundo da FIFA.
+- **Contato** com formulário de qualificação.

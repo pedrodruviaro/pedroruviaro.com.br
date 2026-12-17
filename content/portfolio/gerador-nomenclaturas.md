@@ -1,7 +1,10 @@
 ---
 title: "Gerador de Nomenclaturas"
 category: "Ferramenta interna"
-order: 5
+group: "sistemas"
+origin: "bowe"
+order: 4
+summary: "Ferramenta interna que gera nomenclaturas de campanha e UTMs padronizadas para mídia paga."
 cover:
   src: "/images/portfolio/gerador-nomenclaturas/01-formulario.webp"
   alt: "Formulário do gerador com os campos de cliente, funil, produto, tipo e URL final"
@@ -18,4 +21,14 @@ images:
     caption: "Histórico de UTMs"
 ---
 
-Texto em breve.
+<!-- Texto provisório, escrito a partir dos prints: revisar e completar (papel, stack, resultados). -->
+
+## O que é
+
+Ferramenta interna para padronizar os nomes de campanhas, grupos de anúncio e anúncios de mídia paga e montar a URL com UTMs. A ideia é que o time inteiro siga a mesma regra de nomes.
+
+## Como funciona
+
+- Um formulário por plataforma pede cliente, funil, produto, tipo de campanha e URL final.
+- A ferramenta devolve cada campo pronto para colar na plataforma: nome da campanha e `UTM_CAMPAIGN`, grupo de anúncio, anúncio, `UTM_CONTENT`, `UTM_SOURCE`, `UTM_MEDIUM`, `UTM_TERM` e a URL parametrizada, cada um com botão de copiar.
+- O **histórico** guarda as UTMs geradas, em tabela ordenável por funil, produto e tipo.

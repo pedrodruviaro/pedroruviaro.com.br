@@ -58,6 +58,9 @@ module.exports = {
               fontWeight: "500",
               letterSpacing: "-0.02em",
             },
+            // O plugin envolve o código inline em crases; o design não usa.
+            "code::before": { content: '""' },
+            "code::after": { content: '""' },
             blockquote: {
               fontStyle: "normal",
               fontWeight: "400",

@@ -38,7 +38,14 @@ export default defineContentConfig({
       source: "portfolio/**/*.md",
       schema: z.object({
         title: z.string(),
+        /** Tipo do projeto em texto livre ("Sistema web", "Site institucional") */
         category: z.string(),
+        /** Bloco da página /portfolio em que o projeto aparece */
+        group: z.enum(["sistemas", "sites", "ferramentas"]),
+        /** Contexto em que foi feito; vira o rótulo do card */
+        origin: z.enum(["migrate", "bowe", "freelance", "pessoal"]),
+        /** Uma frase: abre a página do projeto e serve de meta description */
+        summary: z.string().optional(),
         /** Ordem nas listagens (crescente) */
         order: z.number(),
         /** Aparece nos destaques da home e no footer (os 4 primeiros) */
