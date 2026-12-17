@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { portfolioOrigins } from "~/constants/portfolio"
+
 const route = useRoute()
 
 const { data: project } = await useAsyncData(`project-${route.path}`, () =>
@@ -15,7 +17,8 @@ useSeoMeta({
       : "Projeto não encontrado",
   description: () =>
     project.value
-      ? `${project.value.title}: ${project.value.category.toLowerCase()} desenvolvido por Pedro Ruviaro.`
+      ? (project.value.summary ??
+        `${project.value.title}: ${project.value.category.toLowerCase()} desenvolvido por Pedro Ruviaro.`)
       : undefined,
   ogTitle: () => project.value?.title,
   ogImage: () => project.value?.cover.src,
@@ -37,11 +40,24 @@ useSeoMeta({
         Todos os projetos
       </NuxtLink>
 
-      <BasePageHeader :title="project.title" />
+      <BasePageHeader :title="project.title">
+        <p v-if="project.summary">{{ project.summary }}</p>
+      </BasePageHeader>
 
       <div class="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <!-- Ficha do projeto -->
         <aside class="space-y-8">
+          <dl class="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-1">
+            <div>
+              <dt class="microcopy mb-1 text-text-muted">Tipo</dt>
+              <dd>{{ project.category }}</dd>
+            </div>
+            <div>
+              <dt class="microcopy mb-1 text-text-muted">Contexto</dt>
+              <dd>{{ portfolioOrigins[project.origin] }}</dd>
+            </div>
+          </dl>
+
           <div v-if="project.stack.length">
             <p class="microcopy mb-3 text-text-muted">Stack</p>
             <ul class="flex flex-wrap gap-1.5">

@@ -1,7 +1,10 @@
 ---
 title: "Catálogo Comercial Lenovo"
 category: "Catálogo de produtos"
-order: 3
+group: "sites"
+origin: "bowe"
+order: 7
+summary: "Catálogo comercial de produtos Lenovo, com busca, páginas de produto e download de datasheet."
 featured: true
 liveUrl: "https://catalogolenovo.com.br"
 cover:
@@ -32,4 +35,17 @@ images:
     caption: "Serviços"
 ---
 
-Texto em breve.
+<!-- Texto provisório, escrito a partir dos prints: revisar e completar (papel, stack, resultados). -->
+
+## O que é
+
+Catálogo online dos produtos Lenovo. O visitante navega por categoria, compara modelos de cada linha e baixa o datasheet do produto que interessa.
+
+## O que tem
+
+- **Página inicial** com cards por categoria de produto.
+- **Categorias e linhas**, como notebooks, com ThinkPad, ThinkBook e Lenovo, e listagem dos modelos de cada linha.
+- **Página de produto** com galeria de imagens e botão para baixar o datasheet.
+- **Busca** com resultados agrupados por categoria.
+- **Serviços**, como o Lenovo TruScale, e página institucional.
+- Botão flutuante de WhatsApp e telefone de contato sempre à mão.
