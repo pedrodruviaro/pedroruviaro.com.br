@@ -3,7 +3,7 @@ title: "Calcula Imóvel"
 category: "Ferramenta gratuita"
 group: "ferramentas"
 origin: "pessoal"
-order: 11
+order: 12
 featured: false
 summary: "Simulador gratuito de financiamento imobiliário e Minha Casa, Minha Vida 2026 (SAC x Price, faixa, 30% da renda, ITBI), com blog de 50 artigos para tráfego orgânico."
 liveUrl: "https://calculaimovel.pedroruviaro.com.br"
