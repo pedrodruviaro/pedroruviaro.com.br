@@ -1,9 +1,7 @@
 <script setup lang="ts">
 /**
- * Seção da página /sobre: título na coluna estreita da esquerda e o conteúdo
- * na coluna larga. A partir de `md` o título fica fixo (sticky) enquanto o
- * conteúdo da seção rola. Sem `label`, não há coluna de título e o conteúdo
- * ocupa a largura toda.
+ * Seção da página /sobre: título (opcional) acima do conteúdo, empilhados,
+ * dentro da coluna da direita.
  */
 const props = defineProps<{
   label?: string
@@ -11,17 +9,8 @@ const props = defineProps<{
 </script>
 
 <template>
-  <section
-    class="grid gap-6 border-t border-border/40 py-14 md:items-start md:gap-16 lg:py-20"
-    :class="{ 'md:grid-cols-[1fr_2fr]': props.label }"
-  >
-    <BaseTitle
-      v-if="props.label"
-      as="h2"
-      size="md"
-      caps
-      class="md:sticky md:top-28"
-    >
+  <section class="border-t border-border/40 py-10 first:border-t-0 first:pt-0">
+    <BaseTitle v-if="props.label" as="h2" size="md" caps class="mb-6">
       {{ props.label }}
     </BaseTitle>
 
