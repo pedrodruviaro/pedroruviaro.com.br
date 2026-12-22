@@ -11,7 +11,7 @@
      ---------------------------------------------------------------- */
   :root {
     /* Fundo global: branco chapado */
-    --bg: 255 255 255; /* #FFFFFF */
+    --bg: 248 248 248; /* #F8F8F8 */
     /* Cinza claro derivado: faixas de seção, placeholders de imagem e o
        botão secundário. Não está na paleta base, é o degrau entre o branco
        e o cinza #AEAEAE. */
