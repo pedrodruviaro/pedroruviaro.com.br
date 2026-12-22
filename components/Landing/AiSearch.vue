@@ -34,11 +34,11 @@ const snippets = [
   <section class="flex min-h-[100svh] items-center bg-text py-24 text-bg lg:py-32">
     <BaseContainer size="lg" class="grid gap-14 lg:grid-cols-12 lg:gap-10">
       <div class="lg:col-span-5">
-        <LandingHeading
-          class="lp-display text-balance text-4xl font-medium leading-[1] tracking-[-0.035em] text-bg md:text-6xl"
+        <h2
+          class="text-balance text-4xl font-medium leading-[1] tracking-[-0.035em] text-bg md:text-6xl"
         >
           Agora também perguntam para a IA.
-        </LandingHeading>
+        </h2>
         <p class="mt-8 max-w-md text-lg text-border">
           ChatGPT, Gemini e Perplexity já fazem parte da pesquisa de muita
           gente. Para ser considerado nessas respostas, seu site precisa ser

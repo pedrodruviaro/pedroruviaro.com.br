@@ -17,8 +17,7 @@ const ogImage = "https://pedroruviaro.com.br/og-consultoria-seo.png"
 const ogImageAlt =
   "Consultoria SEO para Google e IAs, com Pedro Ruviaro: um campo de busca com a frase Seu cliente está pesquisando"
 
-// JSON-LD só com o que está na página (sem avaliações nem preços). O mesmo
-// objeto aparece no modo robô (LandingSchema).
+// JSON-LD só com o que está na página (sem avaliações nem preços).
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -90,9 +89,6 @@ onMounted(() => {
     <LandingServices />
     <LandingAiSearch />
     <LandingProcess />
-    <LandingAbout />
-    <LandingAgencies />
     <LandingFinal />
-    <LandingSchema :data="schema" />
   </div>
 </template>

@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { vInview } from "~/utils/inview"
 
-// Problemas: a frase "antes" é riscada em verde, como uma correção à caneta,
-// e a frase "depois" aparece no lugar. As duas estão sempre no HTML; sem JS
-// ou com menos movimento, o par já aparece corrigido.
+// Problemas: o título atravessa a largura toda, vazado (só o contorno), e se
+// preenche da esquerda para a direita ao entrar na tela. Nos pares, a frase
+// "antes" é riscada em verde, como uma correção à caneta, e a frase "depois"
+// aparece no lugar. Tudo está sempre no HTML; sem JS ou com menos movimento,
+// o título já vem preenchido e os pares já vêm corrigidos.
 const pairs = [
   {
     before: "Demoro para abrir.",
@@ -25,36 +27,34 @@ const pairs = [
 </script>
 
 <template>
-  <section class="pb-24 lg:pb-40">
-    <!-- Abertura quase vazia: só a frase, enorme -->
-    <BaseContainer size="lg" class="flex min-h-[70svh] items-center py-16 lg:min-h-[85svh]">
-      <LandingHeading
-        class="lp-display max-w-[14ch] text-balance text-[2.75rem] font-medium leading-[0.95] tracking-[-0.045em] text-text sm:text-7xl lg:text-[7.5rem]"
-      >
-        Talvez seu site esteja dizendo isto ao Google:
-      </LandingHeading>
-    </BaseContainer>
-
+  <section class="py-24 lg:py-32">
     <BaseContainer size="lg">
-      <ol class="space-y-16 md:space-y-24">
+      <div v-inview="0.5" class="lp-title-wrap">
+        <h2
+          class="lp-hollow text-[2.4rem] font-medium leading-[0.95] tracking-[-0.045em] text-text sm:text-6xl lg:text-[5.25rem] xl:text-[6rem]"
+        >
+          Talvez seu site esteja dizendo isto ao Google:
+        </h2>
+      </div>
+
+      <ol class="mt-16 space-y-12 md:mt-20 md:space-y-14">
         <li
           v-for="(pair, index) in pairs"
           :key="pair.before"
           v-inview="0.6"
-          class="lp-pair grid gap-4 md:gap-6 lg:grid-cols-12 lg:gap-10"
+          class="lp-pair grid gap-3 md:gap-4 lg:grid-cols-12 lg:gap-10"
         >
           <p
-            class="lp-before lp-display text-balance text-3xl font-medium leading-[1.05] tracking-[-0.03em] md:text-5xl lg:col-span-7 lg:text-6xl"
+            class="lp-before text-balance text-2xl font-medium leading-[1.1] tracking-[-0.03em] md:text-4xl lg:col-span-7 lg:text-[2.75rem]"
             :class="index % 2 ? 'lg:col-start-6' : ''"
           >
             <s class="lp-strike no-underline">“{{ pair.before }}”</s>
           </p>
           <p
-            class="lp-after flex gap-3 text-xl leading-snug text-text md:text-2xl lg:col-span-5 lg:pt-3"
+            class="lp-after flex gap-3 text-lg leading-snug text-text md:text-xl lg:col-span-5 lg:pt-2"
             :class="index % 2 ? 'lg:col-start-1 lg:row-start-1' : 'lg:col-start-8'"
           >
             <svg
-              data-decor
               aria-hidden="true"
               viewBox="0 0 24 24"
               class="mt-[0.2em] size-[1em] shrink-0 text-accent"
@@ -75,6 +75,30 @@ const pairs = [
 </template>
 
 <style scoped>
+/* Título vazado: contorno na tinta, preenchimento por um fundo recortado no
+   texto que cresce da esquerda para a direita. O estado final (sem JS, com
+   menos movimento ou depois da animação) é o texto cheio. */
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .lp-hollow {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(var(--text));
+    background-image: linear-gradient(rgb(var(--text)), rgb(var(--text)));
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lp-hollow {
+      transition: background-size 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s;
+    }
+    .lp-title-wrap[data-inview="out"] .lp-hollow {
+      background-size: 0% 100%;
+    }
+  }
+}
+
 /* Risco de caneta: um traço no accent que cresce da esquerda para a direita
    e, em frases de várias linhas, corre linha a linha (box-decoration slice) */
 .lp-strike {

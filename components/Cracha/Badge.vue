@@ -2,7 +2,7 @@
 import { prefersReducedMotion } from "~/utils/motion"
 
 /**
- * Crachá pendurado em um cordão (usado em /sobre e em /consultoria-seo).
+ * Crachá pendurado em um cordão (usado em /sobre).
  *
  * Foto e textos saem completos do servidor, já na posição de repouso: o
  * movimento é só `transform`, então o bloco não muda de tamanho e não há
@@ -38,14 +38,6 @@ const props = withDefaults(
     nameTag: "p",
   },
 )
-
-const photoAttrs = computed(() => ({
-  src: props.photo,
-  alt: props.alt,
-  width: props.photoWidth,
-  height: props.photoHeight,
-  class: "aspect-[5/4] w-full object-cover object-[50%_25%]",
-}))
 
 const root = ref<HTMLElement | null>(null)
 const pivot = ref<HTMLElement | null>(null)
@@ -327,10 +319,15 @@ function startPhysics(
 
         <div class="p-4 pb-5">
           <div class="overflow-hidden rounded border border-border/50 bg-surface">
-            <!-- Slot para quem precisa trocar o <img> (ex.: modo robô da landing) -->
-            <slot name="photo" :attrs="photoAttrs">
-              <img v-bind="photoAttrs" decoding="async" draggable="false" />
-            </slot>
+            <img
+              :src="props.photo"
+              :alt="props.alt"
+              :width="props.photoWidth"
+              :height="props.photoHeight"
+              decoding="async"
+              draggable="false"
+              class="aspect-[5/4] w-full object-cover object-[50%_25%]"
+            />
           </div>
 
           <Component

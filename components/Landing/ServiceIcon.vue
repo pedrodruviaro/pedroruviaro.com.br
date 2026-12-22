@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// Ícone de cada serviço (LandingServices). Parado no estado fechado; quando o
-// item abre (`.lp-svc.is-open`), faz uma pequena animação própria, só com
+// Ícone de cada serviço (LandingServices). Parado, já na pose final; no
+// hover do card (`.lp-card:hover`) toca uma pequena animação própria, só com
 // transform/opacity e o traço do SVG. Decorativo.
 defineProps<{
   name: "tecnico" | "conteudo" | "performance" | "ia" | "conversao"
@@ -58,7 +58,7 @@ defineProps<{
 </template>
 
 <style>
-/* Sem scoped: as regras dependem do estado do item pai (.lp-svc.is-open) */
+/* Sem scoped: as regras dependem do hover do card pai (.lp-card) */
 .lp-icon {
   color: rgb(var(--text-muted));
   transition: color 0.3s ease;
@@ -67,71 +67,111 @@ defineProps<{
   transform-box: fill-box;
   transform-origin: center;
 }
-.lp-svc.is-open .lp-icon {
+.lp-card:hover .lp-icon {
   color: rgb(var(--accent));
 }
 
+/* Poses de repouso */
+.lp-line {
+  transform-origin: left center;
+}
+.lp-needle {
+  transform-origin: center bottom;
+  transform: rotate(40deg);
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .lp-icon * {
-    transition:
-      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-      stroke-dashoffset 0.8s cubic-bezier(0.65, 0, 0.35, 1),
-      opacity 0.4s ease;
+  /* SEO técnico: as ligações se redesenham e os nós pulsam */
+  .lp-card:hover .lp-draw {
+    stroke-dasharray: 1;
+    animation: lp-icon-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+  .lp-card:hover .lp-node {
+    animation: lp-icon-pulse 0.6s ease both;
+  }
+  .lp-card:hover .lp-node:nth-of-type(2) {
+    animation-delay: 0.15s;
+  }
+  .lp-card:hover .lp-node:nth-of-type(3) {
+    animation-delay: 0.3s;
   }
 
-  /* SEO técnico */
-  .lp-draw {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
+  /* Conteúdo: as linhas se escrevem */
+  .lp-card:hover .lp-line {
+    animation: lp-icon-write 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  .lp-svc:not(.is-open) .lp-draw {
+  .lp-card:hover .lp-line:nth-of-type(2) {
+    animation-delay: 0.12s;
+  }
+  .lp-card:hover .lp-line:nth-of-type(3) {
+    animation-delay: 0.24s;
+  }
+
+  /* Performance: o ponteiro varre o mostrador */
+  .lp-card:hover .lp-needle {
+    animation: lp-icon-needle 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* IAs: o brilho gira */
+  .lp-card:hover .lp-spark {
+    animation: lp-icon-spin 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .lp-card:hover .lp-spark-small {
+    animation: lp-icon-pulse 0.6s ease 0.25s both;
+  }
+
+  /* Páginas que convertem: o cursor chega e clica */
+  .lp-card:hover .lp-cursor {
+    animation: lp-icon-cursor 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .lp-card:hover .lp-target {
+    animation: lp-icon-press 0.3s ease 0.6s both;
+  }
+}
+
+@keyframes lp-icon-draw {
+  from {
     stroke-dashoffset: 1;
   }
-  .lp-svc:not(.is-open) .lp-node {
-    transform: scale(0.6);
+  to {
+    stroke-dashoffset: 0;
   }
-
-  /* Conteúdo */
-  .lp-line {
-    transform-origin: left center;
+}
+@keyframes lp-icon-pulse {
+  50% {
+    transform: scale(1.3);
   }
-  .lp-line:nth-of-type(2) {
-    transition-delay: 0.1s;
+}
+@keyframes lp-icon-write {
+  from {
+    transform: scaleX(0.2);
   }
-  .lp-line:nth-of-type(3) {
-    transition-delay: 0.2s;
-  }
-  .lp-svc:not(.is-open) .lp-line {
-    transform: scaleX(0.25);
-  }
-
-  /* Performance */
-  .lp-needle {
-    transform-origin: center bottom;
-    transform: rotate(60deg);
-  }
-  .lp-svc:not(.is-open) .lp-needle {
+}
+@keyframes lp-icon-needle {
+  from {
     transform: rotate(-60deg);
   }
-
-  /* IAs */
-  .lp-svc.is-open .lp-spark {
-    transform: rotate(90deg) scale(1.08);
+  70% {
+    transform: rotate(55deg);
   }
-  .lp-svc:not(.is-open) .lp-spark-small {
+  to {
+    transform: rotate(40deg);
+  }
+}
+@keyframes lp-icon-spin {
+  to {
+    transform: rotate(180deg);
+  }
+}
+@keyframes lp-icon-cursor {
+  from {
+    transform: translate(6px, 10px);
     opacity: 0;
-    transform: scale(0.3);
   }
-
-  /* Páginas que convertem */
-  .lp-svc:not(.is-open) .lp-cursor {
-    transform: translate(4px, 8px);
-  }
-  .lp-target {
-    transition-delay: 0.35s;
-  }
-  .lp-svc.is-open .lp-target {
-    transform: scale(0.94);
+}
+@keyframes lp-icon-press {
+  50% {
+    transform: scale(0.92);
   }
 }
 </style>

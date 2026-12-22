@@ -6,13 +6,19 @@ import { prefersReducedMotion } from "~/utils/motion"
  * `data-inview="out"` e troca para `"in"` quando ele entra na tela (uma vez).
  * O CSS de cada seção define os dois estados.
  *
+ * O valor é o threshold (padrão 0.25) ou `{ threshold, rootMargin }`: em
+ * seções que podem ser mais altas que a tela, use um rootMargin (um threshold
+ * alto nunca seria atingido).
+ *
  * O HTML do servidor sai sem o atributo, que é o estado final: sem JS, com
  * menos movimento ou em qualquer falha, o conteúdo aparece completo. O que já
  * está na tela ao montar também fica no estado final, sem piscar.
  */
 const observers = new WeakMap<HTMLElement, IntersectionObserver>()
 
-export const vInview: Directive<HTMLElement, number | undefined> = {
+type InviewOptions = number | { threshold?: number; rootMargin?: string }
+
+export const vInview: Directive<HTMLElement, InviewOptions | undefined> = {
   mounted(el, binding) {
     if (prefersReducedMotion() || !("IntersectionObserver" in window)) return
 
@@ -32,8 +38,9 @@ export const vInview: Directive<HTMLElement, number | undefined> = {
         el.dataset.inview = "in"
         observer.disconnect()
       },
-      // Por padrão dispara com o elemento 25% dentro da tela
-      { threshold: binding.value ?? 0.25 },
+      typeof binding.value === "object"
+        ? { threshold: 0, ...binding.value }
+        : { threshold: binding.value ?? 0.25 },
     )
     observer.observe(el)
     observers.set(el, observer)

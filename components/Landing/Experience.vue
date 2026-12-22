@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { vInview } from "~/utils/inview"
 
-// Experiência: nomes em tipografia gigante, um por linha. No desktop (mouse)
-// a imagem do projeto aparece ao passar o mouse ou focar a linha; no celular
-// cada imagem fica abaixo do nome e abre conforme a rolagem. As imagens são
-// as mesmas do portfólio (com os mesmos alt).
+// Experiência: texto à esquerda, com as empresas citadas em texto, e as
+// imagens dos projetos à direita, empilhadas como cards. No desktop, passar
+// o mouse no monte abre o leque; o card (ou o nome na lista) sob o mouse vem
+// para a frente. No toque, cada toque traz o próximo card. No celular o leque
+// abre quando o monte entra na tela. As imagens e os alt são os do portfólio.
 interface Company {
   name: string
+  /** Nome curto no card, quando a linha cita mais de uma empresa */
+  label?: string
   detail: string
   image?: { src: string; alt: string; width: number; height: number }
 }
@@ -43,8 +46,10 @@ const companies: Company[] = [
     },
   },
   {
-    name: "Adobe",
-    detail: "Landing pages do Document Cloud, em projetos pela Bowe",
+    // Adobe e Semantix dividem a linha: os dois foram landing pages
+    name: "Adobe e Semantix",
+    label: "Adobe",
+    detail: "Landing pages, em projetos pela Bowe",
     image: {
       src: "/images/portfolio/landing-pages/adobe-document-cloud-v1-card.webp",
       alt: "Landing page do Adobe Document Cloud, com formulário no topo e blocos sobre o Acrobat Sign",
@@ -52,113 +57,160 @@ const companies: Company[] = [
       height: 900,
     },
   },
-  { name: "Semantix", detail: "Projeto pela Bowe" },
 ]
+
+const cards = companies.filter((company) => company.image)
+
+// Posição de cada card no monte (repouso) e no leque aberto (hover)
+const positions = [
+  { x: "0%", y: "16%", r: "-3deg", sx: "-6%", sy: "30%", sr: "-7deg" },
+  { x: "5%", y: "5%", r: "2deg", sx: "12%", sy: "9%", sr: "4deg" },
+  { x: "-4%", y: "-6%", r: "-5deg", sx: "-12%", sy: "-10%", sr: "-9deg" },
+  { x: "7%", y: "-16%", r: "4deg", sx: "15%", sy: "-28%", sr: "8deg" },
+]
+
+const cardStyle = (index: number) => {
+  const p = positions[index] ?? positions[0]!
+  return {
+    "--x": p.x,
+    "--y": p.y,
+    "--r": p.r,
+    "--sx": p.sx,
+    "--sy": p.sy,
+    "--sr": p.sr,
+    "--i": index,
+    zIndex: cards.length - index,
+  }
+}
+
+// Card em destaque: o do mouse (card ou nome na lista) ou o do último toque
+const active = ref<number | null>(null)
+const cardIndex = (name: string) => cards.findIndex((card) => card.name === name)
+
+const onHover = (name: string, event: PointerEvent) => {
+  if (event.pointerType === "mouse") active.value = cardIndex(name)
+}
+const onLeave = (event: PointerEvent) => {
+  if (event.pointerType === "mouse") active.value = null
+}
+const onTap = (event: PointerEvent) => {
+  if (event.pointerType === "mouse") return
+  active.value = ((active.value ?? -1) + 1) % cards.length
+}
 </script>
 
 <template>
   <section class="py-24 lg:py-40">
-    <BaseContainer size="lg">
-      <div class="grid gap-8 lg:grid-cols-12 lg:gap-10">
-        <LandingHeading
-          class="lp-display text-balance text-4xl font-medium leading-[1] tracking-[-0.035em] text-text md:text-6xl lg:col-span-7"
+    <BaseContainer size="lg" class="grid items-center gap-16 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-5">
+        <h2
+          class="text-balance text-4xl font-medium leading-[1] tracking-[-0.035em] text-text md:text-6xl"
         >
           Aprendi SEO dentro de agência, com projeto real e prazo apertado.
-        </LandingHeading>
-        <p class="max-w-xl text-lg text-text-muted lg:col-span-4 lg:col-start-9 lg:self-end">
+        </h2>
+        <p class="mt-8 max-w-xl text-lg text-text-muted">
           Foram quase três anos na Bowe, criando sites, landing pages e
           otimizações de SEO. Hoje trabalho na Migrate, lado a lado com o time
           de marketing.
         </p>
-      </div>
 
-      <ul class="mt-16 border-b border-border/40 lg:mt-24">
-        <li
-          v-for="company in companies"
-          :key="company.name"
-          :tabindex="company.image ? 0 : undefined"
-          class="lp-exp relative border-t border-border/40 py-5 md:py-6"
-        >
-          <div class="flex flex-col gap-2 lg:flex-row lg:items-baseline lg:justify-between lg:gap-10">
+        <ul class="mt-10 border-t border-border/40" @pointerleave="onLeave">
+          <li
+            v-for="company in companies"
+            :key="company.name"
+            class="flex flex-col gap-0.5 border-b border-border/40 py-3.5 sm:flex-row sm:items-baseline sm:gap-4"
+            @pointerenter="company.image && onHover(company.name, $event)"
+          >
             <span
-              class="lp-exp-name lp-display block text-[3.25rem] font-medium leading-[0.95] tracking-[-0.05em] text-text sm:text-7xl lg:text-[8.5rem]"
+              class="flex shrink-0 items-center gap-2 font-medium text-text sm:w-40"
             >
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full transition-colors duration-300"
+                :class="
+                  active !== null && cards[active]?.name === company.name
+                    ? 'bg-accent'
+                    : 'bg-border'
+                "
+              />
               {{ company.name }}
             </span>
-            <span class="text-text-muted lg:max-w-xs lg:text-right">
-              {{ company.detail }}
-            </span>
-          </div>
+            <span class="pl-3.5 text-text-muted sm:pl-0">{{ company.detail }}</span>
+          </li>
+        </ul>
+      </div>
 
-          <!-- A moldura é observada; o quadro dentro dela é que recorta (um
-               elemento recortado por clip-path não dispara o observer) -->
-          <div v-if="company.image" v-inview="0.2" class="lp-exp-media mt-5">
-            <div class="lp-exp-frame aspect-[16/10] overflow-hidden border border-border/50 bg-surface">
-              <LandingImg
-                v-bind="company.image"
+      <div class="lg:col-span-6 lg:col-start-7">
+        <div
+          v-inview="0.4"
+          class="lp-deck relative mx-auto aspect-[5/4] w-full max-w-xl"
+          :class="{ 'has-active': active !== null }"
+          @pointerleave="onLeave"
+          @pointerup="onTap"
+        >
+          <figure
+            v-for="(card, index) in cards"
+            :key="card.name"
+            class="lp-deck-card absolute left-[9%] top-[20%] w-[82%] overflow-hidden border border-border/50 bg-bg shadow-md"
+            :class="{ 'is-active': active === index }"
+            :style="cardStyle(index)"
+            @pointerenter="onHover(card.name, $event)"
+          >
+            <div class="aspect-[16/10] overflow-hidden bg-surface">
+              <img
+                v-bind="card.image"
+                loading="lazy"
+                decoding="async"
                 class="h-full w-full object-cover object-top"
               />
             </div>
-          </div>
-        </li>
-      </ul>
+            <figcaption
+              class="microcopy absolute bottom-3 left-3 bg-bg px-2 py-1 text-text"
+            >
+              {{ card.label ?? card.name }}
+            </figcaption>
+          </figure>
+        </div>
+      </div>
     </BaseContainer>
   </section>
 </template>
 
 <style scoped>
-/* Celular e tablet: a imagem abre de cima para baixo ao entrar na tela */
+/* Monte: cada card na sua posição de repouso */
+.lp-deck-card {
+  transform: translate(var(--x), var(--y)) rotate(var(--r));
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .lp-exp-frame {
-    transition: clip-path 1s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  .lp-exp-media[data-inview="out"] .lp-exp-frame {
-    clip-path: inset(0 0 100% 0);
-  }
-}
-
-/* Desktop com mouse: a imagem flutua sobre a lista e só aparece no hover ou
-   no foco da linha (sem empurrar o layout) */
-@media (min-width: 1024px) and (hover: hover) {
-  .lp-exp-media {
-    position: absolute;
-    top: 50%;
-    left: 42%;
-    z-index: 20;
-    width: min(28rem, 32%);
-    margin: 0;
-    pointer-events: none;
-    transform: translateY(-50%) rotate(-2deg);
-  }
-  .lp-exp-frame,
-  .lp-exp-media[data-inview] .lp-exp-frame {
-    clip-path: inset(50% 0 50% 0);
-    transition: clip-path 0.5s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  .lp-exp:is(:hover, :focus-visible) .lp-exp-frame {
-    clip-path: inset(0);
-  }
-
-  .lp-exp-name {
+  .lp-deck-card {
     transition:
-      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-      color 0.3s ease;
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.3s ease;
+    transition-delay: calc(var(--i) * 0.06s);
   }
-  .lp-exp:is(:hover, :focus-visible) .lp-exp-name {
-    transform: translateX(1.5rem);
-    color: rgb(var(--accent));
+
+  /* Celular: o monte entra fechado e abre ao aparecer na tela */
+  .lp-deck[data-inview="out"] .lp-deck-card {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  /* Mouse sobre o monte: o leque abre */
+  @media (hover: hover) {
+    .lp-deck:hover .lp-deck-card {
+      transform: translate(var(--sx), var(--sy)) rotate(var(--sr));
+      transition-delay: 0s;
+    }
   }
 }
 
-.lp-exp:focus-visible {
-  outline: none;
-  box-shadow: inset 0 0 0 2px rgb(var(--accent));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lp-exp-frame,
-  .lp-exp-name {
-    transition: none !important;
-  }
+/* Card em destaque: vem para a frente, endireita e cresce um pouco */
+.lp-deck .lp-deck-card.is-active {
+  z-index: 10 !important;
+  transform: translate(var(--sx), calc(var(--sy) - 3%)) rotate(0deg) scale(1.04);
+  box-shadow:
+    0 2px 4px rgb(var(--text) / 0.06),
+    0 24px 48px rgb(var(--text) / 0.16);
+  transition-delay: 0s;
 }
 </style>
