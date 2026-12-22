@@ -21,23 +21,16 @@ useSeoMeta({
     >
       <!-- Perfil fixo no scroll a partir de md (o header tem h-16) -->
       <aside class="md:sticky md:top-24">
-        <div
-          class="aspect-square w-full max-w-xs overflow-hidden rounded border border-border/50 bg-surface md:max-w-none"
-        >
-          <img
-            src="/images/pedro-ruviaro.webp"
-            alt="Retrato de Pedro Ruviaro sorrindo, de camiseta verde, sentado em um café"
-            width="607"
-            height="607"
-            decoding="async"
-            class="h-full w-full object-cover"
-          />
-        </div>
-
-        <h1 class="mt-6 text-2xl font-medium tracking-[-0.02em] text-text">
-          Pedro Ruviaro
-        </h1>
-        <p class="mt-1 text-text-muted">Desenvolvedor full stack</p>
+        <!-- Crachá: o nome dele é o h1 da página -->
+        <CrachaBadge
+          name="Pedro Ruviaro"
+          role="Desenvolvedor full stack"
+          extra="React · TypeScript · .NET"
+          photo="/images/pedro-ruviaro.webp"
+          alt="Retrato de Pedro Ruviaro sorrindo, de camiseta verde, sentado em um café"
+          name-tag="h1"
+          class="w-full max-w-[17rem]"
+        />
 
         <ul class="mt-6 space-y-2 border-t border-border/40 pt-6 text-sm">
           <li v-for="link in socialLinks" :key="link.href">
