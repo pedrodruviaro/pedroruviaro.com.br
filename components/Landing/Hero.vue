@@ -55,8 +55,9 @@
           class="max-w-xl text-lg text-text-muted max-lg:order-2 md:text-xl lg:col-span-6"
         >
           Quando alguém procura no Google o que você vende, seu site precisa
-          aparecer. Eu analiso o seu e aponto o que melhorar. Se quiser, eu
-          mesmo faço as mudanças.
+          aparecer. Eu analiso o seu site e aponto o que melhorar. Se quiser,
+          eu mesmo faço as mudanças. Serve para quem trabalha sozinho e para
+          quem tem equipe.
         </p>
 
         <div
@@ -68,8 +69,8 @@
             Quero meu diagnóstico gratuito
           </LandingWhatsapp>
           <p class="mt-4 max-w-sm text-sm text-text-muted max-md:mt-0 max-md:text-base">
-            Grátis, pelo WhatsApp e direto comigo. Você manda o site e eu
-            respondo com 3 pontos de melhoria.
+            O diagnóstico gratuito é pelo WhatsApp e direto comigo. Você manda
+            o site e eu respondo com 3 pontos de melhoria.
           </p>
         </div>
       </div>

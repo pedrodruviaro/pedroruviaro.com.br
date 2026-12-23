@@ -14,23 +14,23 @@ import { loadSvgMotion } from "~/utils/motion"
 const services = [
   {
     title: "O Google entende suas páginas",
-    text: "Corrijo o que impede a leitura do seu site.",
+    text: "Páginas sem título ou com erro confundem o Google. Eu acho esses problemas e corrijo.",
   },
   {
     title: "Seu site fala o que seu cliente procura",
-    text: "Descubro o que ele digita no Google.",
+    text: "Troco frases genéricas, como “Bem-vindo ao nosso site”, pelas palavras que seu cliente digita.",
   },
   {
     title: "Seu site abre rápido no celular",
-    text: "Corrijo o que deixa o site lento.",
+    text: "Vejo o que deixa o site lento e resolvo, para o cliente não desistir antes de ele abrir.",
   },
   {
     title: "A visita sabe como chamar você",
-    text: "Ajusto páginas e crio outras feitas para gerar contato.",
+    text: "Deixo claro como pedir orçamento ou falar com você. Se faltar uma página para isso, eu crio.",
   },
   {
-    title: "Eu mesmo faço as mudanças",
-    text: "Sou desenvolvedor: coloco as correções no ar.",
+    title: "As correções vão ao ar",
+    text: "Se você quiser, eu mesmo coloco no ar. Sou desenvolvedor.",
   },
 ] as const
 

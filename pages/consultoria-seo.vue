@@ -12,11 +12,11 @@ definePageMeta({ layout: "landing" })
 const url = "https://pedroruviaro.com.br/consultoria-seo"
 const title = "Consultoria SEO com diagnóstico gratuito | Pedro Ruviaro"
 const description =
-  "Consultoria SEO para o seu negócio ser encontrado no Google. Eu aponto o que melhorar e faço as mudanças. Peça o diagnóstico gratuito pelo WhatsApp."
+  "Consultoria SEO para autônomos e empresas serem encontrados no Google. Aponto o que melhorar e, se você quiser, faço as mudanças. Diagnóstico gratuito no WhatsApp."
 const ogImage = "https://pedroruviaro.com.br/og-consultoria-seo.png"
 // Descreve o PNG como ele é (campo de busca com a frase e a chamada do rodapé)
 const ogImageAlt =
-  "Consultoria SEO, com Pedro Ruviaro: um campo de busca com a frase Seu cliente está pesquisando e a chamada diagnóstico inicial gratuito"
+  "Consultoria SEO, com Pedro Ruviaro: um campo de busca com a frase Seu cliente está pesquisando e a chamada diagnóstico gratuito"
 
 // JSON-LD só com o que está na página (sem avaliações nem preços).
 const schema = {
@@ -27,7 +27,8 @@ const schema = {
       "@id": "https://pedroruviaro.com.br/#pedro-ruviaro",
       name: "Pedro Ruviaro",
       jobTitle: "Consultor SEO",
-      description: "Desenvolvedor full stack. Trabalha com web desde 2021.",
+      description:
+        "Desenvolvedor full stack. Aprendeu SEO em quase três anos na Bowe, uma agência de marketing, e hoje trabalha na Migrate.",
       url: "https://pedroruviaro.com.br/",
       image: "https://pedroruviaro.com.br/images/pedro-ruviaro.webp",
       knowsAbout: ["SEO", "Performance", "Otimização para IAs"],
@@ -42,7 +43,7 @@ const schema = {
       provider: { "@id": "https://pedroruviaro.com.br/#pedro-ruviaro" },
       audience: {
         "@type": "BusinessAudience",
-        audienceType: "Pequenas e médias empresas, autônomos e MEIs",
+        audienceType: "Autônomos, MEIs e empresas de qualquer porte",
       },
     },
   ],

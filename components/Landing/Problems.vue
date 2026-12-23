@@ -5,7 +5,7 @@ import { fontsReady, loadSvgMotion } from "~/utils/motion"
 // e uma cena em SVG. Uma linha verde só atravessa as três cenas: a seção fica
 // fixa (pin) e a rolagem leva cada cena da dor à solução.
 //   1. campo de busca: a pesquisa é digitada e "Seu site" entra em 2º lugar;
-//   2. caminho único "Indicação" até "Seu site": surgem Google, Mapas e IA;
+//   2. caminho único "Indicação" até "Seu site": surgem Google, Bing e IA;
 //   3. novelo cercado de jargão: desfaz-se na pauta do que foi feito.
 //
 // O HTML do servidor é o estado final: as três dores empilhadas e resolvidas.
@@ -27,7 +27,7 @@ const scenes = [
   },
   {
     pain: "Já paguei por site e não entendi o que recebi.",
-    answer: "Explico tudo em português claro.",
+    answer: "Explico cada mudança em português claro: o que foi feito, por quê e o que mudou.",
   },
 ] as const
 
@@ -394,14 +394,14 @@ useLandingMotion(root, ({ gsap, ScrollTrigger, SplitText, root: el, below }) => 
               />
             </svg>
 
-            <!-- 2. Indicação + Google, Mapas e IA chegando ao site -->
+            <!-- 2. Indicação + Google, Bing e IA chegando ao site -->
             <svg v-else-if="index === 1" viewBox="-4 0 648 480" aria-hidden="true">
               <g class="canais">
                 <path class="canal" d="M150 60C310 60 280 240 430 240" />
                 <path class="canal" d="M150 300C290 300 300 240 430 240" />
                 <path class="canal" d="M150 420C310 420 280 240 430 240" />
                 <text x="0" y="69">Google</text>
-                <text x="0" y="309">Mapas</text>
+                <text x="0" y="309">Bing</text>
                 <text x="0" y="429">IA</text>
               </g>
               <text class="ind" x="0" y="189">Indicação</text>

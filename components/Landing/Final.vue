@@ -9,11 +9,11 @@
 // nunca vazam para fora do bloco.
 // Sem JS ou com menos movimento: tudo já no estado final e as faixas paradas.
 const queries = [
-  "consultoria seo perto de mim",
+  "conserto de ar-condicionado perto de mim",
   "dentista que atende sábado",
   "melhor software de gestão para pequenas empresas",
   "escritório de contabilidade na minha cidade",
-  "quanto custa um site profissional",
+  "buquê de flores com entrega no mesmo dia",
   "advogado trabalhista online",
   "clínica de fisioterapia com estacionamento",
   "empresa de energia solar confiável",
@@ -146,7 +146,7 @@ useLandingMotion(root, ({ gsap, ScrollTrigger, root: section, q, revealUp }) => 
       <p
         class="lp-final-item mx-auto mt-6 text-lg text-border md:mt-8 md:whitespace-nowrap md:text-xl"
       >
-        Me manda seu site. O diagnóstico inicial é gratuito.
+        Me manda seu site. O diagnóstico é gratuito e você só continua se quiser.
       </p>
 
       <!-- No celular o botão é o que flutua embaixo: o bloco some para não

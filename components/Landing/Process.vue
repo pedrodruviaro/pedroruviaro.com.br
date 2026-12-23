@@ -8,12 +8,12 @@
 // Sem botão aqui: o CTA fica no header fixo (md+) ou no botão flutuante (celular).
 // A coluna do título é sticky abaixo do header fixo (top-28).
 const messages = [
-  { from: "voce", text: "Oi, Pedro! Quero o diagnóstico gratuito. Meu site é:" },
+  { from: "voce", text: "Oi, Pedro! Quero o diagnóstico gratuito. O site do meu negócio é:" },
   { from: "pedro", text: "Analiso e respondo aqui com 3 pontos de melhoria." },
   { from: "voce", text: "E se eu quiser seguir?" },
   {
     from: "pedro",
-    text: "A gente combina o que fazer. Se preferir parar, sem problema.",
+    text: "Eu explico o que faria no seu site e como seria o trabalho. Não prometo posição no Google. Se preferir parar, sem problema.",
   },
 ] as const
 

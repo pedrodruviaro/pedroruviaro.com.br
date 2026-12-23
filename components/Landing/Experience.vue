@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { vInview } from "~/utils/inview"
 
-// Quem atende: você fala direto comigo, e a experiência (Bowe, Migrate e os
-// projetos de marcas maiores) é a prova. As marcas são empresas em que
+// Experiência: a prova de que sei fazer (Bowe, Migrate e os projetos de marcas
+// maiores), ligada ao negócio do leitor, com a nota de que quem conversa com
+// ele é quem faz o trabalho. As marcas são empresas em que
 // trabalhei ou de cujos projetos participei, nunca "clientes", e a legenda
 // diz isso. Texto à esquerda, com as empresas citadas em texto, e as
 // imagens dos projetos à direita, empilhadas como cards. No desktop, passar
@@ -20,7 +21,7 @@ interface Company {
 const companies: Company[] = [
   {
     name: "Migrate",
-    detail: "Site da empresa, velocidade e SEO",
+    detail: "Site da empresa: velocidade e SEO",
     image: {
       src: "/images/portfolio/migrate/01-home.webp",
       alt: "Página inicial do site da Migrate, com o banner de emissão e gestão de documentos fiscais eletrônicos",
@@ -30,7 +31,7 @@ const companies: Company[] = [
   },
   {
     name: "Bowe",
-    detail: "Sites, páginas de contato e SEO",
+    detail: "Sites, páginas para gerar contatos e SEO",
     image: {
       src: "/images/portfolio/landing-pages/bowe-revops-card.webp",
       alt: "Landing page de RevOps da Bowe, com formulário de contato e diagrama de Revenue Operations",
@@ -52,7 +53,7 @@ const companies: Company[] = [
     // Adobe e Semantix dividem a linha: os dois foram landing pages
     name: "Adobe e Semantix",
     label: "Adobe",
-    detail: "Páginas de contato, em projetos pela Bowe",
+    detail: "Páginas para gerar contatos, em projetos pela Bowe",
     image: {
       src: "/images/portfolio/landing-pages/adobe-document-cloud-v1-card.webp",
       alt: "Landing page do Adobe Document Cloud, com formulário no topo e blocos sobre o Acrobat Sign",
@@ -120,12 +121,13 @@ useLandingMotion(root, ({ q, revealUp }) => {
         <h2
           class="text-balance text-4xl font-medium leading-[1] tracking-[-0.035em] text-text md:text-6xl"
         >
-          Quem conversa com você é quem faz o trabalho.
+          Já trabalhei com sites e SEO de empresas como estas.
         </h2>
         <p class="mt-8 max-w-xl text-lg text-text-muted">
           Aprendi SEO em quase três anos na Bowe, uma agência de marketing, e
-          hoje trabalho na Migrate. O diagnóstico serve para quem trabalha
-          sozinho e para empresas com equipe.
+          hoje trabalho na Migrate. Os problemas costumam ser os mesmos em
+          qualquer tamanho: site lento, texto que o Google não entende, página
+          que não gera contato. Quem conversa com você é quem faz o trabalho.
         </p>
 
         <ul class="mt-10 border-t border-border/40" @pointerleave="onLeave">
