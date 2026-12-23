@@ -9,11 +9,11 @@
 // nunca vazam para fora do bloco.
 // Sem JS ou com menos movimento: tudo já no estado final e as faixas paradas.
 const queries = [
-  "consultoria seo perto de mim",
+  "conserto de ar-condicionado perto de mim",
   "dentista que atende sábado",
   "melhor software de gestão para pequenas empresas",
   "escritório de contabilidade na minha cidade",
-  "quanto custa um site profissional",
+  "buquê de flores com entrega no mesmo dia",
   "advogado trabalhista online",
   "clínica de fisioterapia com estacionamento",
   "empresa de energia solar confiável",
@@ -90,7 +90,7 @@ useLandingMotion(root, ({ gsap, ScrollTrigger, root: section, q, revealUp }) => 
 <template>
   <section
     ref="root"
-    class="relative isolate flex min-h-[100svh] items-center py-40 text-bg"
+    class="relative isolate flex items-center py-28 text-bg md:min-h-[100svh] md:py-40"
   >
     <!-- Camada recortada: fundo + faixas de busca -->
     <div
@@ -101,7 +101,7 @@ useLandingMotion(root, ({ gsap, ScrollTrigger, root: section, q, revealUp }) => 
         v-for="(row, r) in rows"
         :key="r"
         class="lp-final-row absolute inset-x-0"
-        :class="r === 0 ? 'top-16 md:top-20' : 'bottom-16 md:bottom-20'"
+        :class="r === 0 ? 'top-10 md:top-20' : 'bottom-10 md:bottom-20'"
       >
         <!-- Duas cópias: o trilho anda metade da largura e recomeça sem salto -->
         <div class="lp-final-track flex w-max">
@@ -146,14 +146,15 @@ useLandingMotion(root, ({ gsap, ScrollTrigger, root: section, q, revealUp }) => 
       <p
         class="lp-final-item mx-auto mt-6 text-lg text-border md:mt-8 md:whitespace-nowrap md:text-xl"
       >
-        Me manda seu site. O diagnóstico inicial é gratuito.
+        Me manda seu site. O diagnóstico é gratuito e você só continua se quiser.
       </p>
 
-      <div class="lp-final-item mt-10 md:mt-12">
+      <!-- No celular o botão é o que flutua embaixo: o bloco some para não
+           deixar o espaço vazio -->
+      <div class="lp-final-item mt-12 max-md:hidden">
         <LandingWhatsapp
           location="final"
           variant="inverse"
-          class="max-md:hidden"
         >
           Quero meu diagnóstico gratuito
         </LandingWhatsapp>

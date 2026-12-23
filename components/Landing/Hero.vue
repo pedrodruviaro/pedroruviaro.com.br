@@ -2,10 +2,11 @@
 // Hero: o H1 é o próprio texto digitado num campo de busca (só a borda e o
 // cursor piscando, sem ícones). A foto fica atrás do campo, parcialmente
 // coberta por ele.
-// Entrada só em CSS (classes lp-enter-* do layout), a partir do primeiro
-// paint, sem esperar o JS: o campo sobe sem mexer na opacidade (o H1 é o
-// LCP e já é pintado no primeiro quadro), a foto se revela de baixo para
-// cima e os textos de apoio sobem logo depois.
+// Entrada: timeline do GSAP disparada pelo layout (utils/landingIntro.ts),
+// encadeada com o header. Os `data-intro` marcam o papel de cada peça: o
+// campo se desenha da esquerda para a direita e as linhas do H1 sobem de uma
+// máscara, a foto abre de cima para baixo com um leve zoom saindo (como na
+// home) e os textos de apoio sobem em seguida, na ordem em que aparecem.
 </script>
 
 <template>
@@ -17,8 +18,8 @@
              celular só aparece acima do campo; do md em diante desce até perto
              do fim dele, coberta à esquerda. -->
         <div
-          class="lp-enter-wipe absolute right-0 top-0 h-36 w-[36%] max-w-[25rem] overflow-hidden border border-border/50 bg-surface sm:h-48 md:bottom-10 md:h-auto md:w-[30%] lg:w-[27%]"
-          style="--lp-delay: 0.1s"
+          data-intro="wipe"
+          class="absolute right-0 top-0 h-36 w-[36%] max-w-[25rem] overflow-hidden border border-border/50 bg-surface sm:h-48 md:bottom-10 md:h-auto md:w-[30%] lg:w-[27%]"
         >
           <img
             src="/images/pedro-ruviaro.webp"
@@ -26,6 +27,7 @@
             :width="607"
             :height="607"
             loading="eager"
+            fetchpriority="high"
             decoding="async"
             class="h-full w-full object-cover object-[42%_30%]"
           />
@@ -33,7 +35,8 @@
 
         <!-- Campo de busca com o H1 -->
         <div
-          class="lp-enter-lift relative z-10 rounded border border-text bg-bg px-5 py-6 md:mr-[12%] md:px-8 md:py-9 lg:mr-[20%] lg:px-10 lg:py-12"
+          data-intro="field"
+          class="relative z-10 rounded border border-text bg-bg px-5 py-6 md:mr-[12%] md:px-8 md:py-9 lg:mr-[20%] lg:px-10 lg:py-12"
         >
           <h1
             class="text-balance text-[2.5rem] font-medium leading-[0.95] tracking-[-0.045em] text-text sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.25rem]"
@@ -48,25 +51,26 @@
 
       <div class="mt-10 grid gap-8 md:mt-12 lg:grid-cols-12 lg:gap-10">
         <p
-          class="lp-enter-rise max-w-xl text-lg text-text-muted max-lg:order-2 md:text-xl lg:col-span-6"
-          style="--lp-delay: 0.2s"
+          data-intro="rise"
+          class="max-w-xl text-lg text-text-muted max-lg:order-2 md:text-xl lg:col-span-6"
         >
           Quando alguém procura no Google o que você vende, seu site precisa
-          aparecer. Eu analiso o seu e aponto o que melhorar. Se quiser, eu
-          mesmo faço as mudanças.
+          aparecer. Eu analiso o seu site e aponto o que melhorar. Se quiser,
+          eu mesmo faço as mudanças. Serve para quem trabalha sozinho e para
+          quem tem equipe.
         </p>
 
         <div
-          class="lp-enter-rise max-lg:order-1 lg:col-span-5 lg:col-start-8"
-          style="--lp-delay: 0.1s"
+          data-intro="rise"
+          class="max-lg:order-1 lg:col-span-5 lg:col-start-8"
         >
           <!-- No celular o botão é o que flutua embaixo; aqui fica só a explicação -->
           <LandingWhatsapp location="hero" class="max-md:hidden">
             Quero meu diagnóstico gratuito
           </LandingWhatsapp>
           <p class="mt-4 max-w-sm text-sm text-text-muted max-md:mt-0 max-md:text-base">
-            Grátis, pelo WhatsApp e direto comigo. Você manda o site e eu
-            respondo com 3 pontos de melhoria.
+            O diagnóstico gratuito é pelo WhatsApp e direto comigo. Você manda
+            o site e eu respondo com 3 pontos de melhoria.
           </p>
         </div>
       </div>

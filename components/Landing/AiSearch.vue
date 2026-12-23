@@ -5,7 +5,7 @@
 // pergunta e destaca os trechos de uma página fictícia um a um enquanto
 // formam a resposta. É um
 // exemplo ilustrativo com marcadores genéricos ([Sua empresa]): não imita a
-// interface de nenhuma IA, ninguém real é recomendado e a legenda avisa que
+// interface de nenhuma IA, ninguém real é recomendado e o parágrafo avisa que
 // não há garantia de citação. O HTML do servidor já traz o estado final.
 const snippets = [
   {
@@ -69,9 +69,9 @@ useLandingMotion(root, ({ gsap, q, below, revealUp }) => {
           Seu cliente também pergunta para o ChatGPT.
         </h2>
         <p class="mt-8 max-w-md text-lg text-border">
-          Ninguém controla o que o ChatGPT e o Gemini respondem. Eu deixo seu
-          site claro e organizado para eles entenderem o que você vende. Faz
-          parte do mesmo trabalho.
+          Eu deixo seu site claro e organizado para o ChatGPT e o Gemini
+          entenderem o que você vende. Faz parte do mesmo trabalho. Ninguém
+          controla o que eles respondem, então não prometo que citem você.
         </p>
       </div>
 
@@ -80,7 +80,7 @@ useLandingMotion(root, ({ gsap, q, below, revealUp }) => {
         <div class="rounded border border-bg/20 p-4 md:p-5">
           <p class="microcopy text-border">Pergunta</p>
           <p class="mt-2 text-xl text-bg md:text-2xl">
-            <span class="lp-ai-question">Qual empresa pode me ajudar com isso?<span
+            <span class="lp-ai-question">Quem faz [seu serviço] em [sua cidade]?<span
                 class="lp-caret"
                 aria-hidden="true"
               /></span>
@@ -119,7 +119,7 @@ useLandingMotion(root, ({ gsap, q, below, revealUp }) => {
         </div>
 
         <figcaption class="microcopy mt-5 text-border">
-          Exemplo fictício. Nenhuma IA garante citar um site.
+          Exemplo fictício, só para ilustrar.
         </figcaption>
       </figure>
     </BaseContainer>

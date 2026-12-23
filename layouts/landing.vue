@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { playLandingIntro } from "~/utils/landingIntro"
+
 /**
  * Layout exclusivo das landing pages (hoje só /consultoria-seo): sem o menu,
  * o campo de email e o rodapé do site. O nome no header não é link, para a
@@ -26,6 +28,16 @@ const stuck = ref(false)
 
 let observer: IntersectionObserver | undefined
 
+// Entrada da primeira dobra (header + hero) numa timeline só do GSAP; as
+// peças são marcadas com `data-intro` (ver utils/landingIntro.ts). O layout
+// monta depois da página, então o hero já está no DOM aqui.
+const root = ref<HTMLElement>()
+let stopIntro: (() => void) | undefined
+
+onMounted(async () => {
+  if (root.value) stopIntro = await playLandingIntro(root.value)
+})
+
 onMounted(() => {
   if (!sentinel.value || !("IntersectionObserver" in window)) return
   observer = new IntersectionObserver(([entry]) => {
@@ -34,11 +46,14 @@ onMounted(() => {
   observer.observe(sentinel.value)
 })
 
-onBeforeUnmount(() => observer?.disconnect())
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  stopIntro?.()
+})
 </script>
 
 <template>
-  <div class="relative">
+  <div ref="root" class="relative">
     <!-- Sentinela do header fixo: sai da tela depois de ~24px de rolagem -->
     <div
       ref="sentinel"
@@ -50,7 +65,7 @@ onBeforeUnmount(() => observer?.disconnect())
       <div
         class="lp-header-bar mx-auto flex h-16 w-full max-w-[100rem] items-center justify-between gap-4 rounded-lg px-4 md:h-20 md:px-6 lg:px-8"
       >
-        <div class="lp-enter-drop flex items-center gap-2.5">
+        <div data-intro="drop" class="flex items-center gap-2.5">
           <LogoMark size="sm" />
           <span
             class="whitespace-nowrap text-sm font-medium uppercase tracking-tight text-text sm:text-base"
@@ -61,8 +76,8 @@ onBeforeUnmount(() => observer?.disconnect())
              Sempre visível, inclusive junto do botão da seção final -->
         <LandingWhatsapp
           location="header"
-          class="lp-enter-drop max-md:hidden"
-          style="--lp-delay: 0.08s"
+          data-intro="drop"
+          class="max-md:hidden"
         >
           Quero meu diagnóstico gratuito
         </LandingWhatsapp>
@@ -110,48 +125,30 @@ onBeforeUnmount(() => observer?.disconnect())
 </template>
 
 <style>
-/* Entrada da primeira dobra (header e hero). Só CSS, de propósito: começa no
-   primeiro paint, sem esperar o JS (que no 4G chega segundos depois), e não
-   esconde nada do servidor para sempre: a animação sempre termina. O fill
-   `backwards` só vale antes e durante a animação; depois o elemento volta
-   aos próprios estilos (o `v-magnetic` do botão continua mandando no
-   transform). `lp-enter-lift` não mexe na opacidade: é para o H1, que é o
-   LCP e precisa ser pintado já no primeiro quadro. Atraso por `--lp-delay`. */
+/* Entrada da primeira dobra (header e hero): estado inicial da timeline do
+   GSAP (utils/landingIntro.ts). Só com JS ativo (`html.js`) e movimento
+   permitido; o GSAP assume os mesmos valores e remove o atributo. Se o JS
+   demorar ou falhar, o failsafe mostra tudo depois de 3s. `field` é o campo
+   do H1, fechado por clip-path até o GSAP abrir. */
 @media (prefers-reduced-motion: no-preference) {
-  .lp-enter-drop {
-    animation: lp-enter-drop 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--lp-delay, 0s) backwards;
+  html.js [data-intro="drop"],
+  html.js [data-intro="rise"] {
+    opacity: 0;
+    animation: motion-failsafe 0.01s 3s forwards;
   }
-  .lp-enter-lift {
-    animation: lp-enter-lift 1s cubic-bezier(0.22, 1, 0.36, 1) var(--lp-delay, 0s) backwards;
+  html.js [data-intro="field"] {
+    clip-path: inset(0% 100% 0% 0%);
+    animation: lp-intro-failsafe-field 0.01s 3s forwards;
   }
-  .lp-enter-rise {
-    animation: lp-enter-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--lp-delay, 0s) backwards;
-  }
-  .lp-enter-wipe {
-    animation: lp-enter-wipe 1.1s cubic-bezier(0.65, 0, 0.35, 1) var(--lp-delay, 0s) backwards;
+  html.js [data-intro="wipe"] {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    animation: motion-failsafe-clip 0.01s 3s forwards;
   }
 }
 
-@keyframes lp-enter-drop {
-  from {
-    opacity: 0;
-    transform: translateY(-0.75rem);
-  }
-}
-@keyframes lp-enter-lift {
-  from {
-    transform: translateY(1.5rem);
-  }
-}
-@keyframes lp-enter-rise {
-  from {
-    opacity: 0;
-    transform: translateY(1.25rem);
-  }
-}
-@keyframes lp-enter-wipe {
-  from {
-    clip-path: inset(100% 0 0 0);
+@keyframes lp-intro-failsafe-field {
+  to {
+    clip-path: inset(0% 0% 0% 0%);
   }
 }
 
