@@ -1,33 +1,33 @@
 <script setup lang="ts">
 import { vInview } from "~/utils/inview"
 
-// Como funciona: os passos contados como uma conversa, com visual próprio
-// (transcrição tipográfica, cantos secos). Cada mensagem surge ao entrar na
-// tela; no desktop, quando entram juntas, saem em sequência.
+// Como funciona: o que acontece depois do clique, contado como uma conversa,
+// com visual próprio (transcrição tipográfica, cantos secos). Cada mensagem
+// surge ao entrar na tela; no desktop, quando entram juntas, saem em
+// sequência. Vem logo depois da faixa escura de IAs, por isso sem filete no topo.
+// Sem botão aqui: o CTA fica no header fixo (md+) ou no botão flutuante (celular).
+// A coluna do título é sticky abaixo do header fixo (top-28).
 const messages = [
-  { from: "voce", text: "Oi, Pedro! Esse é o meu site." },
-  { from: "pedro", text: "Vou analisar e te mando 3 pontos de melhoria." },
-  { from: "voce", text: "Faz sentido. E agora?" },
+  { from: "voce", text: "Oi, Pedro! Quero o diagnóstico gratuito. Meu site é:" },
+  { from: "pedro", text: "Analiso e respondo aqui com 3 pontos de melhoria." },
+  { from: "voce", text: "E se eu quiser seguir?" },
   {
     from: "pedro",
-    text: "A gente define as prioridades e eu começo pelas que mais importam.",
+    text: "A gente combina o que fazer. Se preferir parar, sem problema.",
   },
 ] as const
 </script>
 
 <template>
-  <section class="border-t border-border/40 py-24 lg:py-40">
+  <section class="py-24 lg:py-40">
     <BaseContainer size="lg" class="grid gap-14 lg:grid-cols-12 lg:gap-10">
       <div class="lg:col-span-4">
-        <div class="lg:sticky lg:top-12">
+        <div class="lg:sticky lg:top-28">
           <h2
             class="text-balance text-4xl font-medium leading-[1] tracking-[-0.035em] text-text md:text-6xl"
           >
-            Começa com uma mensagem.
+            O que acontece depois que você me chama
           </h2>
-          <div class="mt-10 max-lg:hidden">
-            <LandingWhatsapp location="processo">Mandar meu site</LandingWhatsapp>
-          </div>
         </div>
       </div>
 
@@ -58,10 +58,6 @@ const messages = [
             </p>
           </li>
         </ol>
-
-        <div class="mt-10 lg:hidden">
-          <LandingWhatsapp location="processo">Mandar meu site</LandingWhatsapp>
-        </div>
       </div>
     </BaseContainer>
   </section>

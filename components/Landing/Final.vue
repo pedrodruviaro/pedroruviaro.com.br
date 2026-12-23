@@ -18,7 +18,7 @@ const queries = [
   "clínica de fisioterapia com estacionamento",
   "empresa de energia solar confiável",
   "curso de inglês para empresas",
-  "agência de viagens corporativas",
+  "eletricista residencial perto de mim",
 ]
 const rows = [queries.slice(0, 5), queries.slice(5)]
 
@@ -42,12 +42,14 @@ onBeforeUnmount(() => observer?.disconnect())
   <section
     ref="root"
     v-inview="{ rootMargin: '0px 0px -45% 0px' }"
-    data-lp-final
     class="lp-final relative isolate flex min-h-[100svh] items-center py-40 text-bg"
     :class="{ 'is-playing': playing }"
   >
     <!-- Camada recortada: fundo + faixas de busca -->
-    <div aria-hidden="true" class="lp-final-clip absolute inset-0 -z-10 overflow-hidden bg-text">
+    <div
+      aria-hidden="true"
+      class="lp-final-clip absolute inset-0 -z-10 overflow-hidden bg-text"
+    >
       <div
         v-for="(row, r) in rows"
         :key="r"
@@ -55,8 +57,15 @@ onBeforeUnmount(() => observer?.disconnect())
         :class="r === 0 ? 'top-16 md:top-20' : 'bottom-16 md:bottom-20'"
       >
         <!-- Duas cópias: o trilho anda metade da largura e recomeça sem salto -->
-        <div class="lp-final-track flex w-max" :class="{ 'lp-final-track--reverse': r === 1 }">
-          <div v-for="copy in 2" :key="copy" class="flex shrink-0 gap-3 pr-3 md:gap-4 md:pr-4">
+        <div
+          class="lp-final-track flex w-max"
+          :class="{ 'lp-final-track--reverse': r === 1 }"
+        >
+          <div
+            v-for="copy in 2"
+            :key="copy"
+            class="flex shrink-0 gap-3 pr-3 md:gap-4 md:pr-4"
+          >
             <span
               v-for="query in row"
               :key="query"
@@ -80,11 +89,14 @@ onBeforeUnmount(() => observer?.disconnect())
       </div>
     </div>
 
-    <BaseContainer class="px-8 text-center md:px-12">
+    <BaseContainer class="px-4 text-center sm:px-8 md:px-12">
       <h2
         class="lp-final-item mx-auto max-w-[16ch] text-balance text-[2.5rem] font-medium leading-[0.95] tracking-[-0.045em] text-bg sm:text-6xl lg:text-7xl xl:text-[5rem]"
       >
-        Seu próximo cliente já está pesquisando.<span class="lp-caret" aria-hidden="true" />
+        Seu próximo cliente já está pesquisando.<span
+          class="lp-caret"
+          aria-hidden="true"
+        />
       </h2>
 
       <p
@@ -94,8 +106,12 @@ onBeforeUnmount(() => observer?.disconnect())
       </p>
 
       <div class="lp-final-item mt-10 md:mt-12">
-        <LandingWhatsapp location="final" variant="inverse">
-          Chamar o Pedro no WhatsApp
+        <LandingWhatsapp
+          location="final"
+          variant="inverse"
+          class="max-md:hidden"
+        >
+          Quero meu diagnóstico gratuito
         </LandingWhatsapp>
       </div>
     </BaseContainer>
@@ -105,7 +121,13 @@ onBeforeUnmount(() => observer?.disconnect())
 <style scoped>
 /* Bordas das faixas somem no fundo (a máscara usa só o alpha) */
 .lp-final-row {
-  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { vInview } from "~/utils/inview"
 
-// Experiência: texto à esquerda, com as empresas citadas em texto, e as
+// Quem atende: você fala direto comigo, e a experiência (Bowe, Migrate e os
+// projetos de marcas maiores) é a prova. As marcas são empresas em que
+// trabalhei ou de cujos projetos participei, nunca "clientes", e a legenda
+// diz isso. Texto à esquerda, com as empresas citadas em texto, e as
 // imagens dos projetos à direita, empilhadas como cards. No desktop, passar
 // o mouse no monte abre o leque; o card (ou o nome na lista) sob o mouse vem
 // para a frente. No toque, cada toque traz o próximo card. No celular o leque
@@ -17,7 +20,7 @@ interface Company {
 const companies: Company[] = [
   {
     name: "Migrate",
-    detail: "Site institucional, performance e SEO",
+    detail: "Site da empresa, velocidade e SEO",
     image: {
       src: "/images/portfolio/migrate/01-home.webp",
       alt: "Página inicial do site da Migrate, com o banner de emissão e gestão de documentos fiscais eletrônicos",
@@ -27,7 +30,7 @@ const companies: Company[] = [
   },
   {
     name: "Bowe",
-    detail: "Sites, landing pages e SEO on-page e off-page",
+    detail: "Sites, páginas de contato e SEO",
     image: {
       src: "/images/portfolio/landing-pages/bowe-revops-card.webp",
       alt: "Landing page de RevOps da Bowe, com formulário de contato e diagrama de Revenue Operations",
@@ -37,7 +40,7 @@ const companies: Company[] = [
   },
   {
     name: "Lenovo",
-    detail: "Catálogo e hub de conteúdo, em projetos pela Bowe",
+    detail: "Catálogo de produtos e área de conteúdo, em projetos pela Bowe",
     image: {
       src: "/images/portfolio/catalogo-lenovo/01-home.webp",
       alt: "Página inicial do Catálogo Comercial Lenovo, com os cards de categoria de produto",
@@ -49,7 +52,7 @@ const companies: Company[] = [
     // Adobe e Semantix dividem a linha: os dois foram landing pages
     name: "Adobe e Semantix",
     label: "Adobe",
-    detail: "Landing pages, em projetos pela Bowe",
+    detail: "Páginas de contato, em projetos pela Bowe",
     image: {
       src: "/images/portfolio/landing-pages/adobe-document-cloud-v1-card.webp",
       alt: "Landing page do Adobe Document Cloud, com formulário no topo e blocos sobre o Acrobat Sign",
@@ -106,12 +109,12 @@ const onTap = (event: PointerEvent) => {
         <h2
           class="text-balance text-4xl font-medium leading-[1] tracking-[-0.035em] text-text md:text-6xl"
         >
-          Aprendi SEO dentro de agência, com projeto real e prazo apertado.
+          Quem conversa com você é quem faz o trabalho.
         </h2>
         <p class="mt-8 max-w-xl text-lg text-text-muted">
-          Foram quase três anos na Bowe, criando sites, landing pages e
-          otimizações de SEO. Hoje trabalho na Migrate, lado a lado com o time
-          de marketing.
+          Aprendi SEO em quase três anos na Bowe, uma agência de marketing, e
+          hoje trabalho na Migrate. O diagnóstico serve para quem trabalha
+          sozinho e para empresas com equipe.
         </p>
 
         <ul class="mt-10 border-t border-border/40" @pointerleave="onLeave">
@@ -138,6 +141,9 @@ const onTap = (event: PointerEvent) => {
             <span class="pl-3.5 text-text-muted sm:pl-0">{{ company.detail }}</span>
           </li>
         </ul>
+        <p class="mt-4 text-sm text-text-muted">
+          Empresas em que trabalhei ou de cujos projetos participei.
+        </p>
       </div>
 
       <div class="lg:col-span-6 lg:col-start-7">

@@ -3,25 +3,22 @@ import { vInview } from "~/utils/inview"
 
 // Problemas: o título atravessa a largura toda, vazado (só o contorno), e se
 // preenche da esquerda para a direita ao entrar na tela. Nos pares, a frase
-// "antes" é riscada em verde, como uma correção à caneta, e a frase "depois"
-// aparece no lugar. Tudo está sempre no HTML; sem JS ou com menos movimento,
-// o título já vem preenchido e os pares já vêm corrigidos.
+// "antes" é uma situação que o dono do negócio reconhece (dita por ele), riscada
+// em verde como uma correção à caneta, e a frase "depois" é o que eu faço a
+// respeito. Tudo está sempre no HTML; sem JS ou com menos movimento, o título
+// já vem preenchido e os pares já vêm corrigidos.
 const pairs = [
   {
-    before: "Demoro para abrir.",
-    after: "Carrego rápido, inclusive no celular.",
+    before: "Meu concorrente aparece no Google e eu não.",
+    after: "Descubro o que seu cliente digita e preparo seu site para isso.",
   },
   {
-    before: "Não sei explicar o que a empresa faz.",
-    after: "Cada página responde a uma busca.",
+    before: "Meus clientes só chegam por indicação.",
+    after: "Deixo seu site pronto para quem ainda não conhece você.",
   },
   {
-    before: "Tenho páginas que ninguém encontra.",
-    after: "Tudo o que importa pode ser rastreado e indexado.",
-  },
-  {
-    before: "Recebo visita, mas ninguém chama.",
-    after: "O próximo passo está claro.",
+    before: "Já paguei por site e não entendi o que recebi.",
+    after: "Explico tudo em português claro.",
   },
 ]
 </script>
@@ -33,7 +30,7 @@ const pairs = [
         <h2
           class="lp-hollow text-[2.4rem] font-medium leading-[0.95] tracking-[-0.045em] text-text sm:text-6xl lg:text-[5.25rem] xl:text-[6rem]"
         >
-          Talvez seu site esteja dizendo isto ao Google:
+          Isso acontece com o seu negócio?
         </h2>
       </div>
 

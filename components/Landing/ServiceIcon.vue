@@ -3,7 +3,7 @@
 // hover do card (`.lp-card:hover`) toca uma pequena animação própria, só com
 // transform/opacity e o traço do SVG. Decorativo.
 defineProps<{
-  name: "tecnico" | "conteudo" | "performance" | "ia" | "conversao"
+  name: "tecnico" | "conteudo" | "performance" | "conversao" | "implementacao"
 }>()
 </script>
 
@@ -43,10 +43,11 @@ defineProps<{
       <circle cx="20" cy="28" r="1.8" />
     </template>
 
-    <!-- IAs: brilho que gira -->
-    <template v-else-if="name === 'ia'">
-      <path class="lp-spark" d="M20 6c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10Z" />
-      <path class="lp-spark-small" d="M31 27c.4 2.5 1 3.1 3.5 3.5-2.5.4-3.1 1-3.5 3.5-.4-2.5-1-3.1-3.5-3.5 2.5-.4 3.1-1 3.5-3.5Z" />
+    <!-- Implementação: colchetes de código que se fecham em torno da barra -->
+    <template v-else-if="name === 'implementacao'">
+      <path class="lp-code-l" d="M14 12 6 20l8 8" />
+      <path class="lp-code-slash" d="M23 9 17 31" />
+      <path class="lp-code-r" d="M26 12l8 8-8 8" />
     </template>
 
     <!-- Páginas que convertem: o cursor vai até o botão -->
@@ -112,12 +113,15 @@ defineProps<{
     animation: lp-icon-needle 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  /* IAs: o brilho gira */
-  .lp-card:hover .lp-spark {
-    animation: lp-icon-spin 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* Implementação: os colchetes chegam de fora e a barra se escreve */
+  .lp-card:hover .lp-code-l {
+    animation: lp-icon-code-l 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  .lp-card:hover .lp-spark-small {
-    animation: lp-icon-pulse 0.6s ease 0.25s both;
+  .lp-card:hover .lp-code-r {
+    animation: lp-icon-code-r 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .lp-card:hover .lp-code-slash {
+    animation: lp-icon-pulse 0.6s ease 0.2s both;
   }
 
   /* Páginas que convertem: o cursor chega e clica */
@@ -158,9 +162,16 @@ defineProps<{
     transform: rotate(40deg);
   }
 }
-@keyframes lp-icon-spin {
-  to {
-    transform: rotate(180deg);
+@keyframes lp-icon-code-l {
+  from {
+    transform: translateX(-5px);
+    opacity: 0.3;
+  }
+}
+@keyframes lp-icon-code-r {
+  from {
+    transform: translateX(5px);
+    opacity: 0.3;
   }
 }
 @keyframes lp-icon-cursor {

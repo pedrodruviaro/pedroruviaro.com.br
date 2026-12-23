@@ -2,31 +2,33 @@
 // O que eu faço: cinco cards, três em cima e dois embaixo no desktop. No
 // hover o card se enche de baixo para cima com a tinta (texto claro) e o
 // ícone faz a sua animação. Todo o texto fica sempre visível.
+// Cada item abre pelo efeito no negócio; o último é o que me diferencia: além
+// de apontar, eu implemento. IA tem seção própria logo abaixo.
 const services = [
   {
     id: "tecnico",
-    title: "SEO técnico",
-    text: "Rastreamento, indexação, estrutura, dados estruturados e correção de erros.",
+    title: "O Google entende suas páginas",
+    text: "Corrijo o que impede a leitura do seu site.",
   },
   {
     id: "conteudo",
-    title: "Conteúdo e palavras-chave",
-    text: "O que seu cliente pesquisa e qual página deve responder.",
+    title: "Seu site fala o que seu cliente procura",
+    text: "Descubro o que ele digita no Google.",
   },
   {
     id: "performance",
-    title: "Performance",
-    text: "Velocidade, estabilidade e uma boa experiência no celular.",
-  },
-  {
-    id: "ia",
-    title: "Otimização para IAs",
-    text: "Conteúdo claro, organizado e fácil de interpretar e citar.",
+    title: "Seu site abre rápido no celular",
+    text: "Corrijo o que deixa o site lento.",
   },
   {
     id: "conversao",
-    title: "Páginas que convertem",
-    text: "Landing pages e ajustes para transformar visita em conversa.",
+    title: "A visita sabe como chamar você",
+    text: "Ajusto páginas e crio outras feitas para gerar contato.",
+  },
+  {
+    id: "implementacao",
+    title: "Eu mesmo faço as mudanças",
+    text: "Sou desenvolvedor: coloco as correções no ar.",
   },
 ] as const
 
@@ -42,7 +44,7 @@ const span = (index: number) =>
       <h2
         class="max-w-3xl text-balance text-4xl font-medium leading-[1] tracking-[-0.035em] text-text md:text-6xl"
       >
-        Do diagnóstico ao código no ar.
+        Eu aponto o que mudar e faço a mudança.
       </h2>
 
       <ul class="mt-14 grid gap-4 md:grid-cols-2 lg:mt-20 lg:grid-cols-6">

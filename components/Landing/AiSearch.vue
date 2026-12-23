@@ -1,49 +1,40 @@
 <script setup lang="ts">
 import { vInview } from "~/utils/inview"
 
-// Otimização para IAs: seção escura em tela cheia. Quando o painel entra na
-// tela, a pergunta é digitada e os trechos de uma página fictícia se
-// destacam um a um enquanto formam a resposta. É um exemplo ilustrativo com
-// marcadores genéricos ([Sua empresa]): não imita a interface de nenhuma IA
-// e ninguém real é recomendado. O HTML do servidor já traz o estado final.
+// IAs: complemento do SEO, numa faixa escura só com a altura do conteúdo
+// (logo depois dos serviços e longe da seção final, que também é escura).
+// Quando o painel entra na tela, a pergunta é digitada e os trechos de uma
+// página fictícia se destacam um a um enquanto formam a resposta. É um
+// exemplo ilustrativo com marcadores genéricos ([Sua empresa]): não imita a
+// interface de nenhuma IA, ninguém real é recomendado e a legenda avisa que
+// não há garantia de citação. O HTML do servidor já traz o estado final.
 const snippets = [
   {
     label: "Serviço",
-    text: "[Seu serviço] para pequenas empresas, explicado em uma frase.",
-    answer: "Uma opção é a [Sua empresa], que faz [seu serviço] para pequenas empresas",
+    text: "[Seu serviço], explicado em uma frase.",
+    answer: "Uma opção é a [Sua empresa], que faz [seu serviço]",
   },
   {
     label: "Região",
     text: "Atendimento em [sua cidade] e região.",
     answer: "e atende [sua cidade] e região.",
   },
-  {
-    label: "Dúvidas respondidas",
-    text: "Quanto tempo leva? Como funciona o orçamento?",
-    answer: "A página explica o prazo e como funciona o orçamento",
-  },
-  {
-    label: "Dados da empresa",
-    text: "Endereço, telefone e horário de atendimento.",
-    answer: "e mostra endereço, telefone e horário de atendimento.",
-  },
 ]
 </script>
 
 <template>
-  <section class="flex min-h-[100svh] items-center bg-text py-24 text-bg lg:py-32">
-    <BaseContainer size="lg" class="grid gap-14 lg:grid-cols-12 lg:gap-10">
+  <section class="bg-text py-24 text-bg lg:py-32">
+    <BaseContainer size="lg" class="grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-10">
       <div class="lg:col-span-5">
         <h2
           class="text-balance text-4xl font-medium leading-[1] tracking-[-0.035em] text-bg md:text-6xl"
         >
-          Agora também perguntam para a IA.
+          Seu cliente também pergunta para o ChatGPT.
         </h2>
         <p class="mt-8 max-w-md text-lg text-border">
-          ChatGPT, Gemini e Perplexity já fazem parte da pesquisa de muita
-          gente. Para ser considerado nessas respostas, seu site precisa ser
-          acessível, claro e confiável. Eu trabalho com essa otimização hoje,
-          junto com o SEO tradicional.
+          Ninguém controla o que o ChatGPT e o Gemini respondem. Eu deixo seu
+          site claro e organizado para eles entenderem o que você vende. Faz
+          parte do mesmo trabalho.
         </p>
       </div>
 
@@ -87,12 +78,14 @@ const snippets = [
               :key="snippet.label"
               class="lp-ai-part"
               :style="{ '--i': index }"
-              >{{ snippet.answer }}<sup class="ml-0.5 text-xs text-border">[{{ index + 1 }}]</sup>
+              >{{ snippet.answer }}<sup class="ml-0.5 text-xs text-border">[{{ index + 1 }}]</sup>{{ " " }}
             </span>
           </p>
         </div>
 
-        <figcaption class="microcopy mt-5 text-border">Exemplo ilustrativo</figcaption>
+        <figcaption class="microcopy mt-5 text-border">
+          Exemplo fictício. Nenhuma IA garante citar um site.
+        </figcaption>
       </figure>
     </BaseContainer>
   </section>

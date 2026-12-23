@@ -13,18 +13,18 @@ export type WhatsappLocation =
   | "header"
   | "hero"
   | "sticky"
-  | "processo"
   | "final"
 
-const DIAGNOSTICO = "Oi, Pedro! Quero o diagnóstico gratuito do meu site:"
+// Uma mensagem só para todos os botões: diz de onde veio e termina pronta
+// para a pessoa colar o endereço do site
+const DIAGNOSTICO =
+  "Oi, Pedro! Vi sua página de consultoria SEO e quero o diagnóstico gratuito. O site do meu negócio é:"
 
 export const whatsappMessages: Record<WhatsappLocation, string> = {
   header: DIAGNOSTICO,
   hero: DIAGNOSTICO,
   sticky: DIAGNOSTICO,
-  processo: "Oi, Pedro! Esse é o meu site:",
-  final:
-    "Oi, Pedro! Vi sua página de consultoria SEO e quero o diagnóstico gratuito. Meu site é:",
+  final: DIAGNOSTICO,
 }
 
 export const whatsappUrl = (location: WhatsappLocation) =>

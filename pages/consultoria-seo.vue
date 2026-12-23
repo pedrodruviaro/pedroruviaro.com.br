@@ -10,12 +10,13 @@ import { captureAttribution } from "~/utils/attribution"
 definePageMeta({ layout: "landing" })
 
 const url = "https://pedroruviaro.com.br/consultoria-seo"
-const title = "Consultoria SEO para Google e IAs | Pedro Ruviaro"
+const title = "Consultoria SEO com diagnóstico gratuito | Pedro Ruviaro"
 const description =
-  "Consultoria SEO para pequenas empresas, B2B e agências. Do diagnóstico à implementação, para Google e IAs. Peça um diagnóstico inicial gratuito."
+  "Consultoria SEO para o seu negócio ser encontrado no Google. Eu aponto o que melhorar e faço as mudanças. Peça o diagnóstico gratuito pelo WhatsApp."
 const ogImage = "https://pedroruviaro.com.br/og-consultoria-seo.png"
+// Descreve o PNG como ele é (campo de busca com a frase e a chamada do rodapé)
 const ogImageAlt =
-  "Consultoria SEO para Google e IAs, com Pedro Ruviaro: um campo de busca com a frase Seu cliente está pesquisando"
+  "Consultoria SEO, com Pedro Ruviaro: um campo de busca com a frase Seu cliente está pesquisando e a chamada diagnóstico inicial gratuito"
 
 // JSON-LD só com o que está na página (sem avaliações nem preços).
 const schema = {
@@ -34,14 +35,14 @@ const schema = {
     {
       "@type": "Service",
       "@id": `${url}#servico`,
-      name: "Consultoria SEO para Google e IAs",
+      name: "Consultoria SEO",
       serviceType: "Consultoria SEO",
       description,
       url,
       provider: { "@id": "https://pedroruviaro.com.br/#pedro-ruviaro" },
       audience: {
         "@type": "BusinessAudience",
-        audienceType: "Pequenas empresas, empresas B2B e agências",
+        audienceType: "Pequenas e médias empresas, autônomos e MEIs",
       },
     },
   ],
@@ -84,11 +85,11 @@ onMounted(() => {
 <template>
   <div>
     <LandingHero />
-    <LandingExperience />
     <LandingProblems />
     <LandingServices />
     <LandingAiSearch />
     <LandingProcess />
+    <LandingExperience />
     <LandingFinal />
   </div>
 </template>

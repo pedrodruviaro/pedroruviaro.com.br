@@ -6,7 +6,7 @@
 </script>
 
 <template>
-  <section data-lp-hero class="overflow-hidden">
+  <section class="overflow-hidden">
     <BaseContainer size="lg" class="pb-16 pt-4 md:pt-8 lg:pb-24">
       <!-- O espaço acima do campo é padding (margem colapsaria com o wrapper) -->
       <div class="relative pt-24 sm:pt-32 lg:pt-24">
@@ -34,7 +34,7 @@
           <h1
             class="text-balance text-[2.5rem] font-medium leading-[0.95] tracking-[-0.045em] text-text sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.25rem]"
           >
-            Seu cliente está pesquisando. Faça ele encontrar você.<span
+            Consultoria SEO para o seu negócio ser encontrado no Google<span
               class="lp-caret"
               aria-hidden="true"
             />
@@ -43,20 +43,20 @@
       </div>
 
       <div class="mt-10 grid gap-8 md:mt-12 lg:grid-cols-12 lg:gap-10">
-        <p class="max-w-xl text-lg text-text-muted md:text-xl lg:col-span-6">
-          Sou o Pedro, desenvolvedor full stack, e você fala direto comigo. Eu
-          encontro o que está travando seu site nas buscas e coloco a mão no
-          código para corrigir, no Google e nas IAs que hoje também respondem
-          ao seu cliente.
+        <p class="max-w-xl text-lg text-text-muted max-lg:order-2 md:text-xl lg:col-span-6">
+          Quando alguém procura no Google o que você vende, seu site precisa
+          aparecer. Eu analiso o seu e aponto o que melhorar. Se quiser, eu
+          mesmo faço as mudanças.
         </p>
 
-        <div class="lg:col-span-5 lg:col-start-8">
-          <LandingWhatsapp location="hero">
+        <div class="max-lg:order-1 lg:col-span-5 lg:col-start-8">
+          <!-- No celular o botão é o que flutua embaixo; aqui fica só a explicação -->
+          <LandingWhatsapp location="hero" class="max-md:hidden">
             Quero meu diagnóstico gratuito
           </LandingWhatsapp>
-          <p class="mt-4 max-w-sm text-sm text-text-muted">
-            Você me manda o site no WhatsApp e eu respondo com 3 pontos de
-            melhoria.
+          <p class="mt-4 max-w-sm text-sm text-text-muted max-md:mt-0 max-md:text-base">
+            Grátis, pelo WhatsApp e direto comigo. Você manda o site e eu
+            respondo com 3 pontos de melhoria.
           </p>
         </div>
       </div>

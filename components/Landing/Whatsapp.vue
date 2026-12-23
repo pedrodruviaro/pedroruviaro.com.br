@@ -10,7 +10,7 @@ import { trackWhatsappClick } from "~/utils/attribution"
 const props = withDefaults(
   defineProps<{
     location: WhatsappLocation
-    variant?: "primary" | "inverse"
+    variant?: "primary" | "inverse" | "accent"
     block?: boolean
   }>(),
   { variant: "primary", block: false },
