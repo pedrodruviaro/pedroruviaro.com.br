@@ -133,9 +133,13 @@ export function useLandingMotion(
 
           // Matar um tween ainda não iniciado (gatilho único) impede o revert de
           // desfazer o `set` inicial: limpa à mão para nada ficar escondido.
+          // Sem alvos (seção que não usa revealUp), não chama: o GSAP avisa
+          // "target not found" com uma lista vazia.
           return () => {
-            gsap.killTweensOf(tracked)
-            gsap.set(tracked, { clearProps: "opacity,transform" })
+            if (tracked.length) {
+              gsap.killTweensOf(tracked)
+              gsap.set(tracked, { clearProps: "opacity,transform" })
+            }
             cleanup?.()
           }
         },
