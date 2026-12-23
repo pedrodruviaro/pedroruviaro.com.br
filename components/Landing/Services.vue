@@ -36,10 +36,18 @@ const services = [
 // ocupando a linha inteira
 const span = (index: number) =>
   index < 3 ? "lg:col-span-2" : "lg:col-span-3"
+
+// Entrada: o título sobe e os cards entram por linha (os que chegam juntos se
+// escalonam). Só o <li> se move: o preenchimento do hover é outro transform.
+const root = ref<HTMLElement>()
+useLandingMotion(root, ({ q, revealUp }) => {
+  revealUp(q("h2"))
+  revealUp(q(".lp-card"), { start: "top 88%" })
+})
 </script>
 
 <template>
-  <section class="py-24 lg:py-40">
+  <section ref="root" class="py-24 lg:py-40">
     <BaseContainer size="lg">
       <h2
         class="max-w-3xl text-balance text-4xl font-medium leading-[1] tracking-[-0.035em] text-text md:text-6xl"

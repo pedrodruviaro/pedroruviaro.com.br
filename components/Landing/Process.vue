@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { vInview } from "~/utils/inview"
-
 // Como funciona: o que acontece depois do clique, contado como uma conversa,
 // com visual próprio (transcrição tipográfica, cantos secos). Cada mensagem
-// surge ao entrar na tela; no desktop, quando entram juntas, saem em
-// sequência. Vem logo depois da faixa escura de IAs, por isso sem filete no topo.
+// sobe ao entrar na tela (useLandingMotion); as que entram juntas saem em
+// sequência, como uma conversa. Só movimento vertical: as duas vozes não
+// "chegam" de lados opostos. Vem logo depois da faixa escura de IAs, por isso
+// sem filete no topo.
 // Sem botão aqui: o CTA fica no header fixo (md+) ou no botão flutuante (celular).
 // A coluna do título é sticky abaixo do header fixo (top-28).
 const messages = [
@@ -16,10 +16,16 @@ const messages = [
     text: "A gente combina o que fazer. Se preferir parar, sem problema.",
   },
 ] as const
+
+const root = ref<HTMLElement>()
+useLandingMotion(root, ({ q, revealUp }) => {
+  revealUp(q("h2"))
+  revealUp(q(".lp-msg"), { stagger: 0.25, duration: 0.7 })
+})
 </script>
 
 <template>
-  <section class="py-24 lg:py-40">
+  <section ref="root" class="py-24 lg:py-40">
     <BaseContainer size="lg" class="grid gap-14 lg:grid-cols-12 lg:gap-10">
       <div class="lg:col-span-4">
         <div class="lg:sticky lg:top-28">
@@ -34,16 +40,14 @@ const messages = [
       <div class="lg:col-span-7 lg:col-start-6">
         <ol class="space-y-5 md:space-y-6">
           <li
-            v-for="(message, index) in messages"
+            v-for="message in messages"
             :key="message.text"
-            v-inview="0.8"
             class="lp-msg max-w-[88%] md:max-w-[75%]"
             :class="
               message.from === 'pedro'
                 ? 'ml-auto border-l-2 border-accent bg-surface p-5 md:p-6'
                 : 'border border-border/60 p-5 md:p-6'
             "
-            :style="{ '--i': index }"
           >
             <p class="microcopy flex items-center gap-2 text-text-muted">
               <span
@@ -62,23 +66,3 @@ const messages = [
     </BaseContainer>
   </section>
 </template>
-
-<style scoped>
-@media (prefers-reduced-motion: no-preference) {
-  .lp-msg {
-    transition:
-      opacity 0.6s ease,
-      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .lp-msg[data-inview="out"] {
-    opacity: 0;
-    transform: translateY(1.5rem);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
-  .lp-msg {
-    transition-delay: calc(var(--i) * 0.35s);
-  }
-}
-</style>

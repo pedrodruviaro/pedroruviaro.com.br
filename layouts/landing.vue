@@ -50,13 +50,20 @@ onBeforeUnmount(() => observer?.disconnect())
       <div
         class="lp-header-bar mx-auto flex h-16 w-full max-w-[100rem] items-center justify-between gap-4 rounded-lg px-4 md:h-20 md:px-6 lg:px-8"
       >
-        <div class="flex items-center gap-2.5">
-          <LogoMark size="sm" class="max-sm:hidden" />
-          <span class="whitespace-nowrap text-sm font-medium uppercase tracking-tight text-text sm:text-base">Pedro Ruviaro</span>
+        <div class="lp-enter-drop flex items-center gap-2.5">
+          <LogoMark size="sm" />
+          <span
+            class="whitespace-nowrap text-sm font-medium uppercase tracking-tight text-text sm:text-base"
+            >Pedro Ruviaro</span
+          >
         </div>
         <!-- Só do md em diante: no celular o botão é o que flutua embaixo.
              Sempre visível, inclusive junto do botão da seção final -->
-        <LandingWhatsapp location="header" class="max-md:hidden">
+        <LandingWhatsapp
+          location="header"
+          class="lp-enter-drop max-md:hidden"
+          style="--lp-delay: 0.08s"
+        >
           Quero meu diagnóstico gratuito
         </LandingWhatsapp>
       </div>
@@ -103,6 +110,51 @@ onBeforeUnmount(() => observer?.disconnect())
 </template>
 
 <style>
+/* Entrada da primeira dobra (header e hero). Só CSS, de propósito: começa no
+   primeiro paint, sem esperar o JS (que no 4G chega segundos depois), e não
+   esconde nada do servidor para sempre: a animação sempre termina. O fill
+   `backwards` só vale antes e durante a animação; depois o elemento volta
+   aos próprios estilos (o `v-magnetic` do botão continua mandando no
+   transform). `lp-enter-lift` não mexe na opacidade: é para o H1, que é o
+   LCP e precisa ser pintado já no primeiro quadro. Atraso por `--lp-delay`. */
+@media (prefers-reduced-motion: no-preference) {
+  .lp-enter-drop {
+    animation: lp-enter-drop 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--lp-delay, 0s) backwards;
+  }
+  .lp-enter-lift {
+    animation: lp-enter-lift 1s cubic-bezier(0.22, 1, 0.36, 1) var(--lp-delay, 0s) backwards;
+  }
+  .lp-enter-rise {
+    animation: lp-enter-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--lp-delay, 0s) backwards;
+  }
+  .lp-enter-wipe {
+    animation: lp-enter-wipe 1.1s cubic-bezier(0.65, 0, 0.35, 1) var(--lp-delay, 0s) backwards;
+  }
+}
+
+@keyframes lp-enter-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
+@keyframes lp-enter-lift {
+  from {
+    transform: translateY(1.5rem);
+  }
+}
+@keyframes lp-enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+@keyframes lp-enter-wipe {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
 /* v-inview (utils/inview.ts): o estado inicial é aplicado sem transição */
 [data-inview-init],
 [data-inview-init] * {

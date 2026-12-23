@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { vInview } from "~/utils/inview"
-
 // Final: bloco escuro que entra do tamanho do container (max-w-6xl) e se
-// expande até as bordas quando o topo passa do meio da tela; em seguida o
-// título, o texto e o CTA sobem. No fundo, duas faixas de buscas passam em
-// sentidos opostos (o "seu cliente pesquisando" do título). As buscas são
-// exemplos genéricos, decorativos (aria-hidden), e ficam dentro da mesma
-// camada recortada do fundo, então nunca vazam para fora do bloco.
+// expande até as bordas acompanhando a rolagem (scrub); quando o bloco já
+// ocupa boa parte da tela, o título, o texto e o CTA sobem de uma vez (sem
+// scrub: o CTA nunca fica preso meio transparente). No fundo, duas faixas de
+// buscas passam em sentidos opostos (o "seu cliente pesquisando" do título) e
+// aceleram com a rolagem. As buscas são exemplos genéricos, decorativos
+// (aria-hidden), e ficam dentro da mesma camada recortada do fundo, então
+// nunca vazam para fora do bloco.
 // Sem JS ou com menos movimento: tudo já no estado final e as faixas paradas.
 const queries = [
   "consultoria seo perto de mim",
@@ -22,28 +22,75 @@ const queries = [
 ]
 const rows = [queries.slice(0, 5), queries.slice(5)]
 
-// As faixas só correm com a seção na tela
+// Margem do bloco antes de expandir: a do container max-w-6xl (72rem), no
+// mínimo 12px, e 24px em cima e embaixo
+const CONTAINER = 1152
+
 const root = ref<HTMLElement>()
-const playing = ref(false)
-let observer: IntersectionObserver | undefined
+useLandingMotion(root, ({ gsap, ScrollTrigger, root: section, q, revealUp }) => {
+  // Expansão presa à rolagem. Scrub é idempotente: também vale num reload
+  // com a seção já na tela ou acima dela. O inset lateral é calculado em px
+  // (o GSAP não interpola `calc()`) e refeito a cada refresh.
+  const clip = q(".lp-final-clip")[0]
+  if (clip) {
+    const side = () => Math.max(12, (section.clientWidth - CONTAINER) / 2)
+    gsap.fromTo(
+      clip,
+      { clipPath: () => `inset(24px ${side()}px 24px ${side()}px round 6px)` },
+      {
+        clipPath: "inset(0px 0px 0px 0px round 0px)",
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top bottom",
+          end: "top 25%",
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
+      },
+    )
+  }
 
-onMounted(() => {
-  if (!root.value || !("IntersectionObserver" in window)) return
-  observer = new IntersectionObserver(([entry]) => {
-    playing.value = !!entry?.isIntersecting
+  // Textos e CTA: um gatilho só, quando o topo do bloco passa de 45% da tela
+  revealUp(q(".lp-final-item"), { trigger: section, start: "top 45%", stagger: 0.12 })
+
+  // Faixas: duas cópias por trilho, andar 50% fecha o laço sem pulo. A de
+  // baixo corre no sentido oposto. Só tocam com a seção na tela.
+  const loops = q(".lp-final-track").map((track, i) =>
+    i % 2
+      ? gsap.fromTo(track, { xPercent: -50 }, { xPercent: 0, duration: 70, ease: "none", repeat: -1, paused: true })
+      : gsap.to(track, { xPercent: -50, duration: 60, ease: "none", repeat: -1, paused: true }),
+  )
+  if (!loops.length) return
+
+  ScrollTrigger.create({
+    trigger: section,
+    start: "top bottom",
+    end: "bottom top",
+    onToggle: (self) => loops.forEach((loop) => (self.isActive ? loop.play() : loop.pause())),
+    // A velocidade da rolagem acelera as faixas (até 3×), sem inverter o
+    // sentido, e elas voltam ao ritmo normal devagar
+    onUpdate: (self) => {
+      const boost = Math.min(Math.abs(self.getVelocity()) / 400, 2)
+      loops.forEach((loop) =>
+        gsap.to(loop, {
+          timeScale: 1 + boost,
+          duration: 0.25,
+          overwrite: true,
+          onComplete: () => {
+            gsap.to(loop, { timeScale: 1, duration: 1.4, ease: "power2.out" })
+          },
+        }),
+      )
+    },
   })
-  observer.observe(root.value)
 })
-
-onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
   <section
     ref="root"
-    v-inview="{ rootMargin: '0px 0px -45% 0px' }"
-    class="lp-final relative isolate flex min-h-[100svh] items-center py-40 text-bg"
-    :class="{ 'is-playing': playing }"
+    class="relative isolate flex min-h-[100svh] items-center py-40 text-bg"
   >
     <!-- Camada recortada: fundo + faixas de busca -->
     <div
@@ -57,10 +104,7 @@ onBeforeUnmount(() => observer?.disconnect())
         :class="r === 0 ? 'top-16 md:top-20' : 'bottom-16 md:bottom-20'"
       >
         <!-- Duas cópias: o trilho anda metade da largura e recomeça sem salto -->
-        <div
-          class="lp-final-track flex w-max"
-          :class="{ 'lp-final-track--reverse': r === 1 }"
-        >
+        <div class="lp-final-track flex w-max">
           <div
             v-for="copy in 2"
             :key="copy"
@@ -128,56 +172,5 @@ onBeforeUnmount(() => observer?.disconnect())
     black 88%,
     transparent
   );
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  /* O estado final é um inset zerado, não `none`: entre `inset()` e `none`
-     o navegador não interpola e o bloco pularia direto para a tela cheia */
-  .lp-final-clip {
-    clip-path: inset(0px 0px 0px 0px round 0px);
-    transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  .lp-final[data-inview="out"] .lp-final-clip {
-    clip-path: inset(1.5rem max(0.75rem, calc((100% - 72rem) / 2)) round 6px);
-  }
-
-  /* Textos sobem depois que a expansão começa */
-  .lp-final-item {
-    transition:
-      opacity 0.8s ease,
-      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .lp-final-item:nth-child(1) {
-    transition-delay: 0.45s;
-  }
-  .lp-final-item:nth-child(2) {
-    transition-delay: 0.6s;
-  }
-  .lp-final-item:nth-child(3) {
-    transition-delay: 0.75s;
-  }
-  .lp-final[data-inview="out"] .lp-final-item {
-    opacity: 0;
-    transform: translateY(1.5rem);
-  }
-
-  /* Faixas: correm só com a seção na tela */
-  .lp-final-track {
-    animation: lp-final-marquee 60s linear infinite;
-    animation-play-state: paused;
-  }
-  .lp-final-track--reverse {
-    animation-direction: reverse;
-    animation-duration: 70s;
-  }
-  .lp-final.is-playing .lp-final-track {
-    animation-play-state: running;
-  }
-}
-
-@keyframes lp-final-marquee {
-  to {
-    transform: translateX(-50%);
-  }
 }
 </style>

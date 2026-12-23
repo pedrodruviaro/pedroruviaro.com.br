@@ -100,12 +100,23 @@ const onTap = (event: PointerEvent) => {
   if (event.pointerType === "mouse") return
   active.value = ((active.value ?? -1) + 1) % cards.length
 }
+
+// Entrada da coluna de texto (título, parágrafo, cada empresa e a legenda).
+// O monte de cards não entra aqui: o transform deles é do CSS (repouso,
+// leque e destaque) e o v-inview abre o leque no celular.
+const root = ref<HTMLElement>()
+useLandingMotion(root, ({ q, revealUp }) => {
+  revealUp(q(".lp-exp-text > h2, .lp-exp-text > p, .lp-exp-text li"), {
+    stagger: 0.06,
+    start: "top 80%",
+  })
+})
 </script>
 
 <template>
-  <section class="py-24 lg:py-40">
+  <section ref="root" class="py-24 lg:py-40">
     <BaseContainer size="lg" class="grid items-center gap-16 lg:grid-cols-12 lg:gap-10">
-      <div class="lg:col-span-5">
+      <div class="lp-exp-text lg:col-span-5">
         <h2
           class="text-balance text-4xl font-medium leading-[1] tracking-[-0.035em] text-text md:text-6xl"
         >
