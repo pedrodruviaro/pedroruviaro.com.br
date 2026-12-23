@@ -19,5 +19,11 @@ export default defineNuxtPlugin((nuxtApp) => {
     nuxtApp.hook("page:finish", () => {
       loadMotion().then(({ ScrollTrigger }) => ScrollTrigger.refresh())
     })
+
+    // A troca da fonte de fallback pela Inter muda a altura dos blocos de
+    // texto: recalcula uma vez quando ela chega.
+    document.fonts?.ready.then(() =>
+      loadMotion().then(({ ScrollTrigger }) => ScrollTrigger.refresh()),
+    )
   }
 })
