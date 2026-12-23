@@ -26,7 +26,7 @@ const pairs = [
 <template>
   <section class="py-24 lg:py-32">
     <BaseContainer size="lg">
-      <div v-inview="0.5" class="lp-title-wrap">
+      <div v-inview="{ threshold: 0.5, pending: true }" class="lp-title-wrap">
         <h2
           class="lp-hollow text-[2.4rem] font-medium leading-[0.95] tracking-[-0.045em] text-text sm:text-6xl lg:text-[5.25rem] xl:text-[6rem]"
         >
@@ -88,11 +88,49 @@ const pairs = [
 
   @media (prefers-reduced-motion: no-preference) {
     .lp-hollow {
-      transition: background-size 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s;
+      transition: background-size 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.3s;
     }
-    .lp-title-wrap[data-inview="out"] .lp-hollow {
+    .lp-title-wrap[data-inview="out"] .lp-hollow,
+    html.js .lp-title-wrap[data-inview="pending"] .lp-hollow {
       background-size: 0% 100%;
     }
+    html.js .lp-title-wrap[data-inview="pending"] .lp-hollow {
+      animation: lp-hollow-failsafe 0.01s 3s forwards;
+    }
+  }
+}
+
+@keyframes lp-hollow-failsafe {
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+/* O título também sobe e aparece. Ele é `v-inview` pendente: o servidor já o
+   marca `pending` (no celular ele aparece logo abaixo do hero na abertura e
+   entra como o último passo da entrada). Esse estado só vale com JS ativo, e o
+   failsafe (no próprio wrap, é o que o v-inview confere) mostra tudo em 3s se
+   o JS não chegar. */
+@media (prefers-reduced-motion: no-preference) {
+  .lp-title-wrap {
+    transition:
+      opacity 0.8s ease,
+      transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lp-title-wrap[data-inview="out"],
+  html.js .lp-title-wrap[data-inview="pending"] {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  html.js .lp-title-wrap[data-inview="pending"] {
+    animation: lp-title-failsafe 0.01s 3s forwards;
+  }
+}
+
+@keyframes lp-title-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
