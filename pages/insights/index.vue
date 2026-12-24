@@ -17,7 +17,6 @@ const { data: totalCount } = await useAsyncData("notes-count", () =>
   queryCollection("insights").count(),
 )
 
-// Refaz a consulta sempre que ?page= muda (SSR na primeira página, depois no cliente).
 const { data: notes } = await useAsyncData(
   "notes",
   () =>
@@ -32,8 +31,7 @@ const { data: notes } = await useAsyncData(
 
 const numOfPages = computed(() => Math.ceil((totalCount.value ?? 0) / LIMIT))
 
-// Ao trocar de página volta ao topo: com um offset fixo o título gigante
-// ficava cortado debaixo do header.
+// Topo, e não um offset fixo, que cortava o título debaixo do header
 const { y } = useWindowScroll()
 watch(currentPage, () => {
   y.value = 0

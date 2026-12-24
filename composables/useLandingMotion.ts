@@ -2,18 +2,9 @@ import type { Ref } from "vue"
 import { loadMotion, prefersReducedMotion, type Motion } from "~/utils/motion"
 
 /**
- * Animações GSAP da landing /consultoria-seo. Cada seção chama
- * `useLandingMotion(root, setup)` e cria seus tweens dentro de `setup`.
- *
- * Diferente do `v-reveal` do resto do site, nada sai escondido do servidor:
- * o HTML é o estado final e só o que está abaixo da dobra no momento da
- * montagem recebe o estado inicial (`below`). Assim o hero e um reload no
- * meio da página nunca piscam, e no 3G nada depende do JS para aparecer.
- *
- * Tudo roda dentro de um `gsap.matchMedia()` com escopo na seção: com menos
- * movimento nada é criado, e trocar a preferência (ou cruzar o `lg`) com a
- * página aberta reverte tudo e roda `setup` de novo. No unmount, `revert()`
- * mata tweens e ScrollTriggers e limpa os estilos inline.
+ * O HTML do servidor é o estado final: só o que está abaixo da dobra na montagem
+ * recebe estado inicial, para nada piscar nem depender do JS. Trocar a preferência
+ * de movimento (ou cruzar o `lg`) reverte tudo e roda `setup` de novo.
  */
 
 /** Mesmas curvas das transições CSS da landing */
@@ -30,18 +21,13 @@ export interface RevealUpOptions {
   /** `start` do ScrollTrigger (padrão `top 85%`) */
   start?: string
   duration?: number
-  /**
-   * Um gatilho só para todos os alvos (entram juntos, escalonados). Sem ele,
-   * `ScrollTrigger.batch`: cada um entra quando chega na tela, e os que
-   * chegam juntos (uma linha de cards) se escalonam entre si.
-   */
+  /** Um gatilho para todos os alvos. Sem ele, cada um entra ao chegar na tela (`batch`). */
   trigger?: Element
 }
 
 export interface LandingMotion extends Motion {
   root: HTMLElement
   isDesktop: boolean
-  /** Elementos do escopo da seção, em ordem de documento */
   q: <T extends Element = HTMLElement>(selector: string) => T[]
   /** Está abaixo da tela agora? Só esses recebem estado inicial. */
   below: (el: Element) => boolean
@@ -126,8 +112,7 @@ export function useLandingMotion(
               revealUp,
             })
           } catch {
-            // Falha no meio da montagem: reverte o que já foi criado (fora
-            // desta chamada) e o conteúdo fica no estado final do servidor.
+            // Falha na montagem: reverte o que já foi criado
             queueMicrotask(() => mm?.revert())
           }
 

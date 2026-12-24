@@ -2,10 +2,8 @@
 import type { ComponentPublicInstance } from "vue"
 import { loadMotion, prefersReducedMotion } from "~/utils/motion"
 
-// Entrada do hero: as letras do nome sobem de dentro de uma máscara e o selo
-// gira até a posição. O servidor já marca os dois com `data-reveal="pending"`
-// (escondidos pelo CSS enquanto o JS não chega); aqui o atributo é liberado
-// no instante em que o GSAP assume o estado inicial, ou em qualquer falha.
+// O servidor marca título e selo como `pending`; o atributo é liberado quando o
+// GSAP assume, ou em qualquer falha.
 const title = ref<ComponentPublicInstance | null>(null)
 const badge = ref<ComponentPublicInstance | null>(null)
 

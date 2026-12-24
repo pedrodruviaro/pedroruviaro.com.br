@@ -1,8 +1,4 @@
-/**
- * Blocos da página /portfolio, na ordem em que aparecem. A chave é o campo
- * `group` do frontmatter (ver content.config.ts); bloco sem projeto não é
- * renderizado.
- */
+/** Blocos de /portfolio, na ordem. A chave é o `group` do frontmatter. */
 export const portfolioGroups = [
   {
     key: "sistemas",
@@ -24,7 +20,6 @@ export const portfolioGroups = [
   },
 ] as const
 
-/** Rótulo de cada `origin` do frontmatter, mostrado no card */
 export const portfolioOrigins = {
   migrate: "Migrate",
   bowe: "Bowe",

@@ -1,9 +1,4 @@
 <script setup lang="ts">
-/**
- * Selo circular do hero: a marca (`/>` no accent) com um anel de texto
- * girando devagar em volta. Decorativo, então fica fora da árvore de
- * acessibilidade. A rotação para em `prefers-reduced-motion`.
- */
 // Id único por instância: o <textPath> referencia o caminho pelo id.
 const pathId = `badge-ring-${useId()}`
 </script>

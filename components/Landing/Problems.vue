@@ -1,21 +1,12 @@
 <script setup lang="ts">
 import { fontsReady, loadSvgMotion } from "~/utils/motion"
 
-// Dores: três frases que o dono do negócio reconhece, cada uma com a resposta
-// e uma cena em SVG. Uma linha verde só atravessa as três cenas: a seção fica
-// fixa (pin) e a rolagem leva cada cena da dor à solução.
-//   1. campo de busca: a pesquisa é digitada e "Seu site" entra em 2º lugar;
-//   2. caminho único "Indicação" até "Seu site": surgem Google, Bing e IA;
-//   3. novelo cercado de jargão: desfaz-se na pauta do que foi feito.
+// Uma linha verde atravessa as três cenas: a seção fica fixa (pin) e a rolagem
+// leva cada uma da dor à solução. O HTML do servidor é o estado final, empilhado;
+// só com movimento o script liga `anim` e monta o estado inicial.
 //
-// O HTML do servidor é o estado final: as três dores empilhadas e resolvidas.
-// Sem JS ou com menos movimento fica assim (sem pin). Com movimento, o script
-// liga a classe `anim` na raiz (as três cenas passam a ocupar o mesmo lugar)
-// e monta o estado inicial. Tudo é revertido ao desmontar.
-//
-// Os três SVGs têm o mesmo viewBox e a mesma posição. A linha de uma cena
-// sempre vira a reta RETA antes da troca, e a da próxima começa nessa mesma
-// reta: é isso que faz parecer uma linha só.
+// Os SVGs têm o mesmo viewBox, e cada cena termina e começa na mesma reta (RETA):
+// é isso que faz parecer uma linha só.
 const scenes = [
   {
     pain: "Meu concorrente aparece no Google e eu não.",
@@ -31,9 +22,7 @@ const scenes = [
   },
 ] as const
 
-/** Forma de passagem entre as cenas */
 const RETA = "M0 240H640"
-/** O caminho da indicação, já reto, na altura da reta */
 const INDICACAO = "M150 240H430"
 
 /** Curva embolada: entra pela esquerda na reta e sai pela direita nela */
@@ -114,7 +103,6 @@ useLandingMotion(root, ({ gsap, ScrollTrigger, SplitText, root: el, below }) => 
       gsap.set(cursor, { x: 62 + (tecla.n ? busca.getComputedTextLength() : 0) })
     }
 
-    // Pessoas chegando por cada canal (círculos criados aqui, removidos no undo)
     const gente = one<SVGGElement>(".gente")
     const accent = token("--accent")
     const bg = token("--bg")
@@ -152,7 +140,6 @@ useLandingMotion(root, ({ gsap, ScrollTrigger, SplitText, root: el, below }) => 
     const jargao = one(".jargao")
     const claro = all(".claro text")
 
-    // ---------- estado inicial: a dor ----------
     gsap.set(dores.slice(1), { opacity: 0 })
     gsap.set(fala.slice(1).flatMap((s) => s.words), { opacity: 0, y: 18 })
     gsap.set(resp.flatMap((s) => s.words), { opacity: 0, y: 12 })
@@ -170,9 +157,7 @@ useLandingMotion(root, ({ gsap, ScrollTrigger, SplitText, root: el, below }) => 
     gsap.set([base, ...novas.map((o) => o.el)], { scale: 0, transformOrigin: "50% 50%" })
     gsap.set(claro, { opacity: 0, y: 14 })
 
-    // ---------- entrada, uma vez, quando a seção aparece ----------
-    // Só no que ainda está abaixo da tela (como no resto da landing): o que
-    // já está à vista ao montar não some para entrar de novo.
+    // Só se ainda está abaixo da tela: o que já está à vista não some para entrar
     const intro = gsap.timeline({
       defaults: { ease: "power3.out" },
       scrollTrigger: { trigger: section, start: "top 70%", once: true },
@@ -186,9 +171,7 @@ useLandingMotion(root, ({ gsap, ScrollTrigger, SplitText, root: el, below }) => 
     entra([one(".entrada")], { opacity: 0, y: 30, duration: 0.7 }, 0.9)
     entra([quotes[0]!], { opacity: 0, y: 20, duration: 0.7 }, 0.5)
 
-    // ---------- rolagem ----------
-    // scrub .7, 4,5 telas e o snap `labelsDirectional` sem inércia: sem isso
-    // o snap pula cenas.
+    // scrub .7, 4,5 telas e snap sem inércia: fora disso o snap pula cenas
     const tl = gsap.timeline({
       defaults: { ease: "power2.inOut", duration: 1 },
       scrollTrigger: {
@@ -217,7 +200,6 @@ useLandingMotion(root, ({ gsap, ScrollTrigger, SplitText, root: el, below }) => 
         .to(quotes[i]!, { color: muted }, at)
         .to(resp[i]!.words, { opacity: 1, y: 0, duration: 0.5, stagger: 0.04, ease: "power2.out" }, at)
 
-    // Cena i -> reta -> cena i+1
     const passa = (i: number, dor: string, at: number) => {
       const resto = Array.from(svg[i]!.children).filter((e) => e !== fio[i])
       tl.to(resto, { opacity: 0, duration: 0.6 }, at)
@@ -293,8 +275,7 @@ useLandingMotion(root, ({ gsap, ScrollTrigger, SplitText, root: el, below }) => 
     el.classList.remove("anim")
   }
 
-  // Monta depois da fonte final (larguras do texto, cursor da busca) e dos
-  // plugins de SVG. Se a seção desmontar antes, não monta nada.
+  // Espera a fonte final (larguras do texto) e os plugins de SVG
   Promise.all([fontsReady(), loadSvgMotion()])
     .then(() => {
       if (!alive || !el.isConnected) return
@@ -303,7 +284,6 @@ useLandingMotion(root, ({ gsap, ScrollTrigger, SplitText, root: el, below }) => 
       try {
         ctx.add(build)
       } catch {
-        // Falhou no meio: volta para as dores empilhadas, sem pin
         teardown()
         ScrollTrigger.refresh()
       }
@@ -466,7 +446,6 @@ useLandingMotion(root, ({ gsap, ScrollTrigger, SplitText, root: el, below }) => 
   overflow: visible;
 }
 
-/* ---------- SVG ---------- */
 .fio {
   fill: none;
   stroke: rgb(var(--accent));
@@ -497,7 +476,6 @@ svg .grande {
   font-size: 38px;
   font-weight: 600;
 }
-/* Resultados dos concorrentes: tons do --border (não são cinzas novos) */
 .soft {
   fill: rgb(var(--border) / 0.3);
 }
@@ -526,8 +504,7 @@ svg .grande {
   fill: rgb(var(--text));
 }
 
-/* ---------- modo animado: as três dores ocupam o mesmo lugar ----------
-   `anim` é ligada pelo script na raiz do componente (por fora do pin-spacer) */
+/* Modo animado: `anim` é ligada pelo script na raiz, por fora do pin-spacer */
 .anim .dores {
   height: 100vh;
   height: 100svh;

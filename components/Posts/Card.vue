@@ -11,9 +11,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <!-- O card inteiro é clicável pelo link do título (`after:absolute
-       after:inset-0` estica a área), e a tag é um segundo link por cima dele
-       (`z-10`): dois <a> não podem ficar um dentro do outro. -->
+  <!-- Clicável pelo link do título esticado; a tag fica por cima (`z-10`), sem <a> dentro de <a> -->
   <li
     class="group relative grid items-center gap-x-8 gap-y-4 border-b border-border/40 py-6 md:grid-cols-[1fr_auto] lg:py-7"
   >

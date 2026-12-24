@@ -1,14 +1,9 @@
 <script setup lang="ts">
-/**
- * Botão retangular da referência: escuro (primário) ou cinza claro
- * (secundário), com a seta ↗ opcional alinhada à direita. Vira `NuxtLink`
- * quando recebe `to`, e `button` nos demais casos.
- */
+/** Vira `NuxtLink` quando recebe `to`; senão, `button`. */
 const props = withDefaults(
   defineProps<{
     to?: string | Record<string, unknown>
     variant?: "primary" | "secondary" | "inverse" | "accent"
-    /** Seta ↗ no fim do botão */
     arrow?: boolean
     /** Ocupa a largura toda, com o rótulo à esquerda e a seta à direita */
     block?: boolean
@@ -31,9 +26,7 @@ const variantClasses = {
   secondary: "bg-surface text-text hover:bg-text hover:text-bg",
   // Para fundos escuros (footer)
   inverse: "bg-bg text-text hover:bg-accent hover:text-accent-fg",
-  // Verde da marca como fundo do botão. Usa o tom escuro (accent-dark): o branco
-  // sobre o accent normal dá só 3,6:1, abaixo do AA (4,5:1) para texto pequeno;
-  // sobre o accent-dark dá 5,25:1
+  // accent-dark: branco sobre o accent normal não passa no AA (3,6:1)
   accent: "bg-accent-dark text-accent-fg hover:bg-text",
 }
 

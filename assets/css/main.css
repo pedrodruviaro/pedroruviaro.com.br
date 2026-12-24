@@ -3,38 +3,23 @@
 @tailwind utilities;
 
 @layer base {
-  /* ----------------------------------------------------------------
-     Design tokens. Paleta neutra (branco, grafite, cinza) com um único
-     accent, #5F935D. O site é exclusivamente light: não existe tema
-     escuro, variante `.dark` nem media query de prefers-color-scheme.
-     Triplets RGB para suportar alpha via Tailwind (rgb(var(--x) / a)).
-     ---------------------------------------------------------------- */
+  /* Triplets RGB, para o Tailwind aplicar alpha (rgb(var(--x) / a)). Só tema claro. */
   :root {
-    /* Fundo global: branco chapado */
     --bg: 248 248 248; /* #F8F8F8 */
-    /* Cinza claro derivado: faixas de seção, placeholders de imagem e o
-       botão secundário. Não está na paleta base, é o degrau entre o branco
-       e o cinza #AEAEAE. */
+    /* Faixas de seção, placeholders de imagem e botão secundário */
     --surface: 244 244 244; /* #F4F4F4 */
-    /* Filetes e bordas. Também é o texto secundário SOBRE O FUNDO ESCURO
-       (footer): sobre o branco ele tem contraste ~2.3:1 e não serve para
-       texto. */
+    /* Filetes. Como texto, só sobre fundo escuro: no branco o contraste é ~2.3:1 */
     --border: 174 174 174; /* #AEAEAE */
 
-    /* Tinta: grafite. Texto, botão primário e o fundo invertido do footer. */
     --text: 28 28 28; /* #1C1C1C */
     /* Texto secundário sobre o branco (~6.5:1, passa no WCAG AA). */
     --text-muted: 94 94 94; /* #5E5E5E */
 
-    /* Accent: logo, links, foco, hover do botão primário e marcadores.
-       Usado com parcimônia: é a única cor do site. */
     --accent: 95 147 93; /* #5F935D */
     --accent-dark: 76 118 74; /* #4C764A */
-    /* Texto sobre accent */
     --accent-fg: 255 255 255; /* #FFFFFF */
 
-    /* Erro: só para validação de formulário (borda, mensagem, aviso de falha).
-       ~6.7:1 sobre o branco, passa no WCAG AA como texto. */
+    /* Só para erros de formulário */
     --danger: 180 35 24; /* #B42318 */
 
     color-scheme: light;
@@ -45,7 +30,6 @@
     @apply font-sans overflow-x-clip bg-bg text-text antialiased;
   }
 
-  /* Corpo de texto: 16px com entrelinha generosa (1.6) */
   body {
     @apply text-base leading-[1.6];
   }
@@ -59,44 +43,31 @@
     @apply bg-accent text-accent-fg;
   }
 
-  /* Foco visível e acessível em toda a UI interativa */
   :where(a, button, input, textarea, [tabindex]):focus-visible {
     @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg;
   }
 }
 
 @layer components {
-  /* Microcopy, navegação, tags, labels e botões: Inter medium, caixa alta
-     e espaçamento de letras ampliado. */
   .microcopy {
     @apply font-sans text-xs font-medium uppercase tracking-[0.08em];
   }
 }
 
-/* ------------------------------------------------------------------
-   Código (Shiki, tema único github-light). O `!important` é necessário
-   porque o Shiki escreve a cor de fundo inline no <pre>.
-   ------------------------------------------------------------------ */
+/* !important: o Shiki escreve a cor de fundo inline no <pre> */
 .shiki {
   background-color: rgb(var(--surface)) !important;
 }
 
-/* o Content envolve cada título do prose em um <a> de âncora: ele herda a
-   cor e o peso do título (preto) em vez da cor de link (accent) e não sublinha */
+/* O Content envolve cada título em um <a> de âncora: não deve parecer link */
 .prose :is(h1, h2, h3, h4, h5, h6) a {
   color: inherit;
   font-weight: inherit;
   text-decoration: none !important;
 }
 
-/* ------------------------------------------------------------------
-   Animações de entrada (GSAP, ver utils/motionDirectives.ts).
-   O HTML do servidor sai com `data-reveal="pending"`. O conteúdo só é
-   escondido quando o JS está ativo (`html.js`, marcado no <head>) e o
-   usuário não pediu menos movimento; a diretiva então assume o estado
-   inicial e remove o atributo. Se o JS demorar ou falhar, o `failsafe`
-   mostra tudo depois de 3s: nada fica invisível para sempre.
-   ------------------------------------------------------------------ */
+/* Entrada animada (utils/motionDirectives.ts): só esconde com JS ativo; se ele
+   falhar, o `failsafe` mostra tudo em 3s */
 @media (prefers-reduced-motion: no-preference) {
   html.js [data-reveal="pending"],
   html.js [data-reveal-group="pending"] > * {
@@ -124,7 +95,6 @@
   }
 }
 
-/* Transição de página (blur sutil) */
 .page-enter-active,
 .page-leave-active {
   transition:

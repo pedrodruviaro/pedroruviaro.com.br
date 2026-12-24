@@ -1,13 +1,6 @@
 <script setup lang="ts">
-// Final: bloco escuro que entra do tamanho do container (max-w-6xl) e se
-// expande até as bordas acompanhando a rolagem (scrub); quando o bloco já
-// ocupa boa parte da tela, o título, o texto e o CTA sobem de uma vez (sem
-// scrub: o CTA nunca fica preso meio transparente). No fundo, duas faixas de
-// buscas passam em sentidos opostos (o "seu cliente pesquisando" do título) e
-// aceleram com a rolagem. As buscas são exemplos genéricos, decorativos
-// (aria-hidden), e ficam dentro da mesma camada recortada do fundo, então
-// nunca vazam para fora do bloco.
-// Sem JS ou com menos movimento: tudo já no estado final e as faixas paradas.
+// O bloco expande com a rolagem (scrub); título, texto e CTA entram sem scrub,
+// para o CTA nunca ficar preso meio transparente.
 const queries = [
   "conserto de ar-condicionado perto de mim",
   "dentista que atende sábado",
@@ -22,15 +15,12 @@ const queries = [
 ]
 const rows = [queries.slice(0, 5), queries.slice(5)]
 
-// Margem do bloco antes de expandir: a do container max-w-6xl (72rem), no
-// mínimo 12px, e 24px em cima e embaixo
+// Margem antes de expandir: a do container max-w-6xl (72rem)
 const CONTAINER = 1152
 
 const root = ref<HTMLElement>()
 useLandingMotion(root, ({ gsap, ScrollTrigger, root: section, q, revealUp }) => {
-  // Expansão presa à rolagem. Scrub é idempotente: também vale num reload
-  // com a seção já na tela ou acima dela. O inset lateral é calculado em px
-  // (o GSAP não interpola `calc()`) e refeito a cada refresh.
+  // Inset em px, refeito a cada refresh: o GSAP não interpola `calc()`
   const clip = q(".lp-final-clip")[0]
   if (clip) {
     const side = () => Math.max(12, (section.clientWidth - CONTAINER) / 2)
@@ -51,11 +41,9 @@ useLandingMotion(root, ({ gsap, ScrollTrigger, root: section, q, revealUp }) => 
     )
   }
 
-  // Textos e CTA: um gatilho só, quando o topo do bloco passa de 45% da tela
   revealUp(q(".lp-final-item"), { trigger: section, start: "top 45%", stagger: 0.12 })
 
-  // Faixas: duas cópias por trilho, andar 50% fecha o laço sem pulo. A de
-  // baixo corre no sentido oposto. Só tocam com a seção na tela.
+  // Duas cópias por trilho: andar 50% fecha o laço sem pulo
   const loops = q(".lp-final-track").map((track, i) =>
     i % 2
       ? gsap.fromTo(track, { xPercent: -50 }, { xPercent: 0, duration: 70, ease: "none", repeat: -1, paused: true })
@@ -68,8 +56,7 @@ useLandingMotion(root, ({ gsap, ScrollTrigger, root: section, q, revealUp }) => 
     start: "top bottom",
     end: "bottom top",
     onToggle: (self) => loops.forEach((loop) => (self.isActive ? loop.play() : loop.pause())),
-    // A velocidade da rolagem acelera as faixas (até 3×), sem inverter o
-    // sentido, e elas voltam ao ritmo normal devagar
+    // A rolagem acelera as faixas até 3×, sem inverter o sentido
     onUpdate: (self) => {
       const boost = Math.min(Math.abs(self.getVelocity()) / 400, 2)
       loops.forEach((loop) =>
@@ -92,7 +79,6 @@ useLandingMotion(root, ({ gsap, ScrollTrigger, root: section, q, revealUp }) => 
     ref="root"
     class="relative isolate flex items-center py-28 text-bg md:min-h-[100svh] md:py-40"
   >
-    <!-- Camada recortada: fundo + faixas de busca -->
     <div
       aria-hidden="true"
       class="lp-final-clip absolute inset-0 -z-10 overflow-hidden bg-text"
@@ -103,7 +89,6 @@ useLandingMotion(root, ({ gsap, ScrollTrigger, root: section, q, revealUp }) => 
         class="lp-final-row absolute inset-x-0"
         :class="r === 0 ? 'top-10 md:top-20' : 'bottom-10 md:bottom-20'"
       >
-        <!-- Duas cópias: o trilho anda metade da largura e recomeça sem salto -->
         <div class="lp-final-track flex w-max">
           <div
             v-for="copy in 2"
@@ -149,8 +134,7 @@ useLandingMotion(root, ({ gsap, ScrollTrigger, root: section, q, revealUp }) => 
         Me manda seu site. O diagnóstico é gratuito e você só continua se quiser.
       </p>
 
-      <!-- No celular o botão é o que flutua embaixo: o bloco some para não
-           deixar o espaço vazio -->
+      <!-- No celular o botão é o flutuante -->
       <div class="lp-final-item mt-12 max-md:hidden">
         <LandingWhatsapp
           location="final"
@@ -164,7 +148,6 @@ useLandingMotion(root, ({ gsap, ScrollTrigger, root: section, q, revealUp }) => 
 </template>
 
 <style scoped>
-/* Bordas das faixas somem no fundo (a máscara usa só o alpha) */
 .lp-final-row {
   mask-image: linear-gradient(
     to right,

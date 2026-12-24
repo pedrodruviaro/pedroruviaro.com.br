@@ -32,7 +32,6 @@ const completed = computed(() =>
     as="section"
     class="[&>div]:py-12 [&>header+div]:pt-0 lg:[&>div]:py-20 lg:[&>header+div]:pt-0"
   >
-    <!-- 1. Introdução -->
     <BasePageHeader title="Gestão">
       <div class="space-y-4">
         <p>
@@ -58,7 +57,6 @@ const completed = computed(() =>
       </div>
     </BasePageHeader>
 
-    <!-- 2. Posts sobre o assunto -->
     <div>
       <div class="mb-8 flex items-end justify-between gap-4 lg:mb-10">
         <BaseTitle as="h2" size="md" label="O que venho escrevendo" />
@@ -87,7 +85,6 @@ const completed = computed(() =>
       </p>
     </div>
 
-    <!-- 3. Certificações e cursos -->
     <div>
       <BaseTitle
         as="h2"

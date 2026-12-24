@@ -1,12 +1,4 @@
-/**
- * Base do sistema de animação (GSAP).
- *
- * O GSAP só é carregado no navegador e em um chunk separado: o servidor
- * nunca o importa, e o HTML renderizado já traz todo o conteúdo visível (as
- * diretivas só o escondem via CSS enquanto o JS não chega; ver main.css).
- * Tudo que anima deve passar por `loadMotion()` e respeitar
- * `prefersReducedMotion()`.
- */
+/** Só no navegador, em chunk separado: o servidor nunca importa o GSAP. */
 import type { gsap as Gsap } from "gsap"
 import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger"
 import type { SplitText as SplitTextType } from "gsap/SplitText"
@@ -42,10 +34,7 @@ export interface SvgMotion {
 
 let svgMotion: Promise<SvgMotion> | null = null
 
-/**
- * Plugins de SVG (DrawSVG e MorphSVG), num chunk à parte: só a seção de dores
- * da landing usa, então não entram no `loadMotion()` que todas as páginas baixam.
- */
+/** Chunk à parte: só a landing usa DrawSVG e MorphSVG. */
 export function loadSvgMotion(): Promise<SvgMotion> {
   svgMotion ??= (async () => {
     const [{ gsap }, { DrawSVGPlugin }, { MorphSVGPlugin }] = await Promise.all([
@@ -59,10 +48,7 @@ export function loadSvgMotion(): Promise<SvgMotion> {
   return svgMotion
 }
 
-/**
- * Espera a fonte final (para o texto não mudar de largura no meio da
- * animação), com teto: uma fonte lenta não pode segurar a entrada da página.
- */
+/** Com teto: uma fonte lenta não pode segurar a entrada da página. */
 export const fontsReady = (): Promise<unknown> =>
   Promise.race([
     document.fonts.ready,

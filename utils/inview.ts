@@ -3,25 +3,13 @@ import { introSettled } from "~/utils/landingIntro"
 import { prefersReducedMotion } from "~/utils/motion"
 
 /**
- * `v-inview` (landing /consultoria-seo): marca o elemento com
- * `data-inview="out"` e troca para `"in"` quando ele entra na tela (uma vez).
- * O CSS de cada seção define os dois estados.
+ * `v-inview`: troca `data-inview` de `"out"` para `"in"` ao entrar na tela (uma vez).
+ * O valor é o threshold (padrão 0.25) ou `{ threshold, rootMargin, pending }`; em
+ * seções mais altas que a tela use rootMargin, pois um threshold alto nunca é atingido.
  *
- * O valor é o threshold (padrão 0.25) ou `{ threshold, rootMargin, pending }`:
- * em seções que podem ser mais altas que a tela, use um rootMargin (um
- * threshold alto nunca seria atingido).
- *
- * Sem `pending`, o HTML do servidor sai sem o atributo, que é o estado final:
- * sem JS, com menos movimento ou em qualquer falha, o conteúdo aparece
- * completo, e o que já está na tela ao montar fica parado, sem piscar.
- *
- * Com `pending: true` (o que pode aparecer logo abaixo do hero, no celular), o
- * servidor marca `"pending"`: o CSS da seção dá a ele o mesmo visual de
- * `"out"`, só com `html.js`, e um failsafe (animação CSS no próprio elemento,
- * ver Problems.vue) mostra tudo se o JS não chegar. Ao montar, o JS troca para
- * `"out"` (sem failsafe, senão ele completaria o estado antes da rolagem). Se
- * o elemento estiver na tela, entra como o último passo da entrada do hero
- * (`introSettled`), em vez de ficar parado.
+ * Sem `pending`, o servidor não marca nada: sem JS o conteúdo aparece completo. Com
+ * `pending` (o que pode estar logo abaixo do hero), ele já sai escondido, com failsafe
+ * em CSS, e entra depois do hero (`introSettled`).
  */
 const observers = new WeakMap<HTMLElement, IntersectionObserver>()
 
@@ -65,8 +53,6 @@ export const vInview: Directive<HTMLElement, InviewOptions | undefined> = {
     }
 
     if (el.getBoundingClientRect().top < window.innerHeight) {
-      // Já na tela: o pendente entra depois do hero; o resto fica como veio
-      // do servidor
       if (pending) {
         introSettled().then(() => {
           el.dataset.inview = "in"
@@ -75,9 +61,7 @@ export const vInview: Directive<HTMLElement, InviewOptions | undefined> = {
       return
     }
 
-    // Abaixo da tela. O estado inicial entra sem transição (senão o conteúdo
-    // "sairia" com fade); o atributo de init desliga as transições por um
-    // quadro. O pendente já está em "out" desde o servidor.
+    // Estado inicial sem transição, senão o conteúdo "sairia" com fade
     if (!pending) {
       el.dataset.inviewInit = ""
       el.dataset.inview = "out"

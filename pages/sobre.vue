@@ -19,7 +19,6 @@ useSeoMeta({
     <div
       class="grid gap-10 pb-16 pt-10 md:grid-cols-[16rem_1fr] md:items-start md:gap-14 md:pt-16 lg:grid-cols-[20rem_1fr] lg:gap-20 lg:pb-24"
     >
-      <!-- Perfil fixo no scroll a partir de md (o header tem h-16) -->
       <aside class="md:sticky md:top-24">
         <!-- Crachá: o nome dele é o h1 da página -->
         <CrachaBadge

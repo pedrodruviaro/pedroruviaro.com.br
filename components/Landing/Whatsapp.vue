@@ -2,11 +2,7 @@
 import { whatsappUrl, type WhatsappLocation } from "~/constants/whatsapp"
 import { trackWhatsappClick } from "~/utils/attribution"
 
-/**
- * Único tipo de CTA da landing: o BaseButton do site como link para o
- * WhatsApp, em nova aba. O clique dispara a medição sem esperar por ela (o
- * link abre normalmente). `inverse` é para fundos escuros.
- */
+/** O clique dispara a medição sem esperar por ela. `inverse`: fundos escuros. */
 const props = withDefaults(
   defineProps<{
     location: WhatsappLocation

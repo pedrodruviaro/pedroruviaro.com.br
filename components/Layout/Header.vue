@@ -5,8 +5,6 @@ import { contactEmail } from "~/constants/social"
 // "Contato" já aparece como botão no fim do header: fora da lista de links.
 const headerLinks = navLinks.filter((link) => link.to !== "/contato")
 
-// Menu mobile: abre pelo botão de hambúrguer e fecha ao navegar, no Esc ou
-// quando a tela cresce até o breakpoint em que os links ficam visíveis.
 const isOpen = ref(false)
 
 const close = () => {
@@ -20,7 +18,6 @@ onKeyStroke("Escape", () => {
   if (isOpen.value) close()
 })
 
-// Com o menu aberto a página por baixo não rola.
 watch(isOpen, (open) => {
   document.documentElement.style.overflow = open ? "hidden" : ""
 })
@@ -28,9 +25,6 @@ onBeforeUnmount(() => {
   document.documentElement.style.overflow = ""
 })
 
-// A borda inferior só aparece depois que a página começa a rolar, e a barra
-// some ao rolar para baixo e volta ao rolar para cima (ou com o menu aberto
-// e quando um link dela recebe foco).
 const { y: scrollY } = useWindowScroll()
 const isScrolled = computed(() => scrollY.value > 0)
 
@@ -46,9 +40,7 @@ watch(isDesktop, (desktop) => {
   if (desktop) close()
 })
 
-// O link ativo ganha colchetes, como na referência: `[ Início ]`. As rotas
-// internas (/insights/..., /portfolio/...) não são filhas no roteador, então
-// o match por prefixo é feito aqui, e não pelo `router-link-active`.
+// Por prefixo, e não `router-link-active`: as rotas internas não são filhas no roteador
 const isActive = (to: string) =>
   to === "/" ? route.path === "/" : route.path.startsWith(to)
 </script>
@@ -57,14 +49,12 @@ const isActive = (to: string) =>
   <header
     class="sticky top-0 z-20 border-b transition-[transform,border-color,background-color] duration-300 ease-out focus-within:translate-y-0 motion-reduce:transition-none"
     :class="[
-      // Com o menu aberto a barra acompanha o fundo escuro dele
       isOpen ? 'border-transparent bg-text' : 'bg-bg',
       !isOpen && (isScrolled ? 'border-border/40' : 'border-transparent'),
       isHidden && !isOpen ? '-translate-y-full' : 'translate-y-0',
     ]"
   >
-    <!-- Entrada: logo, navegação e hambúrguer descem em sequência (anima os
-         filhos, não o <header>, que já usa transform para esconder ao rolar). -->
+    <!-- Anima os filhos, não o <header>, que já usa transform para esconder ao rolar -->
     <BaseContainer
       v-reveal="{ group: true, y: -20 }"
       class="flex h-16 items-center justify-between gap-6"
@@ -83,7 +73,6 @@ const isActive = (to: string) =>
         >
       </NuxtLink>
 
-      <!-- Desktop: links em linha + CTA, à direita -->
       <div class="hidden items-center gap-8 md:flex">
         <nav aria-label="Principal">
           <ul class="flex items-center gap-5 lg:gap-7">
@@ -104,7 +93,6 @@ const isActive = (to: string) =>
         <BaseButton to="/contato">Contato</BaseButton>
       </div>
 
-      <!-- Mobile: duas barras que viram um X quando o menu está aberto -->
       <button
         type="button"
         class="grid h-10 w-10 place-items-center rounded transition-colors duration-200 md:hidden"
@@ -132,9 +120,7 @@ const isActive = (to: string) =>
     </BaseContainer>
   </header>
 
-  <!-- Menu mobile: tela cheia escura que se abre de cima para baixo, com os
-       links grandes, o CTA e os contatos no rodapé. Fica fora do
-       <header> porque ele tem `transform`, que prenderia o `fixed`. -->
+  <!-- Fora do <header>: o `transform` dele prenderia o `fixed` -->
   <Transition name="menu">
     <div
       v-if="isOpen"
@@ -196,8 +182,7 @@ const isActive = (to: string) =>
 </template>
 
 <style scoped>
-/* A tela abre de cima para baixo (clip-path) e os itens sobem em sequência
-   (--i define o atraso de cada um). Ao fechar, some rápido e sem escalonar. */
+/* --i define o atraso de cada item */
 .menu-enter-active,
 .menu-leave-active {
   transition: clip-path 0.55s cubic-bezier(0.76, 0, 0.24, 1);

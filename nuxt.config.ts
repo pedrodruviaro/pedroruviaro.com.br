@@ -1,7 +1,6 @@
 export default defineNuxtConfig({
   compatibilityDate: "2026-12-13",
-  // Nuxt 4 espera o código da aplicação em `app/`; mantemos a estrutura
-  // anterior (pages/, components/ ... na raiz) apontando srcDir para ela.
+  // Mantém pages/, components/... na raiz (o Nuxt 4 esperaria tudo em `app/`)
   srcDir: ".",
   serverDir: "server",
   devtools: { enabled: true },
@@ -18,32 +17,23 @@ export default defineNuxtConfig({
     url: "https://pedroruviaro.com.br/",
     name: "pedroruviaro - Desenvolvedor Front-End",
   },
-  // Webhook do Apps Script usado pelo formulário de contato (server/api/contato.post.ts).
-  // Só existe no servidor: nada aqui vai para o bundle do navegador.
-  // Sobrescreva com NUXT_SHEETS_WEBHOOK_URL e NUXT_SHEETS_SECRET.
+  // Só no servidor. Valores em NUXT_SHEETS_WEBHOOK_URL e NUXT_SHEETS_SECRET.
   runtimeConfig: {
     sheets: {
       webhookUrl: "",
       secret: "",
     },
   },
-  // Redirects 301 permanentes: a seção foi renomeada de /notes para /insights,
-  // então as URLs antigas (já publicadas no Google, LinkedIn, etc.) continuam
-  // funcionando. O `**` preserva o restante do caminho:
-  //   /notes/meu-post      -> /insights/meu-post
-  //   /notes/tag/vue       -> /insights/tag/vue
+  // URLs antigas já indexadas: não remover
   routeRules: {
     "/notes": { redirect: { to: "/insights", statusCode: 301 } },
     "/notes/**": { redirect: { to: "/insights/**", statusCode: 301 } },
-    // Redirect 301: a rota /about foi renomeada para /sobre
     "/about": { redirect: { to: "/sobre", statusCode: 301 } },
   },
   tailwindcss: {
     cssPath: "~/assets/css/main.css",
   },
   app: {
-    // A page transition (nome "page" + reset de scroll) é definida em app.vue,
-    // via prop :transition do <NuxtPage>.
     head: {
       link: [
         { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
@@ -51,8 +41,7 @@ export default defineNuxtConfig({
       ],
     },
   },
-  // Inline do CSS de entrada (não só o dos componentes): o <link> do entry.css
-  // bloqueava a renderização e, por trás dele, a fonte só era descoberta depois.
+  // Inclui o CSS de entrada, que como <link> bloqueava a renderização
   features: {
     inlineStyles: true,
   },
@@ -62,11 +51,9 @@ export default defineNuxtConfig({
         name: "Inter",
         provider: "google",
         weights: [300, 400, 500, 600],
-        // pt-BR cabe no latin (+ latin-ext para casos raros): sem isso saem
-        // @font-face de cirílico, grego e vietnamita no HTML de toda página.
+        // Sem isso saem @font-face de cirílico, grego e vietnamita em toda página
         subsets: ["latin", "latin-ext"],
-        // A Inter é variável: um único arquivo serve todos os pesos. Pré-carrega
-        // só o latin normal, que é o texto de todas as páginas.
+        // Fonte variável: um arquivo serve todos os pesos
         preload: { subsets: ["latin"], styles: ["normal"], weights: [400] },
       },
     ],
@@ -77,7 +64,6 @@ export default defineNuxtConfig({
     build: {
       markdown: {
         highlight: {
-          // Tema único: o site não tem modo escuro.
           theme: "github-light",
           langs: [
             "vue",

@@ -1,19 +1,7 @@
-/**
- * Estado compartilhado do visualizador de imagem em tela cheia.
- *
- * Qualquer bloco da página pode chamar `open()` com uma imagem; quem renderiza
- * é o `<BaseLightbox />`, montado uma única vez na página. Hoje quem usa é o
- * bento grid da página de cada projeto (`<PortfolioBento />`).
- *
- * ```ts
- * const { open } = useLightbox()
- * open({ src: "/images/foo.webp", alt: "…", title: "Foo" })
- * ```
- */
+/** Estado compartilhado do lightbox; quem renderiza é o `<BaseLightbox />`, um por página. */
 export type LightboxImage = {
   src: string
   alt: string
-  /** Rótulo mostrado no topo do visualizador */
   title?: string
 }
 

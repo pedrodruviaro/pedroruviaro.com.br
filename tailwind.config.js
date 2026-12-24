@@ -82,10 +82,6 @@ module.exports = {
         },
       }),
     },
-    // Cantos secos, como a referência: só um leve arredondamento em botões e
-    // campos. `full` fica reservado à logo e a marcadores circulares.
-    //   DEFAULT (4px) -> botões, campos, tags
-    //   lg (6px)      -> cards e superfícies maiores
     borderRadius: {
       none: "0",
       sm: "2px",
@@ -97,7 +93,7 @@ module.exports = {
       "3xl": "6px",
       full: "9999px",
     },
-    // Sombras suaves na tinta, só para superfícies flutuantes (tooltip).
+    // Só para superfícies flutuantes
     boxShadow: {
       none: "none",
       sm: "0 1px 2px rgb(var(--text) / 0.05)",

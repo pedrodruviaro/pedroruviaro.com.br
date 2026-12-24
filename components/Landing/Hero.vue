@@ -1,12 +1,5 @@
 <script setup lang="ts">
-// Hero: o H1 é o próprio texto digitado num campo de busca (só a borda e o
-// cursor piscando, sem ícones). A foto fica atrás do campo, parcialmente
-// coberta por ele.
-// Entrada: timeline do GSAP disparada pelo layout (utils/landingIntro.ts),
-// encadeada com o header. Os `data-intro` marcam o papel de cada peça: o
-// campo se desenha da esquerda para a direita e as linhas do H1 sobem de uma
-// máscara, a foto abre de cima para baixo com um leve zoom saindo (como na
-// home) e os textos de apoio sobem em seguida, na ordem em que aparecem.
+// Entrada em utils/landingIntro.ts: `data-intro` marca o papel de cada peça.
 </script>
 
 <template>
@@ -14,9 +7,6 @@
     <BaseContainer size="lg" class="pb-16 pt-4 md:pt-8 lg:pb-24">
       <!-- O espaço acima do campo é padding (margem colapsaria com o wrapper) -->
       <div class="relative pt-24 sm:pt-32 lg:pt-24">
-        <!-- Foto recortada: atrás do campo de busca, que a cobre em parte. No
-             celular só aparece acima do campo; do md em diante desce até perto
-             do fim dele, coberta à esquerda. -->
         <div
           data-intro="wipe"
           class="absolute right-0 top-0 h-36 w-[36%] max-w-[25rem] overflow-hidden border border-border/50 bg-surface sm:h-48 md:bottom-10 md:h-auto md:w-[30%] lg:w-[27%]"
@@ -33,7 +23,6 @@
           />
         </div>
 
-        <!-- Campo de busca com o H1 -->
         <div
           data-intro="field"
           class="relative z-10 rounded border border-text bg-bg px-5 py-6 md:mr-[12%] md:px-8 md:py-9 lg:mr-[20%] lg:px-10 lg:py-12"
@@ -79,7 +68,6 @@
 </template>
 
 <style>
-/* Cursor de texto do campo de busca (hero e título da seção final) */
 .lp-caret {
   display: inline-block;
   width: 0.06em;

@@ -1,6 +1,5 @@
 <script setup lang="ts">
-// Os serviços são só texto: troque à vontade. O `assunto` vai pré-preenchido
-// na mensagem do formulário de /contato.
+// O `assunto` vai pré-preenchido no formulário de /contato
 const services = [
   {
     title: "Sites e landing pages",

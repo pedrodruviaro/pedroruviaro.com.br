@@ -3,8 +3,7 @@
     aria-labelledby="home-sobre"
     class="grid gap-10 md:grid-cols-[1fr_18rem] md:items-start md:gap-16 lg:grid-cols-[1fr_22rem]"
   >
-    <!-- delay: em telas baixas esta seção já está visível ao carregar, e deve
-         entrar só depois do título do hero -->
+    <!-- delay: em telas baixas a seção já está visível ao carregar e entra depois do hero -->
     <div v-reveal="{ group: true, delay: 1 }">
       <BaseTitle id="home-sobre" size="xl" caps>Sobre mim</BaseTitle>
 
@@ -29,8 +28,6 @@
       </div>
     </div>
 
-    <!-- A foto é "revelada" por um clip-path ao entrar na tela e desliza
-         devagar dentro do quadro conforme a página rola -->
     <div
       v-clip
       class="aspect-[4/5] w-full max-w-xs overflow-hidden rounded bg-surface md:max-w-none"

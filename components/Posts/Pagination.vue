@@ -1,8 +1,5 @@
 <script setup lang="ts">
-/**
- * Paginação das listagens de insights (geral e por tag). Só troca o
- * `?page=` da URL; quem reage é o `useAsyncData` com `watch` de cada página.
- */
+/** Só troca o `?page=`; quem reage é o `watch` do `useAsyncData` de cada página. */
 const props = defineProps<{
   current: number
   total: number

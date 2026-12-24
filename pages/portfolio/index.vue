@@ -24,7 +24,6 @@ const { data: projects } = await useAsyncData("portfolio-list", () =>
     .all(),
 )
 
-// A query já vem ordenada por `order`; o filter preserva a ordem em cada bloco.
 const sections = computed(() =>
   portfolioGroups
     .map((group) => ({
@@ -37,13 +36,11 @@ const sections = computed(() =>
 const route = useRoute()
 const router = useRouter()
 
-// Bloco pedido na URL (?secao=sites). Valor que não existe é ignorado.
 const activeSection = computed(() =>
   sections.value.find((section) => section.key === route.query.secao),
 )
 
-// Cada bloco tem URL própria (/portfolio?secao=...), com título, descrição e
-// canonical próprios, para poder ser encontrada e indexada.
+// Cada bloco tem URL, título e canonical próprios, para ser indexado
 const siteUrl = useSiteConfig().url.replace(/\/$/, "")
 
 useSeoMeta({
@@ -69,7 +66,6 @@ useHead({
   ],
 })
 
-// Rola até o bloco respeitando o `scroll-padding-top` do header.
 function scrollToSection(key: string, smooth: boolean) {
   const target = document.getElementById(key)
   if (!target) return
@@ -82,8 +78,7 @@ function scrollToSection(key: string, smooth: boolean) {
   target.focus({ preventScroll: true })
 }
 
-// O `href` é a URL de verdade (o link é rastreável e funciona sem JS); com JS
-// a página rola e a URL ganha o parâmetro sem recarregar nem empilhar histórico.
+// O `href` é real (funciona sem JS); com JS, rola sem empilhar histórico
 function goTo(event: MouseEvent, key: string) {
   event.preventDefault()
   scrollToSection(key, true)

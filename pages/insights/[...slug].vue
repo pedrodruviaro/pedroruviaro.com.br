@@ -10,8 +10,7 @@ const { data: doc } = await useAsyncData(`insight-${route.path}`, () =>
 // Post inexistente: mantém a mensagem amigável, mas responde 404 (SEO).
 if (!doc.value) setResponseStatus(404)
 
-// O título do post vive no h1 do markdown (doc.title); a descrição é o
-// primeiro parágrafo, que o Content extrai sozinho.
+// O Content extrai o título do h1 e a descrição do primeiro parágrafo
 useSeoMeta({
   title: () => doc.value?.title ?? "Post não encontrado",
   description: () => doc.value?.description,

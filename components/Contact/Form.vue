@@ -1,12 +1,4 @@
 <script setup lang="ts">
-/**
- * Campos do formulário de contato, renderizado na página /contato. O envio
- * passa por `/api/contato`, que é quem fala com o Apps Script da planilha
- * (o segredo fica no servidor).
- *
- * O nome recebe foco ao abrir a página, só em dispositivos com ponteiro
- * preciso (ver `onMounted`): no celular o autofoco abriria o teclado.
- */
 import { contactEmail } from "~/constants/social"
 
 type Status = "idle" | "sending" | "success" | "error"
@@ -15,8 +7,7 @@ const status = ref<Status>("idle")
 
 type Field = "nome" | "email" | "assunto"
 
-// `?email=` vem do campo de email do hero/footer e `?assunto=` dos botões
-// de serviço da home: os dois chegam pré-preenchidos.
+// `?email=` vem do hero/footer; `?assunto=`, dos botões de serviço da home
 const route = useRoute()
 const fromQuery = (key: string, max: number) => {
   const value = route.query[key]
@@ -37,18 +28,14 @@ const errors = reactive<Record<Field, string>>({
 
 const successTitle = ref<{ $el: HTMLElement } | null>(null)
 
-// O formulário some quando o envio dá certo, então o foco vai para a
-// confirmação: quem navega por teclado ou leitor de tela não fica perdido.
+// O formulário some no sucesso: o foco vai para a confirmação (acessibilidade)
 watch(status, async (value) => {
   if (value !== "success") return
   await nextTick()
   successTitle.value?.$el.focus()
 })
 
-// Ao abrir a página o foco vai para o nome. Só com mouse/trackpad
-// (`pointer: fine`): no celular o autofoco abriria o teclado e cobriria a
-// página antes de a pessoa ler qualquer coisa. `preventScroll` evita que o
-// navegador role a página durante a transição de entrada.
+// Só com mouse/trackpad: no celular o autofoco abriria o teclado
 const nomeInput = ref<HTMLInputElement | null>(null)
 
 onMounted(() => {
@@ -56,7 +43,6 @@ onMounted(() => {
   nomeInput.value?.focus({ preventScroll: true })
 })
 
-// Volta ao formulário vazio para uma nova mensagem
 function reset() {
   form.nome = ""
   form.email = ""
@@ -100,20 +86,16 @@ async function handleSubmit() {
 
     status.value = "success"
   } catch {
-    // Mensagem genérica de propósito: o motivo real (validação, planilha
-    // fora do ar, etc.) fica só no log do servidor, nunca no cliente.
+    // Genérica de propósito: o motivo real fica só no log do servidor
     status.value = "error"
   }
 }
 
-// Campos editoriais: só a borda inferior, que escurece no foco. O anel de
-// foco padrão sai porque a própria borda já sinaliza.
+// Sem o anel de foco padrão: a borda que escurece já sinaliza
 const fieldClasses =
   "w-full border-0 border-b bg-transparent px-0 py-3 text-lg text-text placeholder:text-text-muted transition-colors duration-200 focus:border-text focus:shadow-[0_1px_0_rgb(var(--text))] focus:outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0"
 
-// O campo inválido ganha a borda vermelha (`danger`); a cor não é o único
-// sinal, o `aria-invalid` e a mensagem abaixo do campo carregam o erro. No
-// foco a borda continua vermelha, para o erro não sumir enquanto se corrige.
+// No foco a borda continua vermelha, para o erro não sumir enquanto se corrige
 function borderClass(field: Field) {
   return errors[field]
     ? "border-danger focus:border-danger focus:shadow-[0_1px_0_rgb(var(--danger))]"
@@ -122,7 +104,6 @@ function borderClass(field: Field) {
 </script>
 
 <template>
-  <!-- Confirmação: substitui o formulário para não dar margem a envio duplo -->
   <div v-if="status === 'success'">
     <LogoMark size="lg" />
 
@@ -228,7 +209,6 @@ function borderClass(field: Field) {
       </p>
     </div>
 
-    <!-- Falha no envio: o email direto fica como saída alternativa -->
     <p
       v-if="status === 'error'"
       role="alert"
