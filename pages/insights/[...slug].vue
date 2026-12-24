@@ -27,7 +27,7 @@ useSeoMeta({
       <template v-if="doc">
         <NuxtLink
           to="/insights"
-          class="group mb-10 inline-flex items-center gap-1.5 text-sm text-text-muted underline-offset-4 hover:text-text hover:underline"
+          class="group mb-6 inline-flexitems-center gap-1.5 text-sm text-text-muted underline-offset-4 hover:text-text hover:underline"
         >
           <span
             class="transition-transform duration-200 group-hover:-translate-x-1"
@@ -38,7 +38,7 @@ useSeoMeta({
         </NuxtLink>
 
         <div
-          class="mb-8 flex flex-wrap items-center gap-3 border-b border-border/40 pb-6 lg:mb-12"
+          class="mb-6 flex flex-wrap items-center gap-3 border-b border-border/40 pb-4 lg:mb-8"
         >
           <NuxtLink :to="`/insights/tag/${doc.tag}`">
             <BaseTag class="transition-colors duration-200 hover:border-text">
@@ -52,7 +52,7 @@ useSeoMeta({
         </div>
 
         <div
-          class="prose prose-lg prose-h1:text-4xl prose-h1:tracking-[-0.03em] md:prose-h1:text-5xl prose-h1:mb-10"
+          class="prose prose-lg prose-h1:text-4xl prose-h1:tracking-[-0.03em] md:prose-h1:text-5xl prose-h1:mb-6"
         >
           <ContentRenderer :value="doc" />
         </div>

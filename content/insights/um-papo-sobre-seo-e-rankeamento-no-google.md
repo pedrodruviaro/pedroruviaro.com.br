@@ -21,7 +21,7 @@ Dois arquivos muito importantes para garantir que seu site esteja visível, e co
 
 ## robots.txt
 
-O arquivo `robots.txt` é o principal arquivo para controlar como os motores de busca interagem com o site. Ele define quais páginas ou diretórios devem ser indexados ou não. Essa configuração é especialmente útil para evitar que conteúdos irrelevantes sejam rastreados, como páginas administrativas ou arquivos desnecessários. Apesar de ser um arquivo muito simples, erros de configuração podem impedir a indexação de todas as páginas do site.
+O arquivo `robots.txt` é o principal arquivo para controlar como os motores de busca interagem com o site. Ele define quais páginas ou diretórios os robôs podem rastrear. Isso não impede a indexação: para tirar uma página do Google, liberamos o rastreamento e usamos a instrução `noindex`. Essa configuração é especialmente útil para evitar que conteúdos irrelevantes sejam rastreados, como páginas administrativas ou arquivos desnecessários. Apesar de ser um arquivo muito simples, erros de configuração podem impedir o rastreamento de todas as páginas do site.
 
 ## sitemap.xml
 

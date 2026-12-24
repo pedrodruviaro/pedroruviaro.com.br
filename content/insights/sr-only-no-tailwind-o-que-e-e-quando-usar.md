@@ -7,7 +7,7 @@ tag: "css"
 
 # SR Only no Tailwind: o que é e quando usar
 
-A classe `sr-only` no Tailwind CSS é usada para esconder um elemento visualmente sem remover ele da árvore de acessibilidade.
+`sr-only` é uma classe do Tailwind que esconde um elemento da tela, mas o mantém disponível para leitores de tela. Usamos quando uma informação precisa ser lida em voz alta sem aparecer no layout.
 
 Diferente de display: none ou visibility: hidden, o conteúdo continua disponível para leitores de tela. Ele só deixa de aparecer na interface.
 

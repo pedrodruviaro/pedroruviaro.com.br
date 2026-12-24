@@ -80,6 +80,17 @@ module.exports = {
             },
           },
         },
+        // O `prose-lg` do plugin é mais aberto e anula a entrelinha do DEFAULT
+        lg: {
+          css: {
+            lineHeight: "1.6",
+            "p, ul, ol": { marginTop: "0.9em", marginBottom: "0.9em" },
+            li: { marginTop: "0.35em", marginBottom: "0.35em" },
+            h2: { marginTop: "1.35em", marginBottom: "0.55em" },
+            h3: { marginTop: "1.35em", marginBottom: "0.5em" },
+            "pre, blockquote": { marginTop: "1.5em", marginBottom: "1.5em" },
+          },
+        },
       }),
     },
     borderRadius: {
