@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import { loadMotion, prefersReducedMotion } from "~/utils/motion"
 
-// Faixa de tecnologias que corre sozinha e reage ao scroll: rolando, ela
-// acelera; rolando para cima, inverte o sentido e volta à calma. Sem JS ou
-// com menos movimento, fica parada.
+// A velocidade acompanha o scroll; sem JS ou com menos movimento, fica parada.
 const items = ["React", "TypeScript", "C#/.NET", "Nuxt", "Vue", "Tailwind CSS", "SEO"]
 
 const root = ref<HTMLElement | null>(null)
@@ -27,13 +25,11 @@ onMounted(async () => {
         repeat: -1,
       })
 
-      // Só gasta frame enquanto a faixa está na tela.
       ScrollTrigger.create({
         trigger: root.value,
         onToggle: (self) => (self.isActive ? loop.play() : loop.pause()),
       })
 
-      // A velocidade do scroll vira velocidade da faixa e decai suavemente.
       ScrollTrigger.create({
         onUpdate: (self) => {
           const boost = Math.min(Math.abs(self.getVelocity()) / 250, 6)

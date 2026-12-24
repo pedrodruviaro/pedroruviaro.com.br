@@ -45,7 +45,6 @@ useSeoMeta({
       </BasePageHeader>
 
       <div class="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
-        <!-- Ficha do projeto: fixa no scroll a partir de lg (duas colunas) -->
         <aside class="space-y-8 lg:sticky lg:top-24 lg:self-start">
           <dl class="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-1">
             <div>

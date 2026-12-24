@@ -2,27 +2,14 @@ import type { SplitText as SplitTextInstance } from "gsap/SplitText"
 import { fontsReady, loadMotion, prefersReducedMotion } from "~/utils/motion"
 
 /**
- * Entrada da primeira dobra das landing pages (header + hero), numa única
- * timeline do GSAP, para as peças se encaixarem umas nas outras.
+ * Entrada da primeira dobra das landings (header + hero). Papéis do `data-intro`:
+ *   - `drop`: itens do header, descem.
+ *   - `field`: campo com o H1, abre por `clip-path` e as linhas sobem de máscaras.
+ *     Custo: o H1 é o LCP e passa a esperar o GSAP (ver CLAUDE.md).
+ *   - `wipe`: foto, abre por `clip-path` depois de decodificada.
+ *   - `rise`: textos de apoio e CTA, sobem.
  *
- * Cada peça é marcada no template com `data-intro="<papel>"`:
- *   - `drop`: itens do header, descem de cima e aparecem.
- *   - `field`: o campo de busca com o H1. Abre por `clip-path` da esquerda
- *     para a direita (a barra "se desenha") e as linhas do H1 sobem de dentro
- *     de uma máscara, uma a uma; o cursor vem junto com a última. Custo: o H1
- *     é o LCP e passa a ser pintado só quando o GSAP chega (ver CLAUDE.md).
- *   - `wipe`: o quadro da foto. Abre por `clip-path` de cima para baixo
- *     (como a foto da home) enquanto a imagem dentro dele desfaz um zoom.
- *     Espera a imagem decodificar, para o wipe não revelar a caixa vazia.
- *   - `rise`: textos de apoio e CTA, sobem e aparecem, na ordem visual.
- *
- * O estado inicial vem do CSS do layout (só com `html.js` e movimento
- * permitido, com failsafe de 3s), então nada pisca antes do JS. Aqui o GSAP
- * assume esse mesmo estado e remove o atributo na mesma tarefa.
- *
- * No celular a timeline roda mais rápido (`MOBILE_SPEED`). Quem precisa entrar
- * depois do hero (o que já está na tela abaixo dele, via `v-inview`) espera
- * `introSettled()`.
+ * O estado inicial vem do CSS de layouts/landing.vue, com failsafe de 3s.
  */
 const CLIP_CLOSED = "polygon(0 0, 100% 0, 100% 0, 0 0)"
 const CLIP_OPEN = "polygon(0 0, 100% 0, 100% 100%, 0 100%)"
@@ -38,10 +25,7 @@ const settled = new Promise<void>((resolve) => {
   markSettled = resolve
 })
 
-/**
- * Resolve quando a entrada do hero chega ao fim dos textos de apoio (ou
- * quando ela não vai rodar). Com teto, para nada ficar preso esperando.
- */
+/** Resolve no fim da entrada do hero (ou se ela não rodar), com teto de tempo. */
 export const introSettled = (): Promise<unknown> =>
   Promise.race([settled, new Promise((resolve) => setTimeout(resolve, 4000))])
 
@@ -66,7 +50,6 @@ export async function playLandingIntro(
 ): Promise<(() => void) | undefined> {
   const pieces = Array.from(root.querySelectorAll<HTMLElement>("[data-intro]"))
   const unmark = () => pieces.forEach((el) => el.removeAttribute("data-intro"))
-  // Sem entrada animada: mostra tudo e libera quem espera por ela
   const release = () => {
     unmark()
     markSettled()
@@ -75,7 +58,6 @@ export async function playLandingIntro(
 
   try {
     const { gsap, SplitText } = await loadMotion()
-    // Fonte final antes de medir e animar (o texto não muda de largura no meio)
     await fontsReady()
     if (!root.isConnected) return release()
 
@@ -102,8 +84,7 @@ export async function playLandingIntro(
       // Mesmo estado inicial do CSS (os valores precisam bater com o layout)
       gsap.set(drop, { opacity: 0, y: -24 })
       gsap.set(field, { clipPath: FIELD_CLOSED })
-      // Linhas do H1 em máscaras (com a fonte final já medida). A folga
-      // embaixo da máscara não corta as descendentes (g, ç) do leading 0.95.
+      // A folga embaixo da máscara não corta as descendentes (g, ç)
       splits = headings.map((h) =>
         SplitText.create(h, { type: "lines", mask: "lines" }),
       )
@@ -164,7 +145,6 @@ export async function playLandingIntro(
           1,
         )
 
-      // A foto entra na sua vez, mas só depois de decodificada.
       tl.add(() => {
         photosReady.then(() => {
           if (!root.isConnected) return
@@ -186,11 +166,8 @@ export async function playLandingIntro(
       }, 0.7)
     })
 
-    // As linhas do H1 continuam divididas depois da entrada (o SplitText põe
-    // `aria-label` no H1, então leitores de tela leem a frase inteira).
-    // Desfazer a divisão no fim criaria texto novo e o navegador mediria o
-    // LCP de novo, no fim da animação. Só desfaz se a largura mudar, porque
-    // aí as linhas precisam quebrar de novo.
+    // As linhas continuam divididas: desfazer o SplitText criaria texto novo e o LCP
+    // seria medido de novo. Só desfaz se a largura mudar.
     const startWidth = window.innerWidth
     const onResize = () => {
       if (window.innerWidth === startWidth) return
@@ -204,7 +181,6 @@ export async function playLandingIntro(
       ctx.revert()
     }
   } catch {
-    // Qualquer falha no GSAP não pode deixar o conteúdo escondido.
     release()
   }
 }

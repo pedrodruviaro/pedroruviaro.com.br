@@ -1,12 +1,8 @@
 <script setup lang="ts">
 /**
- * Imagens de um projeto em bento grid. No desktop a grade tem 6 colunas e o
- * padrão de tamanhos se repete a cada 5 imagens (uma grande 4x2, duas 2x1,
- * duas 3x1). Quando sobra um grupo incompleto no fim, os tamanhos mudam para
- * fechar a última linha sem buracos. No mobile as imagens empilham.
- *
- * Cada imagem abre o `<BaseLightbox />` (que precisa estar na página) com a
- * versão `full`, quando existir.
+ * O padrão de tamanhos se repete a cada 5 imagens; um grupo incompleto no fim
+ * muda de tamanhos para fechar a última linha. Precisa do `<BaseLightbox />`
+ * na página.
  */
 type BentoImage = {
   src: string
@@ -17,7 +13,6 @@ type BentoImage = {
 
 const props = defineProps<{
   images: BentoImage[]
-  /** Nome do projeto, para o título do lightbox */
   label: string
 }>()
 

@@ -1,16 +1,9 @@
 <script setup lang="ts">
 import { loadSvgMotion } from "~/utils/motion"
 
-// O que eu faço: à esquerda, o desenho de um site; à direita, a lista dos
-// cinco itens. Uma linha verde circula a parte do desenho que cada item
-// corrige, a parte muda (antes -> depois) e a divisória do item fica verde.
-// A sequência toca uma vez, quando metade do desenho aparece, e termina com o
-// site pronto. Depois, passar o mouse ou tocar num item repete só a mudança dele.
-//
-// O HTML do servidor é o estado final (site corrigido, linha em volta dele):
-// sem JS ou com menos movimento fica assim. Com movimento, o script monta o
-// estado inicial e tudo é revertido ao desmontar. Sem ScrollTrigger aqui: a
-// largada é um IntersectionObserver.
+// Uma linha verde circula a parte do desenho que cada item corrige. A sequência
+// toca uma vez; depois, hover ou toque repete só a mudança do item. O HTML do
+// servidor é o estado final, e tudo é revertido ao desmontar.
 const services = [
   {
     title: "O Google entende suas páginas",
@@ -55,7 +48,6 @@ const caixa = (i: number): Caixa => {
   return { x, y, w, h }
 }
 
-/** Retângulo arredondado; os cantos se ajustam ao tamanho do alvo */
 const traco = ({ x, y, w, h }: Caixa) => {
   const r = Math.min(h / 2, 30)
   const R = x + w
@@ -99,7 +91,6 @@ useLandingMotion(root, ({ gsap, root: el }) => {
     let ativo = -1
     let abertura = true
 
-    // ---------- estado inicial: o site antes ----------
     gsap.set(antes, { opacity: 1 })
     gsap.set(depois, { opacity: 0 })
     gsap.set(itens, { "--l": 0, "--o": "left" })
@@ -137,7 +128,6 @@ useLandingMotion(root, ({ gsap, root: el }) => {
       })
     }
 
-    // Abertura: toca uma vez, corrigindo o site inteiro
     let tl = gsap.timeline({
       paused: true,
       onComplete: () => {
@@ -147,7 +137,6 @@ useLandingMotion(root, ({ gsap, root: el }) => {
     tl.to(laco, { drawSVG: "100%", duration: 0.7, ease: "power2.inOut" }, 0)
     itens.forEach((_, i) => passo(tl, i, i * 1.55))
 
-    // Começa quando metade do desenho está visível, para não tocar fora da tela
     const olho = new IntersectionObserver(
       ([e]) => {
         if (e?.isIntersecting) {
@@ -159,9 +148,8 @@ useLandingMotion(root, ({ gsap, root: el }) => {
     )
     olho.observe(one(".site"))
 
-    // Depois: passar o mouse ou tocar num item repete a mudança dele. Criado
-    // fora da montagem (num evento), por isso entra no contexto com `add`:
-    // assim o revert também desfaz o que o hover deixou.
+    // Criado num evento, fora da montagem: entra no contexto com `add` para o
+    // revert desfazer também o hover.
     const repete = (i: number) => {
       if (i === ativo || (abertura && !tl.progress())) return
       abertura = false
@@ -219,8 +207,7 @@ useLandingMotion(root, ({ gsap, root: el }) => {
     el.querySelectorAll("[style]").forEach((n) => n.removeAttribute("style"))
   }
 
-  // DrawSVG vem num chunk à parte (o mesmo da seção de dores). Se a seção
-  // desmontar antes de ele chegar, não monta nada.
+  // Se a seção desmontar antes de o chunk chegar, não monta nada
   loadSvgMotion()
     .then(() => {
       if (!alive || !el.isConnected) return
@@ -231,7 +218,6 @@ useLandingMotion(root, ({ gsap, root: el }) => {
           stop = build(context)
         })
       } catch {
-        // Falhou no meio: volta para o estado final do servidor
         teardown()
       }
     })
@@ -364,8 +350,7 @@ useLandingMotion(root, ({ gsap, root: el }) => {
   overflow: visible;
 }
 
-/* As linhas da grade esticam: os itens ocupam a altura toda da lista, sem
-   vãos que não respondam ao mouse */
+/* As linhas esticam para não haver vãos que não respondam ao mouse */
 .lista {
   grid-column: 2;
   grid-row: 1 / 3;
@@ -384,8 +369,7 @@ useLandingMotion(root, ({ gsap, root: el }) => {
 .lista li:first-child {
   padding-top: 4px;
 }
-/* Divisória verde do item ativo: --l (0 a 1) e --o (lado de onde cresce)
-   vêm do script */
+/* --l (0 a 1) e --o (lado de onde cresce) vêm do script */
 .lista li::after {
   content: "";
   position: absolute;
@@ -409,7 +393,6 @@ useLandingMotion(root, ({ gsap, root: el }) => {
   line-height: 1.4;
 }
 
-/* ---------- SVG ---------- */
 .site text {
   font-family: inherit;
   font-size: 21px;
@@ -428,7 +411,6 @@ useLandingMotion(root, ({ gsap, root: el }) => {
 .site .branco {
   fill: rgb(var(--accent-fg));
 }
-/* Estado do servidor: o site já corrigido */
 .site .antes {
   opacity: 0;
 }
@@ -444,7 +426,6 @@ useLandingMotion(root, ({ gsap, root: el }) => {
   stroke: rgb(var(--border) / 0.7);
   stroke-width: 2;
 }
-/* Tons do --border (não são cinzas novos), como na seção de dores */
 .soft {
   fill: rgb(var(--border) / 0.3);
 }
@@ -455,8 +436,7 @@ useLandingMotion(root, ({ gsap, root: el }) => {
   stroke: rgb(var(--text));
   stroke-width: 4;
 }
-/* Fundos com texto branco: o verde escuro mantém o contraste (o mesmo da
-   seção de dores) */
+/* Fundos com texto branco: o verde escuro mantém o contraste */
 .verde {
   fill: rgb(var(--accent-dark));
 }

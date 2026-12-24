@@ -13,7 +13,6 @@ const props = defineProps<{
   <article
     class="rounded-lg border border-border/40 grid grid-rows-[max-content_1fr_max-content] gap-6 overflow-hidden"
   >
-    <!-- Image -->
     <div class="overflow-hidden border-b border-border/40 max-h-[19.375rem]">
       <img
         :src="props.image"
@@ -25,7 +24,6 @@ const props = defineProps<{
       />
     </div>
 
-    <!-- Content -->
     <div class="p-4">
       <BaseTitle size="md" class="mb-2">{{ props.title }}</BaseTitle>
       <p class="text-text-muted">{{ props.description }}</p>
@@ -36,7 +34,6 @@ const props = defineProps<{
       </ul>
     </div>
 
-    <!-- Footer -->
     <div
       class="flex items-center gap-2 flex-wrap p-4"
       :class="{

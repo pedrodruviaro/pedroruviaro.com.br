@@ -7,7 +7,6 @@ const props = withDefaults(
     size?: Sizes
     center?: boolean
     label?: string
-    /** Caixa alta, usada nos títulos de seção e de página */
     caps?: boolean
   }>(),
   {
@@ -18,8 +17,6 @@ const props = withDefaults(
   },
 )
 
-// Inter em peso regular/medium: a hierarquia vem da escala e do tracking
-// apertado, não do negrito. Quanto maior o título, mais fechado o tracking.
 const sizeClasses: Record<Sizes, string> = {
   xs: "text-lg md:text-xl font-medium tracking-tight leading-[1.2]",
   sm: "text-xl md:text-2xl font-medium tracking-tight leading-[1.15]",

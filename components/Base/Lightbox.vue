@@ -1,12 +1,5 @@
 <script setup lang="ts">
-/**
- * Visualizador de imagem em tela cheia, controlado pelo `useLightbox()`.
- *
- * Fica montado uma única vez por página; qualquer bloco abre chamando
- * `open()` do composable. A imagem não ocupa a largura toda da tela: ela é
- * limitada a uma coluna central e a rolagem vertical mostra a página inteira,
- * que é o caso das landing pages.
- */
+/** Montado uma vez por página e aberto pelo `open()` do `useLightbox()`. */
 const { image, isOpen, close } = useLightbox()
 
 const closeButton = ref<HTMLButtonElement | null>(null)
@@ -16,7 +9,6 @@ onKeyStroke("Escape", () => {
   if (isOpen.value) close()
 })
 
-// Trava a rolagem do fundo enquanto o visualizador está aberto.
 const locked = useScrollLock(import.meta.client ? document.body : null)
 
 watch(isOpen, async (open) => {
@@ -63,7 +55,6 @@ onBeforeUnmount(() => {
           </button>
         </div>
 
-        <!-- O clique na área ao redor da imagem também fecha. -->
         <div class="px-4 py-6 lg:py-10" @click.self="close">
           <img
             :src="image.src"

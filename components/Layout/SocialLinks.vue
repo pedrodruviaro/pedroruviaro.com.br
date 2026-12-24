@@ -1,9 +1,5 @@
 <script setup lang="ts">
 import { socialLinks } from "~/constants/social"
-
-// Ícones em SVG inline com `currentColor`, para herdarem a cor de onde
-// estiverem (o footer é escuro). Os arquivos em /public/images continuam lá,
-// mas não são mais usados aqui.
 </script>
 
 <template>

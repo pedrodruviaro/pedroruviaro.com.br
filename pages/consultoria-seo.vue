@@ -2,11 +2,7 @@
 import { WHATSAPP_NUMBER } from "~/constants/whatsapp"
 import { captureAttribution } from "~/utils/attribution"
 
-/**
- * Landing de consultoria SEO (tráfego pago, sobretudo no celular). A única
- * conversão é o clique no WhatsApp. Nenhuma outra página do site linka para
- * cá: o acesso vem dos anúncios e da busca orgânica.
- */
+/** Acesso só por anúncios e busca: nenhuma página do site linka para cá. */
 definePageMeta({ layout: "landing" })
 
 const url = "https://pedroruviaro.com.br/consultoria-seo"
@@ -14,7 +10,6 @@ const title = "Consultoria SEO com diagnóstico gratuito | Pedro Ruviaro"
 const description =
   "Consultoria SEO para autônomos e empresas serem encontrados no Google. Aponto o que melhorar e, se você quiser, faço as mudanças. Diagnóstico gratuito no WhatsApp."
 const ogImage = "https://pedroruviaro.com.br/og-consultoria-seo.png"
-// Descreve o PNG como ele é (campo de busca com a frase e a chamada do rodapé)
 const ogImageAlt =
   "Consultoria SEO, com Pedro Ruviaro: um campo de busca com a frase Seu cliente está pesquisando e a chamada diagnóstico gratuito"
 

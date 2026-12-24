@@ -1,14 +1,4 @@
-/**
- * Envio do formulário de contato (página /contato) para uma planilha do Google Sheets.
- *
- * A gravação acontece aqui, no servidor, para o segredo não ir no bundle do
- * navegador. Configure no .env local e nas variáveis de ambiente do deploy:
- *
- *   NUXT_SHEETS_WEBHOOK_URL   URL do Apps Script publicado como Web App
- *   NUXT_SHEETS_SECRET        Segredo definido no próprio Apps Script
- *
- * Ver docs/google-sheets.md para o passo a passo de publicação do script.
- */
+/** Passa pelo servidor para o segredo não ir ao navegador. Ver docs/google-sheets.md. */
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 /** Mesmos limites dos `maxlength` do formulário */

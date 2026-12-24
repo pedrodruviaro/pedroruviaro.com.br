@@ -5,8 +5,6 @@ const currentYear = new Date().getFullYear()
 </script>
 
 <template>
-  <!-- Faixa escura: o fundo é a própria tinta (#1C1C1C) e o texto secundário
-       é o cinza #AEAEAE, que só tem contraste suficiente aqui. -->
   <footer id="rodape" class="mt-24 bg-text text-bg lg:mt-36">
     <BaseContainer>
       <div

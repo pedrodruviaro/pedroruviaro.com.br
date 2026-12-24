@@ -11,8 +11,7 @@ const { data: posts } = await useAsyncData("home-posts", () =>
 </script>
 
 <template>
-  <!-- Seção sobre o fundo branco padrão que encosta no footer (o -mb anula o
-       mt do footer); os cards ficam em cinza para se destacar do branco. -->
+  <!-- O -mb anula o mt do footer, para a seção encostar nele -->
   <section
     aria-labelledby="home-insights"
     class="-mb-24 py-20 lg:-mb-36 lg:py-32"

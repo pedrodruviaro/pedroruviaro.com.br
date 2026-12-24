@@ -5,8 +5,7 @@ useHead({
   htmlAttrs: {
     lang: "pt-BR",
   },
-  // Marca que o JS está ativo antes da primeira pintura: é o que autoriza o
-  // CSS a esconder os elementos que vão animar na entrada (ver main.css).
+  // Antes da primeira pintura: autoriza o CSS a esconder o que vai animar (main.css)
   script: [
     {
       innerHTML: "document.documentElement.classList.add('js')",
@@ -18,8 +17,7 @@ useHead({
   },
 })
 
-// Banner padrão de compartilhamento (public/og.png, 1200x630). Páginas que
-// definem o próprio `ogImage` (ex.: projetos do portfólio) sobrescrevem este.
+// Banner padrão: páginas com `ogImage` próprio sobrescrevem
 const siteUrl = useSiteConfig().url
 const ogImage = new URL("/og.png", siteUrl).href
 
@@ -35,9 +33,7 @@ useSeoMeta({
 
 const route = useRoute()
 
-// Com `mode: "out-in"` esse momento ocorre depois que a página antiga já
-// saiu e enquanto a nova ainda está invisível, evitando o "salto" do
-// conteúdo que estava saindo.
+// Com `mode: "out-in"` a página antiga já saiu: evita o salto do conteúdo
 const pageTransition: TransitionProps = {
   name: "page",
   mode: "out-in",

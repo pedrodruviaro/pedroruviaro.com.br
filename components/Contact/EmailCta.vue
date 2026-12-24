@@ -1,9 +1,5 @@
 <script setup lang="ts">
-/**
- * Campo de email + seta, do hero e do footer. Não envia nada: leva para
- * /contato com o email já preenchido no formulário (`?email=`). A validação
- * de verdade continua no `ContactForm`.
- */
+/** Não envia nada: leva para /contato com `?email=` preenchido. */
 const props = withDefaults(
   defineProps<{
     variant?: "light" | "dark"
@@ -26,7 +22,6 @@ function handleSubmit() {
     :class="props.variant === 'light' ? 'gap-2' : 'max-w-xs'"
     @submit.prevent="handleSubmit"
   >
-    <!-- Bloco accent com a marca, como o quadrado à esquerda da referência -->
     <span
       v-if="props.variant === 'light'"
       aria-hidden="true"

@@ -1,14 +1,8 @@
 import type { WhatsappLocation } from "~/constants/whatsapp"
 
 /**
- * Atribuição da landing /consultoria-seo: guarda as UTMs e os IDs de clique
- * da visita (só durante a sessão, em `sessionStorage`) e dispara o evento
- * `whatsapp_click`.
- *
- * O site ainda não tem ferramenta de analytics nem banner de consentimento:
- * o evento só sai se a página tiver `gtag` ou `dataLayer` (Google Tag/GTM, que
- * cuidam do próprio consentimento). Sem eles, a função não faz nada. Ela nunca
- * espera nem cancela o clique: o link abre o WhatsApp normalmente.
+ * UTMs e IDs de clique da visita, em `sessionStorage`. O `whatsapp_click` só sai se
+ * a página tiver `gtag` ou `dataLayer`; sem eles, a função não faz nada.
  */
 const KEYS = [
   "utm_source",

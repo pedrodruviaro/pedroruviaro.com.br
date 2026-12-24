@@ -1,6 +1,5 @@
 import type { Credential } from "~/types"
 
-/** Cursos e certificações da jornada de estudos em gestão, exibidos em /gestao */
 export const credentials: Credential[] = [
   {
     title: "Nome do curso em andamento",

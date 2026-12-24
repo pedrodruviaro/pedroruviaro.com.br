@@ -1,12 +1,4 @@
 <script setup lang="ts">
-// Como funciona: o que acontece depois do clique, contado como uma conversa,
-// com visual próprio (transcrição tipográfica, cantos secos). Cada mensagem
-// sobe ao entrar na tela (useLandingMotion); as que entram juntas saem em
-// sequência, como uma conversa. Só movimento vertical: as duas vozes não
-// "chegam" de lados opostos. Vem logo depois da faixa escura de IAs, por isso
-// sem filete no topo.
-// Sem botão aqui: o CTA fica no header fixo (md+) ou no botão flutuante (celular).
-// A coluna do título é sticky abaixo do header fixo (top-28).
 const messages = [
   { from: "voce", text: "Oi, Pedro! Quero o diagnóstico gratuito. O site do meu negócio é:" },
   { from: "pedro", text: "Analiso e respondo aqui com 3 pontos de melhoria." },

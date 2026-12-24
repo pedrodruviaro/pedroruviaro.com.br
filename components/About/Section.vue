@@ -1,8 +1,4 @@
 <script setup lang="ts">
-/**
- * Seção da página /sobre: título (opcional) acima do conteúdo, empilhados,
- * dentro da coluna da direita.
- */
 const props = defineProps<{
   label?: string
 }>()

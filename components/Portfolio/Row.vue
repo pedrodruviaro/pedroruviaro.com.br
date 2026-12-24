@@ -1,10 +1,7 @@
 <script setup lang="ts">
 /**
- * Linha da listagem de /portfolio: imagem à esquerda (16:10, a proporção dos
- * prints, sem cortar as laterais) e, à direita, o resumo do projeto e o CTA.
- * A linha inteira é clicável: o CTA é um link "esticado" (`after:inset-0`),
- * por isso o `BaseButton` usa `block`, que não ganha o `transform` magnético
- * que quebraria o posicionamento do pseudo-elemento.
+ * A linha inteira é clicável pelo link esticado do CTA (`after:inset-0`). O
+ * `block` evita o `transform` magnético, que quebraria o pseudo-elemento.
  */
 const props = withDefaults(
   defineProps<{

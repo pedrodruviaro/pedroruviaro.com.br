@@ -6,7 +6,6 @@ const props = withDefaults(
     /** Texto secundário à direita do título (categoria ou origem) */
     meta: string
     cover: { src: string; alt: string }
-    /** Título do card como h2 (listagem) ou h3 (dentro de uma seção) */
     headingAs?: "h2" | "h3"
   }>(),
   { headingAs: "h3" },

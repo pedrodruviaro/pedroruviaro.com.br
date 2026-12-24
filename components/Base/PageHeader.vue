@@ -1,9 +1,5 @@
 <script setup lang="ts">
-/**
- * Cabeçalho padrão das páginas internas: título gigante em caixa alta e um
- * parágrafo de apoio (slot default). O slot `title` substitui o `title`
- * quando o título precisa de marcação.
- */
+/** O slot `title` substitui a prop quando o título precisa de marcação. */
 const props = defineProps<{
   title?: string
 }>()

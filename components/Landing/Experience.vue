@@ -1,15 +1,8 @@
 <script setup lang="ts">
 import { vInview } from "~/utils/inview"
 
-// Experiência: a prova de que sei fazer (Bowe, Migrate e os projetos de marcas
-// maiores), ligada ao negócio do leitor, com a nota de que quem conversa com
-// ele é quem faz o trabalho. As marcas são empresas em que
-// trabalhei ou de cujos projetos participei, nunca "clientes", e a legenda
-// diz isso. Texto à esquerda, com as empresas citadas em texto, e as
-// imagens dos projetos à direita, empilhadas como cards. No desktop, passar
-// o mouse no monte abre o leque; o card (ou o nome na lista) sob o mouse vem
-// para a frente. No toque, cada toque traz o próximo card. No celular o leque
-// abre quando o monte entra na tela. As imagens e os alt são os do portfólio.
+// As marcas são empresas em que trabalhei ou de cujos projetos participei, nunca
+// "clientes": a legenda precisa dizer isso.
 interface Company {
   name: string
   /** Nome curto no card, quando a linha cita mais de uma empresa */
@@ -50,7 +43,6 @@ const companies: Company[] = [
     },
   },
   {
-    // Adobe e Semantix dividem a linha: os dois foram landing pages
     name: "Adobe e Semantix",
     label: "Adobe",
     detail: "Páginas para gerar contatos, em projetos pela Bowe",
@@ -102,9 +94,7 @@ const onTap = (event: PointerEvent) => {
   active.value = ((active.value ?? -1) + 1) % cards.length
 }
 
-// Entrada da coluna de texto (título, parágrafo, cada empresa e a legenda).
-// O monte de cards não entra aqui: o transform deles é do CSS (repouso,
-// leque e destaque) e o v-inview abre o leque no celular.
+// O monte de cards fica fora: o transform dele é do CSS
 const root = ref<HTMLElement>()
 useLandingMotion(root, ({ q, revealUp }) => {
   revealUp(q(".lp-exp-text > h2, .lp-exp-text > p, .lp-exp-text li"), {
@@ -196,7 +186,6 @@ useLandingMotion(root, ({ q, revealUp }) => {
 </template>
 
 <style scoped>
-/* Monte: cada card na sua posição de repouso */
 .lp-deck-card {
   transform: translate(var(--x), var(--y)) rotate(var(--r));
 }
@@ -214,7 +203,6 @@ useLandingMotion(root, ({ q, revealUp }) => {
     transform: translate(0, 0) rotate(0deg);
   }
 
-  /* Mouse sobre o monte: o leque abre */
   @media (hover: hover) {
     .lp-deck:hover .lp-deck-card {
       transform: translate(var(--sx), var(--sy)) rotate(var(--sr));
@@ -223,7 +211,6 @@ useLandingMotion(root, ({ q, revealUp }) => {
   }
 }
 
-/* Card em destaque: vem para a frente, endireita e cresce um pouco */
 .lp-deck .lp-deck-card.is-active {
   z-index: 10 !important;
   transform: translate(var(--sx), calc(var(--sy) - 3%)) rotate(0deg) scale(1.04);

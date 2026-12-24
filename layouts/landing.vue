@@ -2,15 +2,9 @@
 import { playLandingIntro } from "~/utils/landingIntro"
 
 /**
- * Layout exclusivo das landing pages (hoje só /consultoria-seo): sem o menu,
- * o campo de email e o rodapé do site. O nome no header não é link, para a
- * visita não sair da página; o rodapé só tem links discretos em nova aba.
- *
- * CTA por tamanho de tela:
- *   - md+: o botão está no header, que fica fixo no topo. Ao rolar, a barra
- *     encolhe, ganha fundo sólido, borda e sombra (ver o <style> abaixo).
- *   - celular: o único botão da página é o que flutua na parte de baixo (os
- *     outros ficam ocultos), com margem lateral e de baixo.
+ * Landing pages, sem menu nem rodapé do site. O nome no header não é link, para a
+ * visita não sair da página. No celular o único botão é o flutuante; de `md` em
+ * diante, o do header fixo.
  */
 const year = new Date().getFullYear()
 
@@ -20,17 +14,12 @@ const footerLinks = [
   { label: "Política de privacidade", to: "/politica-de-privacidade" },
 ]
 
-// Header fixo (md+): um sentinela perto do topo avisa quando a página já rolou
-// (IntersectionObserver, sem listener de scroll). Sem JS o header fica como no
-// topo da página, que é um estado completo.
 const sentinel = ref<HTMLElement>()
 const stuck = ref(false)
 
 let observer: IntersectionObserver | undefined
 
-// Entrada da primeira dobra (header + hero) numa timeline só do GSAP; as
-// peças são marcadas com `data-intro` (ver utils/landingIntro.ts). O layout
-// monta depois da página, então o hero já está no DOM aqui.
+// O layout monta depois da página: o hero já está no DOM aqui
 const root = ref<HTMLElement>()
 let stopIntro: (() => void) | undefined
 
@@ -72,8 +61,6 @@ onBeforeUnmount(() => {
             >Pedro Ruviaro</span
           >
         </div>
-        <!-- Só do md em diante: no celular o botão é o que flutua embaixo.
-             Sempre visível, inclusive junto do botão da seção final -->
         <LandingWhatsapp
           location="header"
           data-intro="drop"
@@ -109,10 +96,6 @@ onBeforeUnmount(() => {
       </BaseContainer>
     </footer>
 
-    <!-- CTA do celular: o único botão da página nessa largura. Flutua sobre a
-         página com margem lateral e de baixo, sem fundo atrás: o verde escuro
-         se destaca tanto no fundo claro quanto nas faixas escuras (IAs e final).
-         Vem no HTML do servidor, então existe mesmo antes do JS. -->
     <div
       class="fixed inset-x-4 z-30 md:hidden"
       style="bottom: max(1rem, env(safe-area-inset-bottom))"
@@ -125,11 +108,8 @@ onBeforeUnmount(() => {
 </template>
 
 <style>
-/* Entrada da primeira dobra (header e hero): estado inicial da timeline do
-   GSAP (utils/landingIntro.ts). Só com JS ativo (`html.js`) e movimento
-   permitido; o GSAP assume os mesmos valores e remove o atributo. Se o JS
-   demorar ou falhar, o failsafe mostra tudo depois de 3s. `field` é o campo
-   do H1, fechado por clip-path até o GSAP abrir. */
+/* Estado inicial da entrada: precisa bater com utils/landingIntro.ts. Se o JS
+   falhar, o failsafe mostra tudo em 3s. */
 @media (prefers-reduced-motion: no-preference) {
   html.js [data-intro="drop"],
   html.js [data-intro="rise"] {
@@ -158,26 +138,19 @@ onBeforeUnmount(() => {
   transition: none !important;
 }
 
-/* Botão flutuante do celular: sombra de superfície flutuante (no próprio botão) */
 .lp-dock {
   box-shadow:
     0 2px 4px rgb(var(--text) / 0.06),
     0 12px 32px rgb(var(--text) / 0.12);
 }
 
-/* Header fixo (md+). O <header> fica no fluxo com altura fixa (h-20), então nada
-   na página se mexe quando a barra encolhe; ele não captura cliques, só a barra. Parado no topo, a barra é transparente e do tamanho do container; ao
-   rolar, encolhe para a largura de max-w-6xl e ganha fundo sólido, borda (como
-   anel interno, sem mexer no layout) e sombra. Sem vidro: o fundo da página
-   alterna entre claro e escuro. */
+/* O <header> guarda a altura no fluxo; só a barra encolhe ao rolar e captura cliques */
 @media (min-width: 768px) {
   .lp-header {
     position: sticky;
     top: 0;
     z-index: 30;
-    /* Altura fixa (= a barra parada, md:h-20): é ela que segura o lugar no
-       fluxo, senão a página se mexeria quando a barra encolhe. O flow-root
-       impede que a margin-top da barra escape do header (colapso de margem) */
+    /* flow-root: impede que a margin-top da barra escape do header */
     display: flow-root;
     height: 5rem;
     pointer-events: none;
@@ -195,8 +168,7 @@ onBeforeUnmount(() => {
   }
   .lp-header[data-stuck] .lp-header-bar {
     max-width: 72rem;
-    /* Respiro em cima e embaixo do botão = o padding do próprio botão (py-3,
-       0.75rem): altura do botão (min-h-11, 2.75rem) + 2 × 0.75rem = 4.25rem */
+    /* Botão (min-h-11) + o padding dele (py-3) em cima e embaixo */
     height: calc(2.75rem + 2 * 0.75rem);
     margin-top: 0.75rem;
     background-color: rgb(var(--bg));

@@ -10,7 +10,6 @@ const teardown = (el: HTMLElement) => {
 export interface RevealOptions {
   /** Anima os filhos diretos, um por um conforme entram na tela */
   group?: boolean
-  /** Deslocamento vertical inicial, em px */
   y?: number
   delay?: number
   stagger?: number
@@ -19,12 +18,7 @@ export interface RevealOptions {
 const revealAttr = (options?: RevealOptions) =>
   options?.group ? "data-reveal-group" : "data-reveal"
 
-/**
- * `v-reveal`: o elemento (ou, com `group`, cada filho) sobe e aparece ao
- * entrar na viewport. O servidor marca o elemento como `pending`; o CSS o
- * esconde só quando o JS está ativo e o usuário não pediu menos movimento, e
- * esta diretiva assume o estado inicial e libera o atributo.
- */
+/** O servidor marca `pending` e o CSS esconde; a diretiva assume e libera o atributo. */
 export const vReveal: Directive<HTMLElement, RevealOptions | undefined> = {
   getSSRProps: (binding) => ({ [revealAttr(binding.value)]: "pending" }),
 
@@ -51,16 +45,11 @@ export const vReveal: Directive<HTMLElement, RevealOptions | undefined> = {
       gsap.set(targets, { opacity: 0, y })
       el.removeAttribute(attr)
 
-      // Na carga, tudo que já está na tela espera a fonte final: assim o hero
-      // (que também espera) e os reveals começam juntos, na ordem dos delays,
-      // e nada aparece antes do título.
+      // Espera a fonte, como o hero, para começarem juntos na ordem dos delays
       await fontsReady()
       if (!el.isConnected) return
 
-      // `batch` agrupa o que entra junto (uma linha de cards, por exemplo)
-      // e escalona só esse grupo; listas longas animam aos poucos ao rolar.
-      // O `delay` vale só para quem já está na tela ao montar (é o que
-      // sequencia a entrada); quem aparece ao rolar anima sem atraso.
+      // O `delay` só vale para quem já está na tela ao montar
       const createdAt = performance.now()
       const triggers = ScrollTrigger.batch(targets, {
         start: "top 90%",
@@ -84,7 +73,6 @@ export const vReveal: Directive<HTMLElement, RevealOptions | undefined> = {
         gsap.set(targets, { clearProps: "opacity,transform" })
       })
     } catch {
-      // Qualquer falha no GSAP não pode deixar o conteúdo escondido.
       el.removeAttribute(attr)
     }
   },
@@ -92,12 +80,7 @@ export const vReveal: Directive<HTMLElement, RevealOptions | undefined> = {
   unmounted: teardown,
 }
 
-/**
- * `v-clip`: o elemento é revelado por um `clip-path` que se abre de cima para
- * baixo ao entrar na tela (uma vez). Mesmo esquema do `v-reveal`: o servidor
- * marca `data-clip="pending"` e o CSS só recorta com JS ativo e movimento
- * permitido (main.css). Os dois polígonos têm 4 pontos para interpolar.
- */
+/** Mesmo esquema do `v-reveal`. Os dois polígonos têm 4 pontos para interpolar. */
 const CLIP_CLOSED = "polygon(0 0, 100% 0, 100% 0, 0 0)"
 const CLIP_OPEN = "polygon(0 0, 100% 0, 100% 100%, 0 100%)"
 
@@ -124,8 +107,7 @@ export const vClip: Directive<HTMLElement> = {
         clipPath: CLIP_OPEN,
         duration: 1.2,
         ease: "power3.inOut",
-        // Espera a foto estar bem dentro da tela (topo a 75% da viewport);
-        // o padrão `top bottom` disparava assim que ela encostava na borda.
+        // O padrão `top bottom` disparava assim que a foto encostava na borda
         scrollTrigger: { trigger: el, start: "top 75%" },
         clearProps: "clipPath",
       })
@@ -142,10 +124,7 @@ export const vClip: Directive<HTMLElement> = {
   unmounted: teardown,
 }
 
-/**
- * `v-parallax`: a imagem desliza devagar dentro do próprio quadro enquanto
- * a página rola. O pai precisa ter `overflow-hidden`.
- */
+/** O pai precisa ter `overflow-hidden`. */
 export const vParallax: Directive<HTMLElement, number | undefined> = {
   async mounted(el, binding) {
     if (prefersReducedMotion()) return
@@ -184,11 +163,7 @@ export const vParallax: Directive<HTMLElement, number | undefined> = {
   unmounted: teardown,
 }
 
-/**
- * `v-magnetic`: o botão é levemente atraído pelo ponteiro. Só em dispositivos
- * com mouse e sem preferência por menos movimento. `v-magnetic="false"`
- * desliga (ex.: botões de largura total).
- */
+/** Só com mouse; `v-magnetic="false"` desliga. */
 export const vMagnetic: Directive<HTMLElement, boolean | undefined> = {
   async mounted(el, binding) {
     if (binding.value === false || prefersReducedMotion()) return

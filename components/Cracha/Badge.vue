@@ -2,22 +2,10 @@
 import { prefersReducedMotion } from "~/utils/motion"
 
 /**
- * Crachá pendurado em um cordão (usado em /sobre).
- *
- * Foto e textos saem completos do servidor, já na posição de repouso: o
- * movimento é só `transform`, então o bloco não muda de tamanho e não há
- * mudança de layout. A física é uma mola amortecida feita à mão (sem GSAP nem
- * motor de física):
- *   - o "pivô" (cordão + cartão) gira em torno do topo do cordão;
- *   - o cartão tem uma segunda articulação no clipe, que reage com atraso
- *     às acelerações do pivô (um pêndulo duplo leve);
- *   - uma mola vertical faz a queda de entrada e o "puxar e soltar".
- * Entrada: abaixo da dobra, o crachá cai do alto quando entra na tela. Se já
- * está na tela ao carregar (ex.: /sobre), ele não é escondido à espera do JS
- * (a foto seria o LCP atrasado): parte do repouso, dá o tranco da queda (o
- * cordão segura) e balança.
- * O laço de `requestAnimationFrame` dorme quando o crachá está parado ou
- * fora da tela. Com `prefers-reduced-motion` ele fica parado.
+ * Crachá pendurado: molas amortecidas feitas à mão, só com `transform` (sem
+ * mudança de layout). O cartão é um segundo pêndulo, que reage com atraso ao
+ * cordão. Se já está na tela ao carregar, parte do repouso e visível, para
+ * não atrasar o LCP.
  */
 const props = withDefaults(
   defineProps<{
@@ -71,7 +59,6 @@ function startPhysics(
   pivotEl: HTMLElement,
   cardEl: HTMLElement,
 ) {
-  // Já na tela ao montar: começa no repouso, visível (sem salto nem flash)
   const rect = rootEl.getBoundingClientRect()
   const startsOnScreen = rect.top < window.innerHeight && rect.bottom > 0
 
@@ -95,7 +82,6 @@ function startPhysics(
   let frame = 0
   let last = 0
 
-  // Arraste
   let dragging = false
   let pointerId = -1
   let grabOffset = 0
@@ -107,7 +93,6 @@ function startPhysics(
     pivotEl.style.transform = `translate3d(0, ${offsetY.toFixed(2)}px, 0) rotate(${angle.toFixed(3)}deg)`
     pivotEl.style.opacity = opacity < 1 ? opacity.toFixed(3) : ""
     cardEl.style.transform = `perspective(900px) rotate(${cardAngle.toFixed(3)}deg) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`
-    // O brilho corre pelo cartão conforme ele gira ou inclina
     cardEl.style.setProperty(
       "--cracha-shine",
       `${clamp(50 + (angle + cardAngle) * 2.2 + tiltY * 3, -40, 140).toFixed(1)}%`,
@@ -173,7 +158,6 @@ function startPhysics(
     frame = requestAnimationFrame(step)
   }
 
-  // Estado inicial: erguido e transparente, até entrar na tela
   apply()
 
   const observer = new IntersectionObserver(
@@ -181,8 +165,7 @@ function startPhysics(
       visible = !!entry?.isIntersecting
       if (visible && !dropped) {
         dropped = true
-        // Queda: a mola vertical segura o tranco e o impulso faz balançar.
-        // Do repouso, o tranco é para baixo (o cordão estica e segura).
+        // Já na tela, o tranco é para baixo: o cordão estica e segura
         velocityY = startsOnScreen ? 260 : 120
         angularVelocity = startsOnScreen ? 80 : 95
       }
@@ -232,7 +215,6 @@ function startPhysics(
     if (dragging && event.pointerId === pointerId) {
       const now = performance.now()
       angle = clamp(pointerAngle(event) + grabOffset, -55, 55)
-      // Puxar para baixo estica um pouco, como um elástico
       offsetY = clamp((pointerDistance(event) - grabDistance) * 0.35, -10, 48)
       velocityY = 0
       const elapsed = (now - lastDragTime) / 1000
@@ -257,11 +239,9 @@ function startPhysics(
   cardEl.addEventListener("pointerdown", onPointerDown)
   cardEl.addEventListener("pointermove", onPointerMove)
   cardEl.addEventListener("pointerup", onPointerUp)
-  // Com `touch-action: pan-y`, um gesto vertical no celular vira rolagem e o
-  // navegador cancela o ponteiro: solta o crachá.
+  // `touch-action: pan-y`: o ponteiro é cancelado quando o gesto vira rolagem
   cardEl.addEventListener("pointercancel", onPointerUp)
 
-  // Desktop: o crachá se inclina na direção do mouse quando ele se aproxima
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)")
   const onWindowMove = (event: PointerEvent) => {
     if (dragging || !visible || event.pointerType !== "mouse") return
@@ -293,26 +273,22 @@ function startPhysics(
 
 <template>
   <div ref="root" class="cracha relative">
-    <!-- Ponto de fixação do cordão, no topo do bloco (não gira) -->
     <span
       aria-hidden="true"
       class="absolute left-1/2 top-0 z-10 h-2 w-7 -translate-x-1/2 rounded-sm bg-text"
     />
 
     <div ref="pivot" class="cracha-pivot">
-      <!-- Cordão: fita no accent com uma costura central -->
       <div aria-hidden="true" class="relative mx-auto h-16 w-3.5 bg-accent md:h-20">
         <span class="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-accent-dark" />
       </div>
 
-      <!-- Clipe metálico que prende o cordão ao furo do cartão -->
       <div aria-hidden="true" class="relative z-10 mx-auto -mt-px h-5 w-6 rounded-sm border-2 border-text-muted bg-surface" />
 
       <div
         ref="card"
         class="cracha-card relative -mt-3 select-none overflow-hidden rounded-lg border border-border/50 bg-bg shadow-lg"
       >
-        <!-- Faixa superior com o furo onde o clipe passa -->
         <div class="flex h-9 items-start justify-center bg-text pt-2.5">
           <span aria-hidden="true" class="h-2 w-10 rounded-sm bg-bg" />
         </div>
@@ -351,7 +327,6 @@ function startPhysics(
           </div>
         </div>
 
-        <!-- Brilho discreto: reflexo branco que corre conforme a inclinação -->
         <span aria-hidden="true" class="cracha-shine pointer-events-none absolute inset-0" />
       </div>
     </div>
@@ -366,7 +341,6 @@ function startPhysics(
 
 .cracha-card {
   --cracha-shine: 50%;
-  /* Gira em torno do clipe (topo do cartão) */
   transform-origin: 50% 0;
   /* O gesto vertical continua rolando a página no celular */
   touch-action: pan-y;

@@ -1,12 +1,6 @@
 <script setup lang="ts">
-// IAs: complemento do SEO, numa faixa escura só com a altura do conteúdo
-// (logo depois dos serviços e longe da seção final, que também é escura).
-// Quando o painel entra na tela, uma timeline (useLandingMotion) digita a
-// pergunta e destaca os trechos de uma página fictícia um a um enquanto
-// formam a resposta. É um
-// exemplo ilustrativo com marcadores genéricos ([Sua empresa]): não imita a
-// interface de nenhuma IA, ninguém real é recomendado e o parágrafo avisa que
-// não há garantia de citação. O HTML do servidor já traz o estado final.
+// Exemplo ilustrativo com marcadores genéricos: não imita nenhuma IA nem promete
+// citação. O HTML do servidor já traz o estado final.
 const snippets = [
   {
     label: "Serviço",
@@ -31,8 +25,6 @@ useLandingMotion(root, ({ gsap, q, below, revealUp }) => {
   const snippetEls = q(".lp-ai-snippet")
   const parts = q(".lp-ai-part")
 
-  // Trechos ainda não citados: o CSS cuida da cor da borda (token, sem hex
-  // aqui) e da transição; a timeline só decide o momento.
   snippetEls.forEach((el) => el.setAttribute("data-pending", ""))
   gsap.set(parts, { opacity: 0 })
 
@@ -40,14 +32,12 @@ useLandingMotion(root, ({ gsap, q, below, revealUp }) => {
     scrollTrigger: { trigger: figure, start: "top 70%", once: true },
   })
 
-  // ① A pergunta é digitada (degraus, como caracteres surgindo)
   tl.fromTo(
     question,
     { clipPath: "inset(0% 100% 0% 0%)" },
     { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "steps(36)", clearProps: "clipPath" },
   )
 
-  // ② Cada trecho é citado e ③ a parte da resposta que vem dele aparece
   snippetEls.forEach((el, i) => {
     const at = 1.6 + i * 0.6
     tl.call(() => el.removeAttribute("data-pending"), undefined, at)
@@ -76,7 +66,6 @@ useLandingMotion(root, ({ gsap, q, below, revealUp }) => {
       </div>
 
       <figure class="lg:col-span-6 lg:col-start-7">
-        <!-- Pergunta -->
         <div class="rounded border border-bg/20 p-4 md:p-5">
           <p class="microcopy text-border">Pergunta</p>
           <p class="mt-2 text-xl text-bg md:text-2xl">
@@ -87,7 +76,6 @@ useLandingMotion(root, ({ gsap, q, below, revealUp }) => {
           </p>
         </div>
 
-        <!-- Página fictícia, com os trechos que a resposta usa -->
         <div class="mt-4 rounded border border-dashed border-bg/25 p-4 md:p-5">
           <p class="microcopy text-border">Página de [Sua empresa]</p>
           <ol class="mt-4 grid gap-3 sm:grid-cols-2">
@@ -105,7 +93,6 @@ useLandingMotion(root, ({ gsap, q, below, revealUp }) => {
           </ol>
         </div>
 
-        <!-- Resposta montada com os trechos -->
         <div class="mt-4 border-l-2 border-accent py-1 pl-4 md:pl-5">
           <p class="microcopy text-border">Resposta</p>
           <p class="mt-2 text-lg leading-snug text-bg md:text-xl">
@@ -131,7 +118,6 @@ useLandingMotion(root, ({ gsap, q, below, revealUp }) => {
   color: rgb(var(--accent));
 }
 
-/* Trecho citado: o estado final, que é também o do servidor e o sem JS */
 .lp-ai-snippet {
   border-color: rgb(var(--accent));
   transform: translateY(-2px);
@@ -144,7 +130,6 @@ useLandingMotion(root, ({ gsap, q, below, revealUp }) => {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* O recorte da digitação precisa de uma caixa */
   .lp-ai-question {
     display: inline-block;
   }

@@ -21,7 +21,6 @@ useSeoMeta({
     </BasePageHeader>
 
     <div class="grid gap-14 md:grid-cols-[1fr_2fr] md:gap-16">
-      <!-- Introdução + canal alternativo -->
       <div class="space-y-10">
         <div class="space-y-4 text-text-muted">
           <p>Projeto novo, parceria ou qualquer tipo de dúvida?</p>
